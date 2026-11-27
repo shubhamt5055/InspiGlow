@@ -1,0 +1,382 @@
+---
+export interface Props {
+  title?: string;
+  activeNav?: 'post-blog' | 'blogs' | 'post-job' | 'jobs' | 'job-applications' | 'contact';
+}
+
+const { title = 'Inspiglow - Admin Panel', activeNav = 'blogs' } = Astro.props;
+
+const isBlogGroupActive = activeNav === 'post-blog' || activeNav === 'blogs';
+const isCareerGroupActive = activeNav === 'post-job' || activeNav === 'jobs' || activeNav === 'job-applications';
+
+const groupBtnBase =
+  'nav-group-btn flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition';
+const groupBtnActive = 'border-accent/30 bg-accent/15 text-[#e27429]';
+const groupBtnIdle = 'border-transparent bg-transparent text-[#a1958b] hover:bg-white/[0.04] hover:text-white';
+const subLinkBase = 'flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs no-underline transition';
+const subLinkActive = 'bg-accent font-semibold text-white';
+const subLinkIdle = 'font-medium text-[#a1958b] hover:bg-white/[0.04] hover:text-white';
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="shortcut icon" href="/assets/images/favicon.png" />
+
+  <title>{title}</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- InspiGlow Core Tailwind & Glowence Theme -->
+  <link rel="stylesheet" href="/assets/css/glow-home.css" />
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" is:inline></script>
+</head>
+
+<body class="admin-shell [color-scheme:dark]">
+
+  <!-- Mobile Overlay -->
+  <div id="mobile-overlay" class="fixed inset-0 z-[45] hidden bg-black/80 backdrop-blur-sm [&.open]:block lg:hidden"></div>
+
+  <!-- Sidebar -->
+  <aside
+    id="admin-sidebar"
+    class="fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col border-r border-accent/20 bg-[#16120f] shadow-[4px_0_24px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] [&.open]:translate-x-0 lg:translate-x-0"
+  >
+    <!-- Brand -->
+    <div class="flex h-[70px] shrink-0 items-center justify-between border-b border-accent/[0.18] bg-[#191411] px-6">
+      <a href="/admin/blogs" class="flex items-center gap-2.5 no-underline">
+        <span class="font-serif text-[1.55rem] font-bold tracking-[-0.02em] text-white">
+          Inspi<span class="text-[#e27429]">glow</span>
+        </span>
+      </a>
+      <span class="rounded-full border border-accent/25 bg-accent/[0.12] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-accent">
+        Admin
+      </span>
+    </div>
+
+    <!-- User Profile Badge -->
+    <div class="mx-4 mb-4 mt-5 flex shrink-0 items-center gap-3.5 rounded-[0.85rem] border border-accent/20 bg-[#1d1815] px-4 py-3.5">
+      <div class="h-[42px] w-[42px] shrink-0 rounded-full bg-gradient-to-br from-accent to-[#e27429] p-0.5">
+        <div class="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[#16120f]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e27429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 overflow-hidden">
+        <div class="truncate text-sm font-semibold text-white">inspiglow123</div>
+        <div class="text-xs text-[#a1958b]">Designer</div>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="flex flex-1 flex-col justify-between overflow-y-auto px-4 py-2">
+      <div>
+        <div class="mb-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.08em] text-[#7a6e64]">
+          Pages
+        </div>
+
+        <nav class="flex flex-col gap-1.5" id="adminSidebarNav">
+          <!-- 1. Blog Dropdown Group -->
+          <div class="nav-group">
+            <button
+              type="button"
+              class:list={[groupBtnBase, isBlogGroupActive ? groupBtnActive : groupBtnIdle]}
+              onclick="toggleNavGroup('blog-dropdown', this)"
+            >
+              <div class="flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>Blog</span>
+              </div>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class:list={['chevron-icon transition-transform duration-200', isBlogGroupActive && 'rotate-180']}
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div id="blog-dropdown" class:list={['flex-col gap-1 pb-1 pl-6 pr-2 pt-1.5', isBlogGroupActive ? 'flex' : 'hidden']}>
+              <a href="/admin/post-blog" class:list={[subLinkBase, activeNav === 'post-blog' ? subLinkActive : subLinkIdle]}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class={activeNav === 'post-blog' ? 'text-white' : 'text-[#e27429]'}>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>Post Blog</span>
+              </a>
+              <a href="/admin/blogs" class:list={[subLinkBase, activeNav === 'blogs' ? subLinkActive : subLinkIdle]}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class={activeNav === 'blogs' ? 'text-white' : 'text-[#e27429]'}>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>Blogs</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. Careers & Jobs Dropdown Group -->
+          <div class="nav-group">
+            <button
+              type="button"
+              class:list={[groupBtnBase, isCareerGroupActive ? groupBtnActive : groupBtnIdle]}
+              onclick="toggleNavGroup('career-dropdown', this)"
+            >
+              <div class="flex items-center gap-3">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <span>Careers & Jobs</span>
+              </div>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class:list={['chevron-icon transition-transform duration-200', isCareerGroupActive && 'rotate-180']}
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div id="career-dropdown" class:list={['flex-col gap-1 pb-1 pl-6 pr-2 pt-1.5', isCareerGroupActive ? 'flex' : 'hidden']}>
+              <a href="/admin/post-job" class:list={[subLinkBase, activeNav === 'post-job' ? subLinkActive : subLinkIdle]}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class={activeNav === 'post-job' ? 'text-white' : 'text-[#e27429]'}>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>Post Job</span>
+              </a>
+              <a href="/admin/jobs" class:list={[subLinkBase, activeNav === 'jobs' ? subLinkActive : subLinkIdle]}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class={activeNav === 'jobs' ? 'text-white' : 'text-[#e27429]'}>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>Manage Jobs</span>
+              </a>
+              <a href="/admin/job-applications" class:list={[subLinkBase, activeNav === 'job-applications' ? subLinkActive : subLinkIdle]}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class={activeNav === 'job-applications' ? 'text-white' : 'text-[#e27429]'}>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>Job Applications</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3. Contacts Single Link -->
+          <a
+            href="/admin/contact"
+            class:list={[groupBtnBase, 'justify-start gap-3 no-underline', activeNav === 'contact' ? groupBtnActive : groupBtnIdle]}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Contacts</span>
+          </a>
+
+          <!-- 4. Logout Link -->
+          <a
+            href="/admin/logout"
+            class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-red-400 no-underline transition hover:bg-red-500/10 hover:text-red-300"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Quick Website Link -->
+      <div class="mt-4 border-t border-accent/15 pt-4">
+        <a
+          href="/"
+          target="_blank"
+          class="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#a1958b] no-underline transition hover:bg-white/[0.04] hover:text-white"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e27429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>View Live Website</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex min-h-screen w-full min-w-0 flex-1 flex-col bg-espresso lg:ml-[260px] lg:w-[calc(100%-260px)]">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-accent/20 bg-[#16120f]/95 px-4 backdrop-blur-md sm:px-6">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button
+          id="sidebar-toggle-btn"
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-accent/25 bg-[#1d1815] px-2.5 py-2 text-[#a1958b] transition hover:border-accent/50 lg:hidden"
+          title="Toggle Sidebar"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e27429" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div>
+          <h2 class="m-0 flex items-center gap-2 font-serif text-[1.35rem] font-bold text-white">
+            <span class="inline-block h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_#c45d12]"></span>
+            InspiGlow Admin
+          </h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="/" target="_blank" class="btn btn-outline-secondary btn-sm hidden sm:inline-flex">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e27429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Visit Website</span>
+        </a>
+
+        <!-- User Profile Dropdown -->
+        <div class="relative" id="userDropdownWrapper">
+          <button
+            type="button"
+            id="userDropdownBtn"
+            class="flex cursor-pointer items-center gap-2 border-0 bg-transparent pl-0 sm:gap-3 sm:border-l sm:border-accent/20 sm:pl-3"
+          >
+            <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-accent/30 bg-[#1d1815]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e27429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <span class="hidden text-sm font-semibold text-[#f5eee6] sm:inline">inspiglow123</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a1958b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="userDropdownMenu" class="absolute right-0 top-full z-[60] mt-2 hidden w-[190px] rounded-xl border border-accent/25 bg-[#1d1815] py-2 shadow-[0_10px_25px_rgba(0,0,0,0.5)]">
+            <div class="border-b border-white/[0.06] px-4 py-2">
+              <p class="m-0 text-[0.7rem] text-[#a1958b]">Signed in as</p>
+              <p class="m-0 truncate text-[0.8125rem] font-bold text-white">inspiglow123</p>
+            </div>
+            <a href="/" target="_blank" class="flex items-center gap-2 px-4 py-2 text-xs text-[#a1958b] no-underline transition hover:bg-white/[0.04] hover:text-white">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e27429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+              </svg>
+              <span>View Website</span>
+            </a>
+            <div class="my-1 border-t border-white/[0.06]"></div>
+            <a href="/admin/logout" class="flex items-center gap-2 px-4 py-2 text-xs text-red-400 no-underline transition hover:bg-red-500/10 hover:text-red-300">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+              </svg>
+              <span>Log out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="mx-auto w-full max-w-[1400px] flex-1 px-4 py-5 sm:px-8 sm:py-7">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-accent/[0.18] bg-[#16120f] px-4 py-4 text-xs text-[#7a6e64] sm:px-8 sm:py-5">
+      <div>
+        <p class="m-0">
+          <strong class="text-[#a1958b]">Copyright © 2025 InspiGlow Luxury Salon & Spa</strong>
+        </p>
+      </div>
+      <div>
+        <span class="font-medium text-accent">Admin Panel • Cloudflare & Astro</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script is:inline>
+    function toggleNavGroup(id, btn) {
+      const dropdown = document.getElementById(id);
+      const icon = btn.querySelector('.chevron-icon');
+      if (!dropdown) return;
+      const isHidden = dropdown.classList.contains('hidden');
+      dropdown.classList.toggle('hidden', !isHidden);
+      dropdown.classList.toggle('flex', isHidden);
+      if (icon) icon.classList.toggle('rotate-180', isHidden);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const sidebar = document.getElementById('admin-sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+
+      const closeSidebar = () => {
+        sidebar?.classList.remove('open');
+        overlay?.classList.remove('open');
+      };
+
+      toggleBtn?.addEventListener('click', () => {
+        const willOpen = !sidebar?.classList.contains('open');
+        sidebar?.classList.toggle('open', willOpen);
+        overlay?.classList.toggle('open', willOpen);
+      });
+
+      overlay?.addEventListener('click', closeSidebar);
+
+      const userBtn = document.getElementById('userDropdownBtn');
+      const userMenu = document.getElementById('userDropdownMenu');
+
+      userBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userMenu?.classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', () => {
+        userMenu?.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

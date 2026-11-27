@@ -1,0 +1,161 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../../components/ServicesSidebar.astro';
+
+const detailed_services = [
+  {
+    "title": "Hair Spa",
+    "image": "service_img_1.jpg",
+    "items": [
+      "Deeply nourishes and hydrates the hair",
+      "Restores shine and vitality to dull and damaged hair",
+      "Aids in minimizing split ends and hair breakage",
+      "Promotes a healthier scalp and stimulates hair growth",
+      "Relieves stress and provides a relaxing experience",
+      "Improves the texture and manageability of the hair",
+      "Rejuvenates and revitalizes tired and lifeless hair",
+      "Addresses specific hair concerns such as dryness, frizz, and dandruff",
+      "Improves the hair's general health and appearance"
+    ],
+    "rating": 5,
+    "reviews": 240,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Scalp Treatements",
+    "image": "service_img_2.jpg",
+    "items": [
+      "Promotes a healthier scalp environment",
+      "Helps in reducing scalp dryness and itchiness",
+      "Addresses dandruff and flaky scalp",
+      "Stimulates hair follicles for improved hair growth",
+      "Soothes irritated scalp and reduces inflammation",
+      "Cleanses and detoxifies the scalp from product buildup and impurities",
+      "Balances scalp oil production",
+      "Increases the efficiency of additional hair care products",
+      "Provides a relaxing and rejuvenating experience",
+      "Customized treatments for specific scalp concerns"
+    ],
+    "rating": 5,
+    "reviews": 98,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  }
+];
+---
+
+<Layout slug="hair-treatments">
+<Breadcrumb
+    title="Hair Treatments In Lucknow"
+    items={[{ label: 'Hair Treatments', href: '' }]}
+    backgroundImage="/assets/images/breadcrumbs/gents-services.jpg"
+  />
+
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/10.jpg" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+
+                    <h2>
+                        Transform Your Hair with Inspiglow’s Premium Hair Treatments
+                    </h2>
+                    <p>
+                        At Inspiglow, we believe your hair is your crown, and it deserves royal treatment. As a leading beauty salon offering the <a href="/services/gents/hair-treatments"> best hair treatment services in Lucknow</a>, we specialize in advanced therapies that heal, hydrate, and revive. Whether you're dealing with damage, dryness, or scalp concerns, our treatments are crafted to nourish your strands back to life.
+                    </p>
+                    <h3>
+                        Why Choose Inspiglow for Hair Treatments?
+                    </h3>
+                    <p>
+                        Inspiglow isn’t just another salon—it's your hair's personal sanctuary. We’re proud to be known for the <a href="/services/gents/hair-treatments"> best hair treatment services in Lucknow with price </a> transparency, top-notch results, and personalized care that puts you first. Here’s why you’ll love us:
+                    </p>
+                    <ul>
+                        <li><strong>Tailored to Your Needs:</strong> Our treatments are designed to target specific hair concerns, from frizz control and deep conditioning to scalp care and hair strengthening. No matter your hair type or concern, our experts will customize a solution for you.</li>
+                        <li><strong>Expert Stylists:</strong> Our highly skilled stylists have years of experience and in-depth knowledge of the best techniques to treat various hair concerns.</li>
+                        <li><strong>Top-Quality Products:</strong> We use only the best professional-grade products to ensure your hair gets the nutrients it needs for repair and revitalization. At Inspiglow, we prioritize both beauty and health, using treatments that restore and protect.</li>
+                        <li><strong>Relaxing Atmosphere:</strong> Step into our serene environment and enjoy a truly rejuvenating experience. We provide a relaxing atmosphere, where you can unwind while we work our magic on your hair.</li>
+                        <li><strong>Convenient Home Services:</strong>
+                            Can’t make it to the salon? No stress—we bring the <a href="/services/gents/hair-treatments"> best hair treatment services in Lucknow near you</a>, right to your doorstep. Enjoy our professional haircare at home with the same results, same love, same glow.
+                        </li>
+                    </ul>
+
+                    <h3>
+                        Our Hair Treatment Services
+                    </h3>
+                    <p>
+                        Let’s talk about your glow-up menu. We offer a wide range of the <a href="/services/gents/hair-treatments"> best hair treatment services in Lucknow for men and women</a> - no bias, just beautiful hair for all.
+                    </p>
+                    <ul>
+                        <li><strong>Deep Conditioning Treatment:</strong> Replenish moisture and repair damage with our intensive conditioning treatments. Perfect for dry, brittle, or chemically treated hair, this service leaves your locks soft, shiny, and revitalized.</li>
+                        <li><strong>Keratin Treatment:</strong> Get smooth, frizz-free hair with our keratin treatment. This long-lasting treatment restores shine, reduces frizz, and strengthens your hair, making it more manageable and sleek.</li>
+                        <li><strong>Scalp Treatment:</strong> Suffering from dandruff, dryness, or an oily scalp? Our specialized scalp treatments target these issues at the root, promoting a healthy scalp and hair growth.</li>
+                        <li><strong>Hair Spa:</strong> Relax and rejuvenate with our luxurious hair spa treatments. Designed to nourish and restore both your hair and scalp, this service provides a soothing, deep conditioning experience.</li>
+                    </ul>
+                    <h3>
+                        Why Inspiglow?
+                    </h3>
+                    <p>
+                        From luxurious treatments to expert stylists and a focus on holistic hair health, Inspiglow is more than a salon—it’s a haircare movement. Recognized as the best hair treatment services in Lucknow for male clients and an equally trusted choice for men, we’re changing the way Lucknow does hair.
+                    </p>
+                    <p>
+                        And yes—we hear you! We also offer a complete price list for our best hair treatment services in Lucknow, so you know exactly what you’re signing up for—no surprises, just transparency and trust.
+                    </p>
+
+                    <h3>
+                        Book Your Hair Treatment Today
+                    </h3>
+                    <p>
+                        Treat your hair to the care it deserves. Whether you come to our beauty parlour or choose our home salon services, we promise great service that will leave your hair looking and feeling fantastic. Book your appointment today and experience the Inspiglow difference
+                    </p>
+
+                 <section class="services  xs_mt_70" style="background: url(/assets/images/background_shapes.jpg);">
+    <div class="container">
+
+        <div class="row">
+            {detailed_services.map((service) => (
+                <div class="col-lg-12 wow fadeInUp" style="padding:0px;" data-wow-duration="1s">
+                    <div class="services_item">
+                        <div class="services_text">
+                            {service.title && <h3 class="title">{service.title}</h3>}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                                <ul>
+                                    {service.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="services_btn_area">
+                                <a class="read_btn" href={"/" + service.btn_link}>{service.btn_text}</a>
+                                <p>
+                                    {Array.from({ length: Math.round(service.rating || 5) }).map(() => (
+                                        <i class="fas fa-star" />
+                                    ))}
+                                    <span>{service.reviews}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

@@ -1,0 +1,44 @@
+---
+import SectionHeading from './ui/SectionHeading.astro';
+import { process } from '../../data/home';
+---
+
+<section id="process" class="section-y relative overflow-hidden bg-white" aria-labelledby="process-title" data-process>
+  <div class="container-x">
+    <SectionHeading tag={process.tag} title={process.title} titleId="process-title" align="center" class="mb-14 capitalize" />
+
+    <div class="relative isolate pb-10 lg:pb-16">
+      <div
+        class="pointer-events-none absolute -top-6 inset-x-0 bottom-0 -z-10 hidden bg-[url('/assets/images/work_shapes.png')] bg-contain bg-center bg-no-repeat opacity-90 lg:block"
+        aria-hidden="true"
+      ></div>
+
+      <ol class="m-0 grid list-none grid-cols-1 items-center justify-items-center gap-8 p-0 md:grid-cols-3 md:gap-6">
+        {process.steps.map((s, i) => (
+          <li class="flex w-full justify-center">
+            <article
+              class:list={[
+                'flex h-[245px] w-[245px] flex-col items-center justify-center rounded-full border-[18px] bg-white p-5 text-center shadow-[0_18px_40px_-20px_rgba(31,26,23,0.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-18px_rgba(31,26,23,0.26)] sm:h-[280px] sm:w-[280px] sm:border-[24px] sm:p-6 xl:h-[330px] xl:w-[330px] xl:border-[28px] xl:p-7',
+                i === 1 ? 'border-accent' : 'border-ink',
+              ]}
+            >
+              <h3 class="mb-2.5 font-serif text-[1.55rem] font-bold capitalize text-ink">{s.title}</h3>
+              <p class="max-w-[210px] text-sm leading-relaxed text-[#5c534c]">
+                {s.text ? (
+                  s.text
+                ) : (
+                  <>
+                    {s.textBefore}{' '}
+                    <a href={s.link!.href} class="font-semibold text-accent underline decoration-accent/35 underline-offset-[3px]">
+                      {s.link!.label}
+                    </a>
+                  </>
+                )}
+              </p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

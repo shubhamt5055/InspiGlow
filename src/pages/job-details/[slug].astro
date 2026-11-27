@@ -1,0 +1,589 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getJobBySlug } from '../../lib/db';
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+const job = slug ? await getJobBySlug(slug) : null;
+
+function formatDeadline(deadline?: string | null): string | null {
+  if (!deadline) return null;
+  const parsed = new Date(deadline);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+const formattedDeadline = formatDeadline(job?.deadline);
+
+if (!job) {
+  Astro.response.status = 404;
+}
+
+const custom_title = job
+  ? (job.meta_title ? job.meta_title : `${job.job_title} - Careers | Inspiglow`)
+  : 'Job Not Found - Careers | Inspiglow';
+
+const custom_desc = job
+  ? (job.meta_description ? job.meta_description : (job.short_description ? job.short_description : `Apply for ${job.job_title} at Inspiglow Lucknow.`))
+  : 'This career opening may have closed or moved.';
+
+const job_share_url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : `https://inspiglow.com${Astro.url.pathname}`;
+const job_share_title = job ? encodeURIComponent(`Job Opportunity: ${job.job_title} at Inspiglow Lucknow`) : '';
+
+const cardCls =
+  'rounded-2xl border border-accent/[0.16] bg-white shadow-[0_8px_30px_rgba(17,14,12,0.05)]';
+const sectionHeadCls =
+  'mb-4 flex items-center gap-3 font-serif text-[25px] font-bold leading-tight text-espresso sm:text-[28px]';
+const sidebarHeadCls =
+  'flex items-center gap-3 border-b border-sand pb-4 font-serif text-[23px] font-bold leading-tight text-espresso';
+const specItemCls = 'flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0';
+const specIconCls =
+  'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent-soft text-[15px] text-accent';
+const specLabelCls =
+  'block font-sans text-[11px] font-semibold uppercase tracking-[0.12em] !text-muted';
+const specValCls = 'mt-0.5 font-sans text-sm font-semibold !text-ink';
+const shareBtnCls =
+  'flex h-10 w-10 items-center justify-center rounded-full border border-sand bg-ivory text-[15px] !text-ink no-underline transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:!text-white';
+const richBodyCls =
+  'font-sans text-[15.5px] leading-[1.85] text-[#433c36] [&_h2]:mb-3 [&_h2]:mt-6 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-espresso [&_h3]:mb-3 [&_h3]:mt-6 [&_h3]:font-serif [&_h3]:text-[22px] [&_h3]:font-bold [&_h3]:text-espresso [&_h4]:mb-3 [&_h4]:mt-5 [&_h4]:font-serif [&_h4]:text-[20px] [&_h4]:font-bold [&_h4]:text-espresso [&_li]:mb-2.5 [&_li]:pl-1 [&_li]:text-[#433c36] [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:marker:font-semibold [&_ol]:marker:text-accent [&_p]:mb-4 [&_p]:!text-[#433c36] [&_strong]:font-semibold [&_strong]:text-ink [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-accent';
+---
+
+<Layout title={custom_title} description={custom_desc}>
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+
+  <Breadcrumb title={job ? job.job_title : 'Job Details'} />
+
+  <section class="bg-ivory pb-16 pt-8 sm:pb-24 sm:pt-12">
+    <div class="container">
+      {job ? (
+        <>
+          <!-- Compact Top Navigation & Trail -->
+          <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
+            <a
+              href="/career"
+              class="inline-flex items-center gap-2 rounded-full border border-sand bg-white px-4 py-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] !text-ink no-underline shadow-sm transition hover:border-accent hover:bg-accent-soft hover:!text-accent"
+            >
+              <i class="fas fa-arrow-left text-[11px] text-accent"></i>
+              <span class="!text-inherit">All Career Openings</span>
+            </a>
+
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-sans text-xs font-medium text-muted">
+              <a href="/" class="!text-muted no-underline transition hover:!text-accent">Home</a>
+              <span class="!text-muted/60">/</span>
+              <a href="/career" class="!text-muted no-underline transition hover:!text-accent">Careers</a>
+              <span class="!text-muted/60">/</span>
+              <span class="font-semibold !text-accent">{job.department}</span>
+            </nav>
+          </div>
+
+          <div class="row g-4 align-items-start">
+            <!-- Left Main Job Dossier -->
+            <div class="col-lg-8">
+              <div class={`${cardCls} relative overflow-hidden`}>
+                <div class="h-1 w-full bg-gradient-to-r from-[#d39e82] via-accent to-accent-dark" aria-hidden="true"></div>
+
+                <div class="px-5 py-7 sm:px-9 sm:py-10">
+                  <!-- Role Header -->
+                  <div class="border-b border-sand pb-7">
+                    <div class="mb-4 flex flex-wrap items-center gap-2.5">
+                      <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft px-3.5 py-1.5 font-sans text-xs font-semibold tracking-[0.04em] !text-accent">
+                        <i class="fas fa-layer-group text-[11px]"></i>
+                        <span class="!text-inherit">{job.department}</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-sans text-xs font-semibold !text-emerald-700">
+                        <i class="fas fa-clock text-[11px]"></i>
+                        <span class="!text-inherit">{job.job_type}</span>
+                      </span>
+                      {formattedDeadline && (
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-cream px-3.5 py-1.5 font-sans text-xs font-semibold !text-ink">
+                          <i class="fas fa-calendar-check text-[11px] text-accent"></i>
+                          <span class="!text-inherit">Apply by {formattedDeadline}</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <h2 class="mb-3 font-serif text-[30px] font-bold leading-[1.12] tracking-[-0.01em] text-espresso sm:text-[40px]">
+                      {job.job_title}
+                    </h2>
+
+                    {job.short_description && (
+                      <p class="mb-6 max-w-[68ch] font-sans text-[15.5px] leading-relaxed !text-muted">
+                        {job.short_description}
+                      </p>
+                    )}
+
+                    <!-- Key Role Highlights Grid -->
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                      <div class="rounded-xl border border-sand bg-ivory px-3.5 py-3">
+                        <span class={specLabelCls}>Location</span>
+                        <div class="mt-1 flex items-center gap-1.5 font-sans text-[13.5px] font-semibold text-ink">
+                          <i class="fas fa-map-marker-alt shrink-0 text-xs text-accent"></i>
+                          <span class="!text-ink">{job.location}</span>
+                        </div>
+                      </div>
+                      <div class="rounded-xl border border-sand bg-ivory px-3.5 py-3">
+                        <span class={specLabelCls}>Experience</span>
+                        <div class="mt-1 flex items-center gap-1.5 font-sans text-[13.5px] font-semibold text-ink">
+                          <i class="fas fa-briefcase shrink-0 text-xs text-accent"></i>
+                          <span class="!text-ink">{job.experience}</span>
+                        </div>
+                      </div>
+                      {job.salary && (
+                        <div class="rounded-xl border border-sand bg-ivory px-3.5 py-3">
+                          <span class={specLabelCls}>Compensation</span>
+                          <div class="mt-1 flex items-center gap-1.5 font-sans text-[13.5px] font-semibold text-ink">
+                            <i class="fas fa-wallet shrink-0 text-xs text-accent"></i>
+                            <span class="!text-ink">{job.salary}</span>
+                          </div>
+                        </div>
+                      )}
+                      <div class="rounded-xl border border-sand bg-ivory px-3.5 py-3">
+                        <span class={specLabelCls}>Vacancies</span>
+                        <div class="mt-1 flex items-center gap-1.5 font-sans text-[13.5px] font-semibold text-ink">
+                          <i class="fas fa-users shrink-0 text-xs text-accent"></i>
+                          <span class="!text-ink">{job.openings} {job.openings === 1 ? 'Position' : 'Positions'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Instant Mobile / Tablet CTA -->
+                    <div class="mt-5 flex flex-wrap items-center gap-3 lg:hidden">
+                      <button
+                        type="button"
+                        class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-accent px-6 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] !text-white shadow-glow transition hover:bg-accent-dark sm:w-auto"
+                        data-bs-toggle="modal"
+                        data-bs-target="#applyJobModal"
+                      >
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="!text-white">Apply For This Job</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Rich Editorial Sections -->
+                  <div class={`pt-8 ${richBodyCls}`}>
+                    <div>
+                      <h3 class={`${sectionHeadCls} !mt-0`}>
+                        <span class="h-[22px] w-1 shrink-0 rounded bg-accent" aria-hidden="true"></span>
+                        <span>Role Overview &amp; Responsibilities</span>
+                      </h3>
+                      <Fragment set:html={job.job_description} />
+                    </div>
+
+                    {job.requirements && (
+                      <div class="mt-8 border-t border-sand pt-8">
+                        <h3 class={`${sectionHeadCls} !mt-0`}>
+                          <span class="h-[22px] w-1 shrink-0 rounded bg-accent" aria-hidden="true"></span>
+                          <span>Candidate Profile &amp; Requirements</span>
+                        </h3>
+                        <Fragment set:html={job.requirements} />
+                      </div>
+                    )}
+
+                    {job.benefits && (
+                      <div class="mt-8 border-t border-sand pt-8">
+                        <h3 class={`${sectionHeadCls} !mt-0`}>
+                          <span class="h-[22px] w-1 shrink-0 rounded bg-accent" aria-hidden="true"></span>
+                          <span>What Inspiglow Offers</span>
+                        </h3>
+                        <Fragment set:html={job.benefits} />
+                      </div>
+                    )}
+                  </div>
+
+                  <!-- Bottom Luxury Dark Espresso CTA Banner -->
+                  <div class="relative mt-9 overflow-hidden rounded-2xl border border-accent/25 bg-espresso bg-[radial-gradient(circle_at_12%_20%,rgba(196,93,18,0.22),transparent_55%),radial-gradient(circle_at_90%_85%,rgba(224,138,69,0.14),transparent_50%)] px-6 py-8 text-center text-white sm:px-9 sm:py-10">
+                    <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] !text-white">
+                      <span class="h-1.5 w-1.5 rounded-full bg-[#E08A45]"></span>
+                      <span class="!text-white">Inspiglow Salon &amp; Academy</span>
+                    </span>
+                    <h3 class="mb-2.5 font-serif text-[28px] font-semibold leading-tight !text-white sm:text-[34px]">
+                      Ready to Elevate Your Career?
+                    </h3>
+                    <p class="mx-auto mb-6 max-w-[54ch] font-sans text-sm leading-relaxed !text-white/80">
+                      Submit your application and resume in under a minute and take the next step in the luxury beauty and wellness industry with our Lucknow team.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        class="inline-flex cursor-pointer items-center gap-2.5 rounded-full border-0 bg-accent px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] !text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-accent-dark"
+                        data-bs-toggle="modal"
+                        data-bs-target="#applyJobModal"
+                      >
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="!text-white">Apply For This Job</span>
+                      </button>
+                      <a
+                        href="/career"
+                        class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-transparent px-6 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] !text-white no-underline transition hover:border-[#E08A45] hover:!text-[#E08A45]"
+                      >
+                        <span class="!text-inherit">View Other Roles</span>
+                        <i class="fas fa-arrow-right text-[11px]"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sticky Luxury Sidebar -->
+            <div class="col-lg-4">
+              <div class="space-y-6 lg:sticky lg:top-[105px]">
+                <!-- Job Summary Card -->
+                <div class={`${cardCls} px-6 py-7`}>
+                  <h4 class={sidebarHeadCls}>
+                    <span class="h-[22px] w-1 shrink-0 rounded bg-accent" aria-hidden="true"></span>
+                    <span>Job Summary</span>
+                  </h4>
+
+                  <ul class="m-0 mt-5 list-none divide-y divide-sand/80 p-0">
+                    <li class={specItemCls}>
+                      <div class={specIconCls}><i class="fas fa-building"></i></div>
+                      <div>
+                        <span class={specLabelCls}>Department</span>
+                        <div class={specValCls}>{job.department}</div>
+                      </div>
+                    </li>
+                    <li class={specItemCls}>
+                      <div class={specIconCls}><i class="fas fa-map-marker-alt"></i></div>
+                      <div>
+                        <span class={specLabelCls}>Location</span>
+                        <div class={specValCls}>{job.location}</div>
+                      </div>
+                    </li>
+                    <li class={specItemCls}>
+                      <div class={specIconCls}><i class="fas fa-clock"></i></div>
+                      <div>
+                        <span class={specLabelCls}>Job Type</span>
+                        <div class={specValCls}>{job.job_type}</div>
+                      </div>
+                    </li>
+                    <li class={specItemCls}>
+                      <div class={specIconCls}><i class="fas fa-user-clock"></i></div>
+                      <div>
+                        <span class={specLabelCls}>Experience Required</span>
+                        <div class={specValCls}>{job.experience}</div>
+                      </div>
+                    </li>
+                    {job.salary && (
+                      <li class={specItemCls}>
+                        <div class={specIconCls}><i class="fas fa-wallet"></i></div>
+                        <div>
+                          <span class={specLabelCls}>Salary / Compensation</span>
+                          <div class={specValCls}>{job.salary}</div>
+                        </div>
+                      </li>
+                    )}
+                    <li class={specItemCls}>
+                      <div class={specIconCls}><i class="fas fa-user-plus"></i></div>
+                      <div>
+                        <span class={specLabelCls}>Open Vacancies</span>
+                        <div class={specValCls}>{job.openings} {job.openings === 1 ? 'Position' : 'Positions'}</div>
+                      </div>
+                    </li>
+                    {formattedDeadline && (
+                      <li class={specItemCls}>
+                        <div class={specIconCls}><i class="fas fa-calendar-alt"></i></div>
+                        <div>
+                          <span class={specLabelCls}>Application Deadline</span>
+                          <div class={specValCls}>{formattedDeadline}</div>
+                        </div>
+                      </li>
+                    )}
+                  </ul>
+
+                  <button
+                    type="button"
+                    class="mt-6 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-0 bg-accent px-7 py-3.5 text-center font-sans text-xs font-semibold uppercase tracking-[0.16em] !text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-accent-dark"
+                    data-bs-toggle="modal"
+                    data-bs-target="#applyJobModal"
+                  >
+                    <i class="fas fa-paper-plane"></i>
+                    <span class="!text-white">Apply Now</span>
+                  </button>
+                  <p class="mb-0 mt-3 text-center font-sans text-xs !text-muted">
+                    Quick application &bull; Upload PDF, DOC or DOCX
+                  </p>
+                </div>
+
+                <!-- Share Opportunity Card -->
+                <div class={`${cardCls} px-6 py-7`}>
+                  <h4 class={sidebarHeadCls}>
+                    <span class="h-[22px] w-1 shrink-0 rounded bg-accent" aria-hidden="true"></span>
+                    <span>Share this Opportunity</span>
+                  </h4>
+                  <p class="mb-0 mt-4 font-sans text-[13.5px] leading-relaxed !text-muted">
+                    Know someone talented for this role? Share this opening directly with your network.
+                  </p>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={`https://api.whatsapp.com/send?text=${job_share_title}%20${encodeURIComponent(job_share_url)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={shareBtnCls}
+                      title="Share on WhatsApp"
+                      aria-label="Share on WhatsApp"
+                    >
+                      <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a
+                      href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(job_share_url)}&title=${job_share_title}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={shareBtnCls}
+                      title="Share on LinkedIn"
+                      aria-label="Share on LinkedIn"
+                    >
+                      <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(job_share_url)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={shareBtnCls}
+                      title="Share on Facebook"
+                      aria-label="Share on Facebook"
+                    >
+                      <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a
+                      href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(job_share_url)}&text=${job_share_title}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={shareBtnCls}
+                      title="Share on X"
+                      aria-label="Share on X"
+                    >
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a
+                      href={`mailto:?subject=${job_share_title}&body=${encodeURIComponent('Check out this job opening at Inspiglow: ' + job_share_url)}`}
+                      class={shareBtnCls}
+                      title="Share via Email"
+                      aria-label="Share via Email"
+                    >
+                      <i class="fas fa-envelope"></i>
+                    </a>
+                    <button
+                      type="button"
+                      id="copyJobLinkBtn"
+                      data-url={job_share_url}
+                      class={`${shareBtnCls} cursor-pointer`}
+                      title="Copy job link"
+                      aria-label="Copy job link"
+                    >
+                      <i class="fas fa-link"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Recruitment Help Card (Dark Espresso Match) -->
+                <div class="rounded-2xl border border-accent/25 bg-espresso bg-[radial-gradient(circle_at_90%_10%,rgba(196,93,18,0.18),transparent_55%)] px-6 py-7 text-white shadow-[0_12px_32px_rgba(17,14,12,0.16)]">
+                  <h4 class="flex items-center gap-3 border-b border-white/15 pb-4 font-serif text-[23px] font-bold leading-tight !text-white">
+                    <span class="h-[22px] w-1 shrink-0 rounded bg-[#E08A45]" aria-hidden="true"></span>
+                    <span>Recruitment Desk</span>
+                  </h4>
+                  <p class="mb-5 mt-4 font-sans text-[13.5px] leading-relaxed !text-white/75">
+                    Have questions about this position or interview schedule? Connect with our Lucknow hiring team.
+                  </p>
+                  <div class="space-y-3 text-sm">
+                    <a
+                      href="tel:+918840457977"
+                      class="flex items-center gap-3 font-sans font-medium !text-white no-underline transition hover:!text-[#E08A45]"
+                    >
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[#E08A45]">
+                        <i class="fas fa-phone-alt text-xs"></i>
+                      </span>
+                      <span class="!text-inherit">+91 884 045 7977</span>
+                    </a>
+                    <a
+                      href="mailto:info@inspiglow.com"
+                      class="flex items-center gap-3 font-sans font-medium !text-white no-underline transition hover:!text-[#E08A45]"
+                    >
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[#E08A45]">
+                        <i class="fas fa-envelope text-xs"></i>
+                      </span>
+                      <span class="!text-inherit">info@inspiglow.com</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
+      ) : (
+        <div class="row">
+          <div class="col-12 py-5 text-center">
+            <div class={`${cardCls} mx-auto max-w-[600px] px-6 py-14 sm:px-10`}>
+              <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/20 bg-accent-soft text-3xl text-accent">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <h2 class="font-serif text-3xl font-bold text-espresso">Job Position Not Found</h2>
+              <p class="mx-auto mb-7 mt-3 max-w-[44ch] font-sans text-sm leading-relaxed !text-muted">
+                This opening may have closed, filled, or moved. Explore our other active career opportunities at Inspiglow.
+              </p>
+              <a
+                href="/career"
+                class="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] !text-white no-underline shadow-glow transition hover:bg-accent-dark"
+              >
+                <i class="fas fa-arrow-left"></i>
+                <span class="!text-white">Browse All Openings</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {job && (
+    <div class="modal fade" id="applyJobModal" tabindex="-1" aria-labelledby="applyJobModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content overflow-hidden rounded-2xl border border-accent/20 bg-white shadow-[0_24px_60px_rgba(17,14,12,0.3)]">
+          <div class="modal-header border-b border-accent/30 bg-espresso bg-[radial-gradient(circle_at_15%_15%,rgba(196,93,18,0.25),transparent_55%)] px-5 py-4 text-white sm:px-7 sm:py-5">
+            <div>
+              <span class="mb-1 inline-block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] !text-[#E08A45]">
+                Job Application
+              </span>
+              <h5 class="modal-title m-0 font-serif text-2xl font-bold !text-white" id="applyJobModalLabel">
+                Apply for {job.job_title}
+              </h5>
+              <small class="mt-0.5 block font-sans text-xs !text-white/75">
+                <i class="fas fa-map-marker-alt me-1 text-[#E08A45]"></i> {job.location} &bull; {job.department}
+              </small>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body bg-ivory/40 px-5 py-6 sm:px-7 sm:py-7">
+            <form id="jobApplicationForm" enctype="multipart/form-data" novalidate>
+              <input type="hidden" name="job_id" value={job.id ?? 0} />
+              <input type="hidden" name="job_title" value={job.job_title} />
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label font-sans text-sm font-semibold text-ink">
+                    Full Name <span class="!text-red-500">*</span>
+                  </label>
+                  <input type="text" name="full_name" class="form-control" maxlength="80" placeholder="e.g. Aarti Verma" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label font-sans text-sm font-semibold text-ink">
+                    Email Address <span class="!text-red-500">*</span>
+                  </label>
+                  <input type="email" name="email" class="form-control" maxlength="120" placeholder="e.g. aarti@gmail.com" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label font-sans text-sm font-semibold text-ink">
+                    Phone Number <span class="!text-red-500">*</span>
+                  </label>
+                  <input type="tel" name="phone" class="form-control" maxlength="20" placeholder="e.g. +91 9876543210" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label font-sans text-sm font-semibold text-ink">
+                    Relevant Experience
+                  </label>
+                  <input type="text" name="experience_years" class="form-control" maxlength="40" placeholder="e.g. 3.5 Years" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label font-sans text-sm font-semibold text-ink">
+                    Current Monthly Salary (Optional)
+                  </label>
+                  <input type="text" name="current_salary" class="form-control" maxlength="50" placeholder="e.g. ₹25,000 / month" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label font-sans text-sm font-semibold text-ink">
+                    Expected Monthly Salary (Optional)
+                  </label>
+                  <input type="text" name="expected_salary" class="form-control" maxlength="50" placeholder="e.g. ₹35,000 / month" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label font-sans text-sm font-semibold text-ink">
+                    Upload Resume / CV (PDF, DOC, DOCX - Max 10MB) <span class="!text-red-500">*</span>
+                  </label>
+                  <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx" required />
+                  <div class="d-none mt-2 inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent-soft px-3 py-1 font-sans text-xs font-semibold !text-accent" data-file-meta></div>
+                  <small class="mt-1.5 block font-sans text-xs !text-muted">
+                    Supported formats: PDF, DOC, DOCX. Max file size: 10MB.
+                  </small>
+                </div>
+                <div class="col-12">
+                  <div class="mb-1 flex items-center justify-between gap-2">
+                    <label class="form-label m-0 font-sans text-sm font-semibold text-ink">
+                      Cover Letter / Key Skills Summary
+                    </label>
+                    <span class="font-sans text-[11px] !text-muted" data-char-count>0 / 2000</span>
+                  </div>
+                  <textarea
+                    name="cover_letter"
+                    class="form-control"
+                    rows="3"
+                    maxlength="2000"
+                    placeholder="Tell us why you are a great match for this role..."
+                  ></textarea>
+                </div>
+                <div class="col-12 mt-4 flex flex-wrap justify-end gap-2.5 border-t border-sand pt-4">
+                  <button
+                    type="button"
+                    class="btn rounded-full border border-sand bg-white px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] !text-ink transition hover:border-ink"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    id="applyJobSubmitBtn"
+                    class="btn rounded-full border-0 bg-accent px-7 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] !text-white shadow-glow transition hover:bg-accent-dark hover:!text-white"
+                  >
+                    Submit Application
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <script is:inline src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script is:inline src="/assets/js/job-application-form.js"></script>
+
+  <script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    var copyBtn = document.getElementById('copyJobLinkBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async function () {
+        var url = window.location.href || copyBtn.getAttribute('data-url') || '';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          }
+          var iconEl = copyBtn.querySelector('i');
+          if (iconEl) iconEl.className = 'fas fa-check';
+          copyBtn.setAttribute('title', 'Link Copied!');
+          setTimeout(function () {
+            if (iconEl) iconEl.className = 'fas fa-link';
+            copyBtn.setAttribute('title', 'Copy job link');
+          }, 2000);
+        } catch (err) {
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({ icon: 'info', title: 'Job Link', text: url, confirmButtonColor: '#C45D12' });
+          } else {
+            alert(url);
+          }
+        }
+      });
+    }
+
+    if (window.initJobApplicationForm) {
+      window.initJobApplicationForm({
+        formId: 'jobApplicationForm',
+        submitBtnId: 'applyJobSubmitBtn',
+        modalId: 'applyJobModal',
+      });
+    }
+  });
+  </script>
+</Layout>

@@ -1,0 +1,149 @@
+# Inspiglow
+
+> Inspiglow is a unisex beauty salon and makeup studio based in Lucknow, Uttar Pradesh, India, offering hair, skin, nail, body, and bridal/makeup services in-salon and at home, plus a beauty/makeup academy and neighborhood-level service coverage across Lucknow.
+
+Inspiglow positions itself as a leading beauty and wellness destination in Lucknow, blending salon treatments with an "at-home service" model and a dedicated makeup training academy. It serves 500+ clients with a reported 200+ reviews.
+
+**CEO:** Akash Mehra
+**Phone:** +91 884 045 7977
+**Email:** info@inspiglow.com
+**Address:** Lucknow, Uttar Pradesh 226001, India
+**Hours:** Monday–Sunday, 9:00 AM–10:00 PM
+**Primary service area:** Lucknow, Uttar Pradesh, India (salon visits and at-home appointments)
+
+## Company
+
+- [Home](https://inspiglow.com/): Overview of Inspiglow's salon services, categories, and offers.
+- [About Us](https://inspiglow.com/about-us): Brand story, philosophy, and founder/CEO background.
+- [Services (overview)](https://inspiglow.com/services): Full menu of gents, ladies, hair, nail, body, and skin care services.
+- [Packages](https://inspiglow.com/packages): Bundled service packages, including bridal packages.
+- [Gallery](https://inspiglow.com/gallery): Photos of salon treatments and results.
+- [Blog](https://inspiglow.com/blog): Articles on hair trends, beauty tips, and salon updates.
+- [Contact Us](https://inspiglow.com/contact-us): Phone, email, hours, and map location for bookings.
+- [Sitemap](https://inspiglow.com/sitemap.xml): Full XML sitemap of all site URLs.
+
+## Gents Services
+
+- [Gents (overview)](https://inspiglow.com/services/gents)
+- [Hair Cut & Finish](https://inspiglow.com/services/gents/hair-cut-finish)
+- [Head Massage](https://inspiglow.com/services/gents/hair-cut-finish/head-massage)
+- [Shampoo & Conditioning](https://inspiglow.com/services/gents/hair-cut-finish/shampoo-conditioning)
+- [Hair/Beard Colouring](https://inspiglow.com/services/gents/hair-cut-finish/hair-beard-colouring)
+- [Cut and Hair Care](https://inspiglow.com/services/gents/hair-cut-finish/cut-and-hair-care)
+- [Hair Colour](https://inspiglow.com/services/gents/hair-colour)
+- [Skin Care](https://inspiglow.com/services/gents/skin-care)
+- [Manicure (Gents)](https://inspiglow.com/services/gents/skin-care/manicure)
+- [Pedicure (Gents)](https://inspiglow.com/services/gents/skin-care/pedicure)
+- [Hair Treatments (Gents)](https://inspiglow.com/services/gents/hair-treatments)
+- [Scalp Treatments (Gents)](https://inspiglow.com/services/gents/hair-treatments/scalp-treatments)
+- [Hair Texture (Gents)](https://inspiglow.com/services/gents/hair-texture)
+- [Perming (Gents)](https://inspiglow.com/services/gents/hair-texture/perming)
+- [Straightening](https://inspiglow.com/services/gents/hair-texture/straightening)
+- [Smoothening (Gents)](https://inspiglow.com/services/gents/hair-texture/smoothening)
+- [Rebonding (Gents)](https://inspiglow.com/services/gents/hair-texture/rebonding)
+- [Beard Grooming](https://inspiglow.com/services/gents/beard-grooming)
+- [Beard Trim](https://inspiglow.com/services/gents/beard-grooming/beard-trim)
+- [Beard Styling](https://inspiglow.com/services/gents/beard-grooming/beard-styling)
+- [Beard Shave](https://inspiglow.com/services/gents/beard-grooming/beard-shave)
+- [Luxury Shave & Beard Spa](https://inspiglow.com/services/gents/beard-grooming/luxury-shave-beard-spa)
+
+## Ladies Services
+
+- [Ladies (overview)](https://inspiglow.com/services/ladies)
+- [Hair Styling (Ladies)](https://inspiglow.com/services/ladies/hair-styling)
+- [Hair Cut (Ladies)](https://inspiglow.com/services/ladies/hair-styling/hair-cut)
+- [Global Colouring](https://inspiglow.com/services/ladies/hair-styling/global-colouring)
+- [Hair Oiling](https://inspiglow.com/services/ladies/hair-styling/hair-oiling)
+- [Blow Dry](https://inspiglow.com/services/ladies/hair-styling/blow-dry)
+- [Root Touch Up](https://inspiglow.com/services/ladies/hair-styling/root-touch-up)
+- [Head Massage (Ladies)](https://inspiglow.com/services/ladies/hair-styling/head-massage)
+- [Roller Setting](https://inspiglow.com/services/ladies/hair-styling/roller-setting)
+- [Make Up](https://inspiglow.com/services/ladies/make-up)
+- [Base Makeup](https://inspiglow.com/services/ladies/make-up/base-makeup)
+- [Eye Makeup](https://inspiglow.com/services/ladies/make-up/eye-makeup)
+- [Party Make Up](https://inspiglow.com/services/ladies/make-up/party-make-up)
+- [Engagement Makeup](https://inspiglow.com/services/ladies/make-up/engagement-makeup)
+- [Bridal & Reception Make Up](https://inspiglow.com/services/ladies/make-up/bridal-reception-make-up)
+- [Facials & Rituals](https://inspiglow.com/services/ladies/facials-rituals)
+- [Bleach](https://inspiglow.com/services/ladies/facials-rituals/bleach)
+- [Hair Treatments (Ladies)](https://inspiglow.com/services/ladies/hair-treatments)
+- [Hair Volumizing](https://inspiglow.com/services/ladies/hair-treatments/hair-volumizing)
+- [Scalp Treatment (Ladies)](https://inspiglow.com/services/ladies/hair-treatments/scalp-treatment)
+- [Nail Care](https://inspiglow.com/services/ladies/nail-care)
+- [Nail Filling](https://inspiglow.com/services/ladies/nail-care/nail-filling)
+- [Hand & Feet](https://inspiglow.com/services/ladies/hand-feet)
+- [Spa Manicure](https://inspiglow.com/services/ladies/hand-feet/spa-manicure)
+- [Spa Pedicure](https://inspiglow.com/services/ladies/hand-feet/spa-pedicure)
+- [Hair Texture (Ladies)](https://inspiglow.com/services/ladies/hair-texture)
+- [Rebonding (Ladies)](https://inspiglow.com/services/ladies/hair-texture/rebonding)
+- [Perming (Ladies)](https://inspiglow.com/services/ladies/hair-texture/perming)
+- [Colour Protection](https://inspiglow.com/services/ladies/hair-texture/colour-protection)
+- [Hair Smoothening (Ladies)](https://inspiglow.com/services/ladies/hair-texture/hair-smoothening)
+- [Hair Keratin Treatment](https://inspiglow.com/services/ladies/hair-texture/hair-keratin-treatment)
+
+## Hair, Nail, Body & Skin Care Services
+
+- [Hair Services (overview)](https://inspiglow.com/services/hair-services)
+- [Hair Wash](https://inspiglow.com/services/hair-services/hair-wash)
+- [Hair Styling](https://inspiglow.com/services/hair-services/hair-styling)
+- [Hair Spa](https://inspiglow.com/services/hair-services/hair-spa)
+- [Hair Massage](https://inspiglow.com/services/hair-services/hair-massage)
+- [Nail Services (overview)](https://inspiglow.com/services/nail-services)
+- [Nail Art](https://inspiglow.com/services/nail-services/nail-art)
+- [Permanent Nail Paint](https://inspiglow.com/services/nail-services/permanent-nail-paint)
+- [Refill](https://inspiglow.com/services/nail-services/refill)
+- [Body Services (overview)](https://inspiglow.com/services/body-services)
+- [Face Pack](https://inspiglow.com/services/body-services/face-pack)
+- [D Tan](https://inspiglow.com/services/body-services/d-tan)
+- [Body Massage](https://inspiglow.com/services/body-services/body-massage)
+- [Body Polishing](https://inspiglow.com/services/body-services/body-polishing)
+- [Skin Care Services (overview)](https://inspiglow.com/services/skin-care-services)
+- [Threading](https://inspiglow.com/services/skin-care-services/threading)
+- [Cleanup Services](https://inspiglow.com/services/skin-care-services/cleanup-services)
+- [Facial Services](https://inspiglow.com/services/skin-care-services/facial-services)
+- [Massage Services](https://inspiglow.com/services/skin-care-services/massage-services)
+- [Waxing Services](https://inspiglow.com/services/skin-care-services/waxing-services)
+- [Manicure and Pedicure Services](https://inspiglow.com/services/skin-care-services/manicure-and-pedicure-services)
+
+## Bridal, Groom & Home Services
+
+- [Pre Wedding Shoot](https://inspiglow.com/services/pre-wedding-shoot)
+- [Groom Packages](https://inspiglow.com/services/groom-packages)
+- [Mehandi Service Packages](https://inspiglow.com/services/mehandi-service-packages)
+- [Home Services](https://inspiglow.com/services/home-services): Salon-quality hair, waxing, and massage services delivered at the client's home in Lucknow.
+
+## Academy (Makeup Training Courses)
+
+- [One Month Basic to Advance Professional Makeup Course](https://inspiglow.com/one-month-basic-to-advance-professional-makeup-course)
+- [Advanced Skill Upgrade Course for Makeup Artists](https://inspiglow.com/advanced-skill-upgrade-course-for-makeup-artists)
+- [Bridal Makeup Masterclass](https://inspiglow.com/bridal-makeup-masterclass)
+- [Self Makeup Course](https://inspiglow.com/self-makeup-course)
+
+## Local Areas Served (Lucknow Neighborhoods)
+
+- [Alambagh](https://inspiglow.com/location/alambagh)
+- [Aliganj](https://inspiglow.com/location/aliganj)
+- [Ashiyana](https://inspiglow.com/location/ashiyana)
+- [Chinhat](https://inspiglow.com/location/chinhat)
+- [Chowk](https://inspiglow.com/location/chowk)
+- [Gomti Nagar](https://inspiglow.com/location/gomti-nagar)
+- [Hazratganj](https://inspiglow.com/location/hazratganj)
+- [Indra Nagar](https://inspiglow.com/location/indra-nagar)
+- [Jankipuram](https://inspiglow.com/location/jankipuram)
+- [Krishna Nagar](https://inspiglow.com/location/krishna-nagar)
+- [Nishatganj](https://inspiglow.com/location/nishatganj)
+- [Telibagh](https://inspiglow.com/location/telibagh)
+- [Vikas Nagar](https://inspiglow.com/location/vikas-nagar)
+
+## Blog / Guides
+
+- [Popular Hottest Haircuts Trends 2026 For Women](https://inspiglow.com/hair/popular-hottest-haircuts-trends-2026-for-women)
+- [InspiGlow: Redefining Beauty at the Heart of Gomti Nagar, Lucknow](https://inspiglow.com/makeup/inspiglow-redefining-beauty-at-the-heart-of-gomti-nagar-lucknow)
+- [Beauty, Confidence, and the Glow That Speaks Volumes](https://inspiglow.com/cosmetics/beauty-confidence-and-the-glow-that-speaks-volumes)
+
+## Optional
+
+- [Facebook Share](https://www.facebook.com/sharer/sharer.php?u=https://inspiglow.com/)
+- [LinkedIn Share](https://www.linkedin.com/shareArticle?mini=true&url=https://inspiglow.com/)
+- [Twitter/X Share](https://twitter.com/intent/tweet?url=https://inspiglow.com/&text=Check%20out%20this%20website!)
+- [Pinterest Share](https://pinterest.com/pin/create/button/?url=https://inspiglow.com/&media=&description=Check%20out%20this%20website!)

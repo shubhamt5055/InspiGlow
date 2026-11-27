@@ -1,0 +1,213 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../../components/ServicesSidebar.astro';
+
+const detailed_services = [
+  {
+    "title": "Beard Trim",
+    "items": [
+      "Shapes and defines your beard",
+      "Maintains a clean and well-groomed appearance",
+      "Helps to control unruly and stray hairs",
+      "Enhances facial features and symmetry",
+      "Gives a polished and professional look",
+      "Removes split ends and damaged hair",
+      "Provides a neat and tidy appearance",
+      "Creates a more defined and sculpted beard shape",
+      "Allows for better beard maintenance and styling",
+      "Enhances overall facial grooming and style",
+      "Hair Spa"
+    ],
+    "rating": 5,
+    "reviews": 240,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Beard Colour",
+    "items": [
+      "Adds depth and dimension to your beard",
+      "Covers gray or white hairs for a youthful look",
+      "Enhances and defines your beard's natural color",
+      "Provides a more uniform and consistent beard color",
+      "Allows for customization and experimentation with different shades",
+      "Creates a bold and statement-making beard style",
+      "Matches your beard color with your hair or personal style",
+      "Adds a touch of sophistication and refinement to your appearance",
+      "Boosts confidence and self-esteem by achieving your desired beard color",
+      "Helps to create a more cohesive and polished overall look"
+    ],
+    "rating": 5,
+    "reviews": 98,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Beard Styling",
+    "items": [
+      "Defines and shapes your beard to suit your desired style",
+      "Enhances your facial features and complements your face shape",
+      "Adds a touch of personality and uniqueness to your overall look",
+      "Creates a polished and well-groomed appearance",
+      "Allows for creative expression and experimentation with different styles",
+      "Helps to maintain a neat and tidy beard",
+      "Enhances the symmetry and balance of your facial hair",
+      "Gives you the ability to create a variety of looks, from rugged to sophisticated",
+      "Provides versatility in styling options, such as a full beard, goatee, or mustache",
+      "Elevates your overall grooming routine and attention to detail."
+    ],
+    "rating": 5,
+    "reviews": 20,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Shave",
+    "items": [
+      "Provides a clean and fresh look",
+      "Removes excess hair for a smooth and neat appearance",
+      "Helps to maintain a well-groomed and professional image",
+      "Allows for a closer shave and smoother skin texture",
+      "Removes dead skin cells and promotes healthy skin",
+      "Offers a convenient and time-saving grooming option",
+      "Creates a defined and sharp jawline",
+      "Helps to shape and contour your facial features",
+      "Provides a refreshing and invigorating sensation",
+      "Allows for easy maintenance and control over beard growth"
+    ],
+    "rating": 5,
+    "reviews": 38,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Luxury Shave & Beard Spa",
+    "items": [
+      "Offers a pampering and indulgent grooming experience",
+      "Combines the benefits of a traditional shave with a soothing beard treatment",
+      "Uses high-quality products and techniques for optimal results",
+      "Provides a close and comfortable shave for a smooth finish",
+      "Relaxes and rejuvenates the skin, leaving it refreshed and revitalized",
+      "Hydrates and nourishes the beard, promoting healthier growth",
+      "Incorporates hot towels and pre-shave oils for a luxurious experience",
+      "Includes a facial massage to stimulate circulation and promote relaxation",
+      "Addresses common shaving concerns such as irritation and ingrown hairs",
+      "Enhances the overall grooming routine with a touch of luxury and self-care."
+    ],
+    "rating": 5,
+    "reviews": 38,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  }
+];
+---
+
+<Layout slug="beard-grooming">
+<Breadcrumb
+    title="Beard Grooming In Lucknow"
+    items={[{ label: 'Beard Grooming', href: '' }]}
+    backgroundImage="/assets/images/breadcrumbs/gents-services.jpg"
+  />
+
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/17.jpg" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+                    <h2>
+                        Beard Grooming at Inspiglow: Elevate Your Style
+                    </h2>
+                    <p>
+                        A well-groomed beard makes a lasting impression, and at Inspiglow, we're here to help you maintain the perfect look. Whether you're after a sharp trim, a fresh shave, or a relaxing beard spa, our professionals provide top-tier beard grooming services. So, if you're searching for a <a href="/services/gents/beard-grooming"> beard grooming service near Indira Nagar, Lucknow, Uttar Pradesh</a>, or just Googling, look no further than Inspiglow—the best men's parlor in Lucknow for a grooming experience like no other.
+                    </p>
+                    <h3>
+                        Our Beard Grooming Services
+
+                    </h3>
+
+                    <p>
+                        At Inspiglow, we offer a range of beard grooming services tailored to suit your style and preferences:
+                    </p>
+
+                    <ul>
+                        <li><strong>Beard Trimming:</strong> Keep your beard neat and tidy with our precision trimming service. Our stylists ensure your beard is shaped to perfection, maintaining its sharpness while enhancing your facial features.</li>
+                        <li><strong>Beard Styling:</strong> Whether you prefer a classic look or something trendier, we offer expert beard styling to give your beard the unique shape that matches your personality.</li>
+                        <li><strong>Clean Shave:</strong> Experience a smooth and refreshing shave at Inspiglow, the best mens hair salon in Lucknow. We use high-quality products and techniques to provide a close, comfortable shave, leaving your skin feeling rejuvenated.</li>
+                        <li><strong>Beard Spa:</strong> Pamper your beard with our relaxing beard spa treatments. Our team uses nourishing oils and balms to condition and soften your beard, promoting healthy growth and adding a luxurious shine.</li>
+                    </ul>
+
+                    <h3>
+                        Why Choose Inspiglow for Beard Grooming?
+                    </h3>
+                    <ul>
+                        <li><strong>Expert Stylists:</strong> Our skilled barbers at Inspiglow, have years of experience in beard grooming. From the latest trends to classic styles, we provide expert advice and flawless execution.</li>
+                        <li><strong>Top-Tier Hygiene:</strong>
+                            Cleanliness is paramount to us. We maintain strict hygiene standards to ensure a safe and refreshing grooming experience at our <a href="/services/gents/beard-grooming"> best beard grooming service near me</a>
+                        </li>
+                        <li><strong>Convenient Salon-at-Home Services:</strong>
+                            Can’t make it to the salon? No worries! With our at-home salon services, you can enjoy professional <a href="/services/gents/beard-grooming"> beard grooming services near Lucknow, Uttar Pradesh</a>, right from the comfort of your home. Our experienced barbers will come to you, ensuring the same level of care and precision.
+                        </li>
+                        <li><strong>Personalized Care:</strong> Every beard is unique, and we understand that. Our grooming sessions are tailored to your specific needs and preferences, ensuring you leave feeling confident and refreshed.</li>
+                    </ul>
+
+                    <h3>
+                        Grooming in Comfort: Home Services Available
+                    </h3>
+                    <p>
+                        We know your time is valuable. That’s why we offer at home services, including haircut and beard grooming. Our mobile team brings everything you need for a professional grooming session right to your door.
+                    </p>
+                    <h3>
+                        Book Your Appointment Today
+                    </h3>
+                    <p>
+                        Experience the best in beard grooming at Inspiglow, the best hair salon in Lucknow. Whether you visit us or prefer our parlour at home services, we are committed to giving you a top-tier grooming experience. Book your appointment today and enjoy the finest beard care in Lucknow.
+                    </p>
+
+                   <section class="services  xs_mb_50" style="background: url(/assets/images/background_shapes.jpg);">
+                        <div class="container">
+
+                            <div class="row">
+            {detailed_services.map((service) => (
+                <div class="col-lg-12 wow fadeInUp" style="padding:0px;" data-wow-duration="1s">
+                    <div class="services_item">
+                        <div class="services_text">
+                            {service.title && <h3 class="title">{service.title}</h3>}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                                <ul>
+                                    {service.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="services_btn_area">
+                                <a class="read_btn" href={"/" + service.btn_link}>{service.btn_text}</a>
+                                <p>
+                                    {Array.from({ length: Math.round(service.rating || 5) }).map(() => (
+                                        <i class="fas fa-star" />
+                                    ))}
+                                    <span>{service.reviews}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

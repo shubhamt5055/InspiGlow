@@ -1,0 +1,26 @@
+---
+import { counters } from '../../data/home';
+---
+
+<section class="bg-white py-14 sm:py-[4.5rem]" aria-label="InspiGlow Statistics">
+  <div class="container-x">
+    <div class="grid grid-cols-2 justify-items-center gap-4 sm:gap-8 lg:grid-cols-4">
+      {counters.items.map((c) => (
+        <div class="group flex flex-col items-center text-center">
+          <div class="relative flex h-[140px] w-[140px] items-center justify-center rounded-full border-4 border-accent bg-white p-2.5 transition-transform duration-300 group-hover:-translate-y-1 sm:h-[205px] sm:w-[205px] sm:p-3.5">
+            <span class="absolute -top-[11px] left-1/2 flex -translate-x-1/2 gap-1" aria-hidden="true">
+              <span class="block h-3.5 w-3.5 rounded-full bg-accent"></span>
+              <span class="block h-3.5 w-3.5 rounded-full bg-accent"></span>
+            </span>
+            <div class="flex h-full w-full items-center justify-center rounded-full bg-accent shadow-[0_14px_30px_-12px_rgba(196,93,18,0.55)]">
+              <span class="font-serif text-[1.85rem] font-bold leading-none text-white sm:text-[2.75rem]">
+                <span data-count={c.value}>0</span>+
+              </span>
+            </div>
+          </div>
+          <p class="mt-3 text-sm font-semibold text-[#5c534c] sm:mt-[1.15rem] sm:text-[1.05rem]">{c.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

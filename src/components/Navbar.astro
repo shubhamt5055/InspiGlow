@@ -1,0 +1,246 @@
+---
+// Glowence-style navigation. Menu items and URLs come from InspiGlow's original header (src/data/nav.json).
+import Icon from './glow/ui/Icon.astro';
+import nav from '../data/nav.json';
+import { logo, phone, email } from '../data/home';
+
+type Item = { label: string; href?: string; children?: Item[] };
+const items = nav as Item[];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isSelfActive = (href?: string): boolean =>
+  !!href && (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const isActive = (it: Item): boolean =>
+  isSelfActive(it.href) || (it.children ?? []).some(isActive);
+---
+<header
+  data-nav
+  data-shell
+  class="g-nav fixed inset-x-0 top-0 z-[1000] bg-gradient-to-b from-espresso/85 via-espresso/45 to-transparent transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 [&.is-scrolled]:border-b [&.is-scrolled]:border-white/[0.08] [&.is-scrolled]:bg-espresso/[0.92] [&.is-scrolled]:shadow-[0_10px_30px_rgba(17,14,12,0.4)] [&.is-scrolled]:backdrop-blur-xl"
+>
+  <nav class="container-x relative flex h-[76px] items-center justify-between gap-3" aria-label="Primary">
+    <a href="/" class="flex shrink-0 items-center text-white" aria-label="Inspiglow home">
+      <picture>
+        <source srcset={logo.src} type="image/webp" />
+        <img src={logo.fallback} alt={logo.alt} class="g-logo" width="220" height="106" />
+      </picture>
+    </a>
+
+    <!-- Desktop pill menu (visible from 1024px / lg+) -->
+    <ul class="hidden items-center gap-0.5 rounded-full border border-white/15 bg-espresso/50 p-1 backdrop-blur-md lg:flex">
+      {items.map((it) => (
+        <li class="g-nav-item relative" data-nav-item>
+          {it.href ? (
+            <a
+              href={it.href}
+              class:list={['g-nav-link', isActive(it) && 'is-active']}
+              aria-haspopup={it.children ? 'true' : undefined}
+            >
+              <span>{it.label}</span>
+              {it.children && (
+                <svg class="g-caret" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              )}
+            </a>
+          ) : (
+            <button
+              type="button"
+              data-nav-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              class:list={['g-nav-link', isActive(it) && 'is-active']}
+            >
+              <span>{it.label}</span>
+              <svg class="g-caret" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          )}
+
+          {it.children && (
+            <div class="g-drop">
+              <ul class="g-drop-list" data-lenis-prevent>
+                {it.children.map((c) => (
+                  <li class={c.children?.length ? 'group/sub relative' : undefined}>
+                    {c.children?.length ? (
+                      <>
+                        <a href={c.href} class:list={['g-drop-item', isSelfActive(c.href) && 'is-current']}>
+                          <span>{c.label}</span>
+                          <svg class="h-3.5 w-3.5 text-white/40 transition duration-200 group-hover/sub:text-white group-hover/sub:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="m9 18 6-6-6-6" />
+                          </svg>
+                        </a>
+                        <div class="g-sub-flyout">
+                          <ul class="g-drop-list" data-lenis-prevent>
+                            {c.children.map((s) => (
+                              <li class={s.children?.length ? 'group/sub3 relative' : undefined}>
+                                {s.children?.length ? (
+                                  <>
+                                    <a href={s.href} class:list={['g-drop-item', isSelfActive(s.href) && 'is-current']}>
+                                      <span>{s.label}</span>
+                                      <svg class="h-3.5 w-3.5 text-white/40 transition duration-200 group-hover/sub3:text-white group-hover/sub3:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="m9 18 6-6-6-6" />
+                                      </svg>
+                                    </a>
+                                    <div class="g-sub-flyout-3">
+                                      <ul class="g-drop-list" data-lenis-prevent>
+                                        {s.children.map((x) => (
+                                          <li>
+                                            <a href={x.href} class:list={['g-drop-item', isSelfActive(x.href) && 'is-current']}>
+                                              <span>{x.label}</span>
+                                            </a>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  </>
+                                ) : (
+                                  <a href={s.href} class:list={['g-drop-item', isSelfActive(s.href) && 'is-current']}>
+                                    <span>{s.label}</span>
+                                  </a>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </>
+                    ) : (
+                      <a href={c.href} class:list={['g-drop-item', isSelfActive(c.href) && 'is-current']}>
+                        <span>{c.label}</span>
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <a href={phone.href} class="g-nav-phone hidden xl:inline-flex" aria-label={`Call ${phone.display}`}>
+        <span class="g-nav-phone-icon"><Icon name="phone" size={13} /></span>
+        <span class="g-nav-phone-text">{phone.display}</span>
+      </a>
+      <a href="/contact-us" class="g-btn g-btn-primary !gap-2 !py-1.5 !pl-3.5 !pr-1.5 sm:!gap-3 sm:!pl-5">
+        <span class="g-btn-label !text-[10px] !text-white sm:!text-[11px]">Book Now</span>
+        <span class="g-btn-icon !h-7 !w-7 bg-white text-accent sm:!h-8 sm:!w-8"><Icon name="calendar" size={13} /></span>
+      </a>
+      <button type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" class="g-icon-btn lg:hidden">
+        <span class="sr-only">Open menu</span><Icon name="menu" size={20} />
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile & Tablet drawer (shown below lg / 1024px) -->
+<div id="mobile-menu" data-menu data-shell hidden data-lenis-prevent class="fixed inset-0 z-[1050] overflow-y-auto overscroll-contain bg-espresso/[0.98] backdrop-blur-xl lg:hidden">
+  <div class="container-x sticky top-0 z-10 flex h-[76px] items-center justify-between border-b border-white/10 bg-espresso/95 backdrop-blur-xl">
+    <a href="/" aria-label="Inspiglow home">
+      <picture>
+        <source srcset={logo.src} type="image/webp" />
+        <img src={logo.fallback} alt={logo.alt} class="g-logo" width="220" height="106" />
+      </picture>
+    </a>
+    <button type="button" data-menu-close class="g-icon-btn">
+      <span class="sr-only">Close menu</span><Icon name="x" size={20} />
+    </button>
+  </div>
+
+  <ul class="container-x mt-3 pb-4">
+    {items.map((it) => (
+      <li class="border-b border-white/10">
+        {it.children ? (
+          <details class="g-m-details" open={isActive(it) && it.href !== '/'}>
+            <summary class:list={['g-m-link', isActive(it) && 'is-active']}>
+              <span>{it.label}</span>
+              <svg class="g-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <ul class="g-m-sub">
+              {it.href && (
+                <li>
+                  <a href={it.href} data-menu-link class="g-m-subhead">
+                    <span>All {it.label} &rarr;</span>
+                  </a>
+                </li>
+              )}
+              {it.children.map((c) => (
+                <li>
+                  {c.children?.length ? (
+                    <details class="g-m-details" open={isActive(c)}>
+                      <summary class:list={['g-m-sublink', isActive(c) && 'is-current']}>
+                        <span>{c.label}</span>
+                        <svg class="g-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      </summary>
+                      <ul class="g-m-sub2">
+                        {c.href && (
+                          <li>
+                            <a href={c.href} data-menu-link class="g-m-subhead">
+                              <span>All {c.label} &rarr;</span>
+                            </a>
+                          </li>
+                        )}
+                        {c.children.map((s) => (
+                          <li>
+                            {s.children?.length ? (
+                              <details class="g-m-details g-m-details-3" open={isActive(s)}>
+                                <summary class:list={['g-m-sublink !text-[14px]', isActive(s) && 'is-current']}>
+                                  <span>{s.label}</span>
+                                  <svg class="g-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                                </summary>
+                                <ul class="g-m-sub3">
+                                  {s.href && (
+                                    <li>
+                                      <a href={s.href} data-menu-link class="g-m-subhead !text-[13px]">
+                                        <span>All {s.label} &rarr;</span>
+                                      </a>
+                                    </li>
+                                  )}
+                                  {s.children.map((x) => (
+                                    <li>
+                                      <a href={x.href} data-menu-link class:list={[isSelfActive(x.href) && 'is-current']}>
+                                        <span>{x.label}</span>
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </details>
+                            ) : (
+                              <a href={s.href} data-menu-link class:list={[isSelfActive(s.href) && 'is-current']}>
+                                <span>{s.label}</span>
+                              </a>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : (
+                    <a href={c.href} data-menu-link class:list={['g-m-sublink', isSelfActive(c.href) && 'is-current']}>
+                      <span>{c.label}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : (
+          <a href={it.href} data-menu-link class:list={['g-m-link', isSelfActive(it.href) && 'is-active']}>
+            <span>{it.label}</span>
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+
+  <div class="container-x space-y-3 pb-10">
+    <a href={phone.href} class="g-m-contact"><Icon name="phone" size={15} class="text-accent" /><span>{phone.display}</span></a>
+    <a href={`mailto:${email}`} class="g-m-contact"><Icon name="mail" size={15} class="text-accent" /><span>{email}</span></a>
+    <div class="pt-3">
+      <a href="/contact-us" data-menu-link class="g-btn g-btn-primary">
+        <span class="g-btn-label !text-white">Book Now</span>
+        <span class="g-btn-icon bg-white text-accent"><Icon name="calendar" size={14} /></span>
+      </a>
+    </div>
+  </div>
+</div>

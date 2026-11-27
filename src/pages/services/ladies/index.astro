@@ -1,0 +1,116 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../components/ServicesSidebar.astro';
+
+const services = [
+  {
+    "title": "Hair Cut & Finish",
+    "description": "Our experienced stylists are well-versed in the latest haircutting techniques. Whether you desire a classic style or a contemporary trend, we will work closely with you to create a haircut that suits your face shape, hair texture, and personal style.",
+    "image": "category_icon_1.png",
+    "url": "services/ladies/hair-styling/hair-cut"
+  },
+  {
+    "title": "Hair Colour",
+    "description": "Want to add a touch of vibrancy or cover those pesky gray hairs? Our hair colour services are tailored to meet your specific needs. Our colour specialists will help you choose the perfect shade that complements your skin tone and achieves the desired look.",
+    "image": "category_icon_2.png",
+    "url": "services/ladies/hair-texture/colour-protection"
+  },
+  {
+    "title": "Spa Manicure",
+    "description": "Indulge in a professional spa manicure designed to rejuvenate your hands and nails. This service includes nail shaping, cuticle care, exfoliation, a relaxing hand massage, and the application of premium polish for a clean and polished look.",
+    "image": "category_icon_3.png",
+    "url": "services/ladies/hand-feet/spa-manicure"
+  },
+  {
+    "title": "Hair Treatments",
+    "description": "At Inspiglow, we believe that healthy, beautiful hair is essential to enhancing your overall look. As a leading hair salon in Lucknow, we offer a variety of advanced hair treatments that nourish, and repair your locks.",
+    "image": "category_icon_4.png",
+    "url": "services/ladies/hair-treatments"
+  },
+  {
+    "title": "Skin Care",
+    "description": "We offer premium skincare treatments to refresh and rejuvenate your skin. Whether you need a quick facial or a comprehensive skincare regimen, our experts are here to deliver glowing results that leave your skin feeling healthy, hydrated, and radiant.",
+    "image": "category_icon_5.png",
+    "url": "services/ladies/facials-rituals/bleach"
+  },
+  {
+    "title": "Party Make Up",
+    "description": "Get the perfect glam look for any occasion with our party makeup services. From bold eyes to flawless skin, our expert artists create stunning styles that complement your outfit and personality, making you shine at every event.",
+    "image": "category_icon_6.png",
+    "url": "services/ladies/make-up/party-make-up"
+  }
+];
+---
+
+<Layout slug="ladies">
+<Breadcrumb
+    title="Ladies"
+    items={[{ label: 'Ladies', href: '/services/ladies' }]}
+    backgroundImage="/assets/images/breadcrumbs/ladies-services.jpg"
+  />
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/21.jpg" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+                    <div class="services_content">
+                        <p>
+                            We believe we can have your beautiful hair with our care. You can count on us to get the hair of your dreams at the <a href="/services/ladies"> ladies' beauty studio in Lucknow</a>. Whether you wish to get a haircut or a blow-dry, or colour your hair, we can guarantee to make you smile with our smooth services.
+                        </p>
+                        <h2>
+                            Welcome to Inspiglow Ladies Beauty Studio
+                        </h2>
+                        <p>
+                            Where elegance encounters radiance, and each thread narrates a tale. We think your hair merits the finest care, and at Inspiglow, we’re ready to ensure that it occurs. Whether you’re envisioning a new haircut, a lively blow-dry, or a striking hair colour, our skilled stylists are prepared to create the look you’ve always desired. As soon as you enter, you will encounter fluid, uninterrupted service that ensures you feel cherished, self-assured, and radiant.
+                        </p>
+                        <h4>
+                            At Inspiglow, You're in Good Hands
+                        </h4>
+                        <p>
+                            You can rely on us to assist you in obtaining the hair you desire. At Inspiglow Ladies Beauty Studio, our dedicated team strives to elevate your inherent beauty through artistic flair and genuine care.
+                        </p>
+                        <p>
+                            Whether you're browsing for a <a href="/services/ladies"> ladies' beauty studio in Lucknow near me</a>, curious about the price, or exploring your options through a ladies' beauty studio in Lucknow, we’ve got you covered. Our services are thoughtfully priced and curated to fit your style, budget, and beauty goals.
+                        </p>
+
+                        <h3>
+                            Here are some of the exceptional services we offer
+                        </h3>
+
+                        <div class="categories  xs_mb_70">
+                            <div class="container">
+
+                                <div class="row">
+            {services.map((service) => (
+                <div class="col-xl-6 col-sm-6 col-lg-4 wow fadeInUp" data-wow-duration="1s">
+                    <a href={"/" + service.url} class="text-decoration-none text-dark">
+                        <div class="single_categories">
+                            <span>
+                                <img src={"/assets/images/" + service.image} alt="category" class="img-fluid w-100" />
+                            </span>
+                            <h4>{service.title}</h4>
+                            <p>{service.description}</p>
+                        </div>
+                    </a>
+                </div>
+            ))}
+        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

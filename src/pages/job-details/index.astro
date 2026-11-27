@@ -1,0 +1,7 @@
+---
+const slug = Astro.url.searchParams.get('slug') || Astro.url.searchParams.get('id');
+if (slug) {
+  return Astro.redirect(`/job-details/${slug}`, 301);
+}
+return Astro.redirect('/career', 301);
+---

@@ -1,0 +1,288 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { getBlogs } from "../lib/db";
+
+export const prerender = false;
+
+const url = new URL(Astro.request.url);
+const selectedCategory =
+  url.searchParams.get("category")?.toLowerCase().trim() || null;
+const page = parseInt(url.searchParams.get("page") || "1", 10);
+const limit = 5;
+const offset = (page - 1) * limit;
+
+const allowedCategories = [
+  "uncategorized",
+  "cosmetics",
+  "hair",
+  "makeup",
+  "massage-services",
+  "spa",
+];
+const validCategory =
+  selectedCategory && allowedCategories.includes(selectedCategory)
+    ? selectedCategory
+    : null;
+
+const { blogs, total } = await getBlogs(null, validCategory, limit, offset);
+const totalPages = Math.ceil(total / limit);
+
+const featuredBlog = blogs.length > 0 ? blogs[0] : null;
+const regularBlogs = blogs.slice(1);
+
+function getCategory(cat?: string | null) {
+  const c = (cat || "").toLowerCase().trim();
+  return allowedCategories.includes(c) ? c : "uncategorized";
+}
+
+function formatDate(dateStr?: string | null) {
+  if (!dateStr) return "Recent";
+  try {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  } catch (e) {
+    return dateStr;
+  }
+}
+
+function truncate(text?: string | null, len = 150) {
+  const stripped = (text || "").replace(/<[^>]+>/g, "").trim();
+  return stripped.length > len ? stripped.slice(0, len) + "..." : stripped;
+}
+---
+
+<Layout slug="blog">
+  <Breadcrumb
+    title={validCategory ? validCategory : "Blog"}
+    capitalizeTitle={true}
+    items={[
+      { label: "blogs", href: "/blog" },
+      ...(validCategory ? [{ label: validCategory, href: `/${validCategory}` }] : []),
+    ]}
+  />
+
+  <!--=====================================
+          BLOG GRID START
+      =====================================-->
+  <section class="blog_page mt_95 xs_mt_45">
+    <div class="container">
+      <div class="row">
+        {featuredBlog ? (
+          <>
+            <!-- Featured Blog -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-duration="1s">
+              <div class="featured_blog">
+                <div class="featured_blog_img">
+                  <img
+                    src={
+                      "/blog-images/" +
+                      (featuredBlog.img || "featured_blog_img.jpg")
+                    }
+                    alt={featuredBlog.blog_title}
+                    class="img-fluid w-100"
+                  />
+                </div>
+                <div class="featured_blog_text">
+                  <ul class="d-flex flex-wrap justify-content-between">
+                    <li>
+                      <i class="fas fa-user"></i> Admin
+                    </li>
+                    <li>
+                      <i class="fas fa-calendar-alt"></i>{" "}
+                      {formatDate(featuredBlog.created_at)}
+                    </li>
+                  </ul>
+                  <a
+                    class="title"
+                    href={
+                      "/" +
+                      getCategory(featuredBlog.blogcategory) +
+                      "/" +
+                      featuredBlog.blogurl
+                    }
+                  >
+                    {featuredBlog.blog_title}
+                  </a>
+                  <p>{truncate(featuredBlog.blog_content, 150)}</p>
+                  <a
+                    class="read_more_btn"
+                    href={
+                      "/" +
+                      getCategory(featuredBlog.blogcategory) +
+                      "/" +
+                      featuredBlog.blogurl
+                    }
+                  >
+                    read more <i class="far fa-long-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Regular Blogs Column -->
+            <div class="col-lg-6">
+              <div class="row">
+                {regularBlogs.slice(0, 2).map((blog) => (
+                  <div class="col-xl-12 wow fadeInUp" data-wow-duration="1s">
+                    <div class="single_blog">
+                      <div class="single_blog_img">
+                        <img
+                          src={"/blog-images/" + (blog.img || "blog_img_1.jpg")}
+                          alt={blog.blog_title}
+                          class="img-fluid w-100"
+                        />
+                      </div>
+                      <div class="single_blog_text">
+                        <ul class="d-flex flex-wrap justify-content-between">
+                          <li>
+                            <i class="fas fa-user"></i> Admin
+                          </li>
+                          <li>
+                            <i class="fas fa-calendar-alt"></i>{" "}
+                            {formatDate(blog.created_at)}
+                          </li>
+                        </ul>
+                        <a
+                          class="title"
+                          href={
+                            "/" +
+                            getCategory(blog.blogcategory) +
+                            "/" +
+                            blog.blogurl
+                          }
+                        >
+                          {blog.blog_title}
+                        </a>
+                        <p>{truncate(blog.blog_content, 85)}</p>
+                        <a
+                          class="blog_read_btn"
+                          href={
+                            "/" +
+                            getCategory(blog.blogcategory) +
+                            "/" +
+                            blog.blogurl
+                          }
+                        >
+                          read more <i class="far fa-long-arrow-right"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Bottom Row Blogs -->
+            {regularBlogs.slice(2).map((blog) => (
+              <div class="col-lg-6 wow fadeInUp" data-wow-duration="1s">
+                <div class="single_blog">
+                  <div class="single_blog_img">
+                    <img
+                      src={"/blog-images/" + (blog.img || "blog_img_1.jpg")}
+                      alt={blog.blog_title}
+                      class="img-fluid w-100"
+                    />
+                  </div>
+                  <div class="single_blog_text">
+                    <ul class="d-flex flex-wrap justify-content-between">
+                      <li>
+                        <i class="fas fa-user"></i> Admin
+                      </li>
+                      <li>
+                        <i class="fas fa-calendar-alt"></i>{" "}
+                        {formatDate(blog.created_at)}
+                      </li>
+                    </ul>
+                    <a
+                      class="title"
+                      href={
+                        "/" +
+                        getCategory(blog.blogcategory) +
+                        "/" +
+                        blog.blogurl
+                      }
+                    >
+                      {blog.blog_title}
+                    </a>
+                    <p>{truncate(blog.blog_content, 85)}</p>
+                    <a
+                      class="blog_read_btn"
+                      href={
+                        "/" +
+                        getCategory(blog.blogcategory) +
+                        "/" +
+                        blog.blogurl
+                      }
+                    >
+                      read more <i class="far fa-long-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </>
+        ) : (
+          <div class="col-12">
+            <p class="text-center">
+              No blogs available{validCategory ? ` in this category` : ""}.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <!-- Pagination -->
+      {totalPages > 1 && (
+        <div class="pagination mt_50">
+          <div class="row">
+            <div class="col-12">
+              <nav aria-label="...">
+                <ul class="pagination">
+                  {page > 1 && (
+                    <li class="page-item">
+                      <a
+                        class="page-link"
+                        href={`?page=${page - 1}${validCategory ? `&category=${validCategory}` : ""}`}
+                      >
+                        <i class="fas fa-chevron-double-left"></i>
+                      </a>
+                    </li>
+                  )}
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                    (i) => (
+                      <li
+                        class={`page-item ${i === page ? "active" : ""}`}
+                        aria-current={i === page ? "page" : undefined}
+                      >
+                        <a
+                          class="page-link"
+                          href={`?page=${i}${validCategory ? `&category=${validCategory}` : ""}`}
+                        >
+                          {String(i).padStart(2, "0")}
+                        </a>
+                      </li>
+                    ),
+                  )}
+                  {page < totalPages && (
+                    <li class="page-item">
+                      <a
+                        class="page-link"
+                        href={`?page=${page + 1}${validCategory ? `&category=${validCategory}` : ""}`}
+                      >
+                        <i class="fas fa-chevron-double-right"></i>
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,147 @@
+---
+import Icon from './ui/Icon.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+import { blog } from '../../data/home';
+
+interface Post {
+  title: string;
+  href: string;
+  image: string;
+  category: string;
+  date: string;
+  iso: string;
+  excerpt: string;
+}
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+const featured = posts[0];
+const sidePosts = posts.slice(1, 3);
+---
+
+<section id="journal" class="section-y bg-white" aria-labelledby="journal-title">
+  <div class="container-x">
+    <SectionHeading tag={blog.tag} title={blog.title} titleId="journal-title" align="center" class="mb-11 capitalize" />
+
+    {posts.length ? (
+      <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-2">
+        <!-- Left Column: Featured Blog Card -->
+        {featured && (
+          <article class="group">
+            <div class="h-[340px] overflow-hidden rounded-md bg-cream sm:h-[400px]">
+              <img
+                src={featured.image}
+                alt={featured.title}
+                class="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.08]"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="relative z-10 mx-auto -mt-[54px] w-[88%] rounded-md border border-[#f1ece4] bg-white p-[1.4rem] shadow-[5px_8px_30px_rgba(31,26,23,0.08)]">
+              <ul class="m-0 flex flex-wrap items-center gap-4 p-0">
+                <li class="inline-flex items-center gap-1.5 text-sm text-ink">
+                  <span class="inline-flex items-center text-accent" aria-hidden="true">
+                    <Icon name="user-fill" size={13} />
+                  </span>
+                  <span>{blog.author}</span>
+                </li>
+                <li class="inline-flex items-center gap-1.5 text-sm text-ink">
+                  <span class="inline-flex items-center text-accent" aria-hidden="true">
+                    <Icon name="calendar" size={13} />
+                  </span>
+                  <time datetime={featured.iso}>{featured.date}</time>
+                </li>
+              </ul>
+
+              <h3 class="my-3 line-clamp-2 font-serif text-[1.45rem] font-bold leading-snug text-ink">
+                <a href={featured.href} class="text-inherit no-underline transition-colors hover:text-accent">
+                  {featured.title}
+                </a>
+              </h3>
+
+              <p class="line-clamp-3 text-sm leading-relaxed text-[#5c534c]">{featured.excerpt}</p>
+
+              <a
+                href={featured.href}
+                class="mt-4 flex items-center justify-between border-t-2 border-[#f1ece4] pt-3.5 text-[0.92rem] font-medium text-accent no-underline transition-colors hover:text-ink"
+              >
+                <span>Read More</span>
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          </article>
+        )}
+
+        <!-- Right Column: 2 Stacked Horizontal Blog Cards -->
+        <div class="flex flex-col gap-[1.65rem]">
+          {sidePosts.map((p) => (
+            <article class="group flex flex-col overflow-hidden rounded-md border border-transparent bg-white shadow-[5px_8px_30px_rgba(31,26,23,0.06)] transition duration-300 hover:border-[#e6ddd2] hover:shadow-[0_14px_36px_-14px_rgba(31,26,23,0.14)] sm:min-h-[278px] sm:flex-row">
+              <div class="h-[220px] w-full shrink-0 overflow-hidden bg-cream sm:h-auto sm:w-[41%]">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  class="block h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.08]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="flex min-w-0 flex-1 flex-col justify-between p-5 sm:px-[1.35rem]">
+                <div>
+                  <ul class="m-0 flex flex-wrap items-center gap-4 p-0">
+                    <li class="inline-flex items-center gap-1.5 text-[0.82rem] text-ink">
+                      <span class="inline-flex items-center text-accent" aria-hidden="true">
+                        <Icon name="user-fill" size={12} />
+                      </span>
+                      <span>{blog.author}</span>
+                    </li>
+                    <li class="inline-flex items-center gap-1.5 text-[0.82rem] text-ink">
+                      <span class="inline-flex items-center text-accent" aria-hidden="true">
+                        <Icon name="calendar" size={12} />
+                      </span>
+                      <time datetime={p.iso}>{p.date}</time>
+                    </li>
+                  </ul>
+
+                  <h3 class="my-3 line-clamp-2 font-serif text-[1.32rem] font-bold leading-snug text-ink">
+                    <a href={p.href} class="text-inherit no-underline transition-colors hover:text-accent">
+                      {p.title}
+                    </a>
+                  </h3>
+
+                  <p class="line-clamp-3 text-sm leading-relaxed text-[#5c534c]">{p.excerpt}</p>
+                </div>
+
+                <a
+                  href={p.href}
+                  class="mt-4 flex items-center justify-between border-t-2 border-[#f1ece4] pt-3.5 text-[0.92rem] font-medium text-accent no-underline transition-colors hover:text-ink"
+                >
+                  <span>Read More</span>
+                  <Icon name="arrow-right" size={15} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="g-card mt-12 p-10 text-center">
+        <h3 class="font-serif text-3xl">{blog.emptyTitle}</h3>
+        <p class="lede mx-auto mt-3 max-w-md">{blog.emptyText}</p>
+      </div>
+    )}
+
+    <div class="mt-10 flex justify-center">
+      <a href={blog.allLink.href} class="g-cta-btn">
+        <span>All Blogs</span>
+        <span class="g-cta-icon" aria-hidden="true">
+          <Icon name="arrow-right" size={14} />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

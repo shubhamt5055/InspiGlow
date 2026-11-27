@@ -1,0 +1,147 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../components/ServicesSidebar.astro';
+
+const detailed_services = [
+  {
+    "title": "Silver Package",
+    "items": [
+      "25 Stunning Pictures: Relive your special moments with 25 high-quality photographs.",
+      "2 Elegant Dresses: Choose from two gorgeous outfits to complement your love story.",
+      "1 Beautiful Location: Capture your romance at one picturesque location of your choice.",
+      "Makeup: Feel free to do your own makeup to ensure it matches your personal style.",
+      "Ideal for couples who want a classic and intimate shoot that focuses on capturing the essence of their love."
+    ],
+    "rating": 5,
+    "reviews": 240,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Gold Package",
+    "items": [
+      "40 Breathtaking Pictures: Enjoy a wider range of beautifully captured moments with 40 high-resolution photos.",
+      "3 Stylish Dresses: Wear three fabulous outfits for a variety of stunning looks.",
+      "2 Exquisite Locations: Choose two stunning locations to add diverse backdrops to your shoot.",
+      "Professional Makeup: Our expert makeup artists will enhance your look for a flawless finish.",
+      "Perfect for couples who want a more extensive collection of memories and a blend of different settings."
+    ],
+    "rating": 5,
+    "reviews": 98,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Diamond Package",
+    "items": [
+      "60 Gorgeous Pictures: Cherish 60 high-quality photos that capture every magical moment.",
+      "4 Fashionable Dresses: Transform your look with four elegant outfits.",
+      "3 Gorgeous Locations: Enjoy a diverse range of beautiful locations for a truly unique experience.",
+      "Complete Makeup and Styling: Our professional team will handle your makeup and styling to ensure you look absolutely stunning.",
+      "The ultimate choice for couples seeking a luxurious experience with a full range of outfits and settings."
+    ],
+    "rating": 5,
+    "reviews": 20,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  }
+];
+---
+
+<Layout slug="pre-wedding-shoot">
+<Breadcrumb
+    title="Pre-Wedding Shoot"
+    items={[{ label: 'Pre-Wedding Shoot', href: '#' }]}
+    backgroundImage="/assets/images/breadcrumbs/pre-wedding-shoot.jpg"
+  />
+
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp xs_mb_50" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/gallery/img15.webp" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+                    <h2>
+                        Capture Your Love Story with Our Pre-Wedding Shoot Packages in Lucknow
+                    </h2>
+                    <p>
+                        Celebrate your journey to forever with a pre-wedding shoot that captures every beautiful moment. At Inspiglow, we offer three carefully curated pre-wedding shoot packages in Lucknow to suit your style and preferences. Whether you envision a classic, luxurious, or ultra-glamorous shoot, we have the perfect package for you.
+                    </p>
+                    <h3>
+                        Our Pre-Wedding Shoot Packages
+                    </h3>
+
+                    <section class="services  xs_mb_70" style="background: url(/assets/images/background_shapes.jpg);">
+    <div class="container">
+
+        <div class="row">
+            {detailed_services.map((service) => (
+                <div class="col-lg-12 wow fadeInUp" style="padding:0px;" data-wow-duration="1s">
+                    <div class="services_item">
+                        <div class="services_text">
+                            {service.title && <h3 class="title">{service.title}</h3>}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                                <ul>
+                                    {service.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="services_btn_area">
+                                <a class="read_btn" href={"/" + service.btn_link}>{service.btn_text}</a>
+                                <p>
+                                    {Array.from({ length: Math.round(service.rating || 5) }).map(() => (
+                                        <i class="fas fa-star" />
+                                    ))}
+                                    <span>{service.reviews}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+
+                    <h3>
+                        Why Choose Our Pre-Wedding Shoot?
+                    </h3>
+                    <h4>Professional Quality:</h4>
+                    <p>Our team of skilled photographers and makeup artists ensure that every shot is perfect, delivering stunning, high-resolution images you’ll cherish forever.</p>
+
+                    <h4>Personalized Experience:</h4>
+                    <p>We work with you to understand your vision and preferences, ensuring that the shoot reflects your unique love story.</p>
+
+                    <h4>Memorable Moments</h4>
+                    <p>Capture the joy, excitement, and romance of your engagement with beautiful photographs that you’ll treasure for a lifetime.</p>
+
+                    <h3>Book Your Pre-Wedding Shoot Today!</h3>
+                    <p>Choose the package that best suits your needs and let us help you create unforgettable memories. For more details on pricing and to schedule your shoot, please contact us directly or visit our Booking Page.</p>
+
+                    <p>Celebrate your love with a pre-wedding shoot that’s as special as your journey together.</p>
+
+                    <h3>Schedule Your Pre-Wedding Shoot</h3>
+                    <p>For the best pre-wedding shoot in Lucknow, explore our pre-wedding photography and discover why we’re the top choice in Lucknow. Book now to enjoy our pre-wedding shoot packages in Lucknow, tailored to capture every moment of your love story.</p>
+
+
+
+
+
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/glow/Hero.astro';
+import About from '../components/glow/About.astro';
+import Features from '../components/glow/Features.astro';
+import Gallery from '../components/glow/Gallery.astro';
+import Services from '../components/glow/Services.astro';
+import Process from '../components/glow/Process.astro';
+import Categories from '../components/glow/Categories.astro';
+import Counters from '../components/glow/Counters.astro';
+import Team from '../components/glow/Team.astro';
+import Testimonials from '../components/glow/Testimonials.astro';
+import Journal from '../components/glow/Journal.astro';
+import OrbitCTA from '../components/glow/OrbitCTA.astro';
+import { getBlogs } from '../lib/db';
+const { blogs } = await getBlogs(null, null, 3, 0);
+
+const allowedCategories = ['uncategorized', 'cosmetics', 'hair', 'makeup', 'massage-services', 'spa'];
+function getCategory(cat?: string | null) {
+  const c = (cat || '').toLowerCase().trim();
+  return allowedCategories.includes(c) ? c : 'uncategorized';
+}
+function formatDate(dateStr?: string | null) {
+  if (!dateStr) return 'Recent';
+  try {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  } catch (e) {
+    return dateStr;
+  }
+}
+function isoDate(dateStr?: string | null) {
+  const d = new Date(dateStr || '');
+  return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
+}
+function truncate(text?: string | null, len = 150) {
+  const stripped = (text || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+  return stripped.length > len ? stripped.slice(0, len) + '...' : stripped;
+}
+
+const posts = blogs.slice(0, 3).map((b) => ({
+  title: b.blog_title,
+  href: '/' + getCategory(b.blogcategory) + '/' + b.blogurl,
+  image: '/blog-images/' + (b.img || 'featured_blog_img.jpg'),
+  category: getCategory(b.blogcategory),
+  date: formatDate(b.created_at),
+  iso: isoDate(b.created_at),
+  excerpt: truncate(b.blog_content, 130),
+}));
+---
+
+<Layout slug="home">
+  <main id="main">
+    <Hero />
+    <About />
+    <Features />
+    <Gallery />
+    <Services />
+    <Process />
+    <Categories />
+    <Counters />
+    <Team />
+    <Testimonials />
+    <Journal posts={posts} />
+    <OrbitCTA />
+  </main>
+</Layout>

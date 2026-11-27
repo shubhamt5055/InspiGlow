@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getBlogs } from '../../lib/db';
+
+export const prerender = false;
+
+const { category } = Astro.params;
+const allowedCategories = ['uncategorized', 'cosmetics', 'hair', 'makeup', 'massage-services', 'spa'];
+
+const catLower = (category || '').toLowerCase().trim();
+if (!allowedCategories.includes(catLower)) {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const url = new URL(Astro.request.url);
+const page = parseInt(url.searchParams.get('page') || '1', 10);
+const limit = 9;
+const offset = (page - 1) * limit;
+
+const { blogs, total } = await getBlogs(null, catLower, limit, offset);
+const totalPages = Math.ceil(total / limit);
+
+function formatDate(dateStr?: string | null) {
+  if (!dateStr) return 'Recent';
+  try {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  } catch (e) {
+    return dateStr;
+  }
+}
+
+function truncate(text?: string | null, len = 100) {
+  const stripped = (text || '').replace(/<[^>]+>/g, '').trim();
+  return stripped.length > len ? stripped.slice(0, len) + '...' : stripped;
+}
+
+const categoryDisplayNames: Record<string, string> = {
+  'uncategorized': 'Uncategorized',
+  'cosmetics': 'Cosmetics',
+  'hair': 'Hair',
+  'makeup': 'Makeup',
+  'massage-services': 'Massage Services',
+  'spa': 'Spa'
+};
+const displayName = categoryDisplayNames[catLower] || catLower;
+const isKnownCategory = ['cosmetics', 'hair', 'makeup', 'spa'].includes(catLower);
+---
+
+<Layout slug={isKnownCategory ? catLower : 'blog'} title={isKnownCategory ? undefined : `${displayName} Blogs - Inspiglow`}>
+  <section class="breadcrumb_area" style="background: url(/assets/images/breadcrumb_bg.jpg);">
+      <div class="breadcrumb_overlay">
+          <div class="container">
+              <div class="row">
+                  <div class="col-12">
+                      <div class="breadcrumb_text">
+                          <h1>{displayName}</h1>
+                          <ul>
+                              <li>
+                                  <a href="/"><i class="fas fa-home"></i> home</a>
+                              </li>
+                              <li>
+                                  <a href="/blog">blogs</a>
+                              </li>
+                              <li>
+                                  <a href={`/${catLower}`}>{displayName}</a>
+                              </li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="blog_page mt_95 xs_mt_45 pb_100">
+      <div class="container">
+          <div class="row">
+              {blogs.length > 0 ? (
+                  blogs.map((blog) => (
+                      <div class="col-lg-4 col-md-6 wow fadeInUp mb_30" data-wow-duration="1s">
+                          <div class="single_blog h-100">
+                              <div class="single_blog_img">
+                                  <img src={"/blog-images/" + (blog.img || "blog_img_1.jpg")} alt={blog.blog_title} class="img-fluid w-100" />
+                              </div>
+                              <div class="single_blog_text">
+                                  <ul class="d-flex flex-wrap justify-content-between">
+                                      <li><i class="fas fa-user"></i> Admin</li>
+                                      <li><i class="fas fa-calendar-alt"></i> {formatDate(blog.created_at)}</li>
+                                  </ul>
+                                  <a class="title" href={`/${catLower}/${blog.blogurl}`}>{blog.blog_title}</a>
+                                  <p>{truncate(blog.blog_content, 100)}</p>
+                                  <a class="blog_read_btn" href={`/${catLower}/${blog.blogurl}`}>read more <i class="far fa-long-arrow-right"></i></a>
+                              </div>
+                          </div>
+                      </div>
+                  ))
+              ) : (
+                  <div class="col-12 text-center py-5">
+                      <p>No blogs available in {displayName} currently.</p>
+                      <a href="/blog" class="common_btn mt-3">View All Blogs</a>
+                  </div>
+              )}
+          </div>
+
+          {totalPages > 1 && (
+              <div class="pagination mt_50">
+                  <div class="row">
+                      <div class="col-12">
+                          <nav aria-label="...">
+                              <ul class="pagination">
+                                  {page > 1 && (
+                                      <li class="page-item">
+                                          <a class="page-link" href={`?page=${page - 1}`}>
+                                              <i class="fas fa-chevron-double-left"></i>
+                                          </a>
+                                      </li>
+                                  )}
+                                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((i) => (
+                                      <li class={`page-item ${i === page ? 'active' : ''}`} aria-current={i === page ? 'page' : undefined}>
+                                          <a class="page-link" href={`?page=${i}`}>
+                                              {String(i).padStart(2, '0')}
+                                          </a>
+                                      </li>
+                                  ))}
+                                  {page < totalPages && (
+                                      <li class="page-item">
+                                          <a class="page-link" href={`?page=${page + 1}`}>
+                                              <i class="fas fa-chevron-double-right"></i>
+                                          </a>
+                                      </li>
+                                  )}
+                              </ul>
+                          </nav>
+                      </div>
+                  </div>
+              </div>
+          )}
+      </div>
+  </section>
+</Layout>

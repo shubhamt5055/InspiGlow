@@ -1,0 +1,331 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { checkAdminAuth } from '../../lib/auth';
+import { createJob } from '../../lib/db';
+
+if (!checkAdminAuth(Astro.cookies)) {
+  return Astro.redirect('/admin');
+}
+
+let errorMessage = '';
+
+if (Astro.request.method === 'POST') {
+  try {
+    const formData = await Astro.request.formData();
+    const job_title = String(formData.get('job_title') || '').trim();
+    const job_slug = String(formData.get('job_slug') || '').trim();
+    const department = String(formData.get('department') || '').trim();
+    const job_type = String(formData.get('job_type') || 'Full Time').trim();
+    const experience = String(formData.get('experience') || '').trim();
+    const location = String(formData.get('location') || 'Lucknow').trim();
+    const salary = String(formData.get('salary') || '').trim();
+    const openings = Number(formData.get('openings') || 1);
+    const deadline = String(formData.get('deadline') || '').trim();
+    const short_description = String(formData.get('short_description') || '').trim();
+    const job_description = String(formData.get('job_description') || '').trim();
+    const requirements = String(formData.get('requirements') || '').trim();
+    const benefits = String(formData.get('benefits') || '').trim();
+    const meta_title = String(formData.get('meta_title') || '').trim();
+    const meta_description = String(formData.get('meta_description') || '').trim();
+    const status = String(formData.get('status') || 'active').trim();
+
+    await createJob({
+      job_title,
+      job_slug,
+      department,
+      job_type,
+      experience,
+      location,
+      salary,
+      openings,
+      deadline,
+      short_description,
+      job_description,
+      requirements,
+      benefits,
+      meta_title,
+      meta_description,
+      status
+    });
+
+    return Astro.redirect('/admin/jobs');
+  } catch (err: any) {
+    errorMessage = 'Failed to publish job opening: ' + (err?.message || 'Server error');
+  }
+}
+---
+
+<AdminLayout title="Inspiglow - Post New Job" activeNav="post-job">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+      <h3 class="text-2xl font-bold text-white tracking-tight mb-1">
+        <strong>Post New</strong> Job Opportunity
+      </h3>
+      <p class="text-xs sm:text-sm text-zinc-400">
+        Fill in the role specifications below. The job will be published live on the careers portal.
+      </p>
+    </div>
+    <div>
+      <a href="/admin/jobs" class="btn btn-outline-primary">
+        <i class="fas fa-list me-1"></i>
+        <span>Manage Jobs</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h5 class="text-base font-semibold text-white mb-0">Job Information & Details</h5>
+      <p class="text-xs text-zinc-400 mt-0.5">Role requirements, department classification, compensation, and responsibilities.</p>
+    </div>
+
+    <div class="card-body">
+      {errorMessage && (
+        <div class="p-3 mb-4 rounded-xl bg-red-500/15 border border-red-500/30 text-red-200 text-sm">
+          {errorMessage}
+        </div>
+      )}
+
+      <form id="jobForm" method="post" class="space-y-6">
+        <!-- Basic Info Row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-8">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Job Title <span class="text-red-400">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="job_title" 
+              id="job_title" 
+              class="form-control" 
+              placeholder="e.g. Senior Bridal Makeup Artist" 
+              required 
+            />
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              URL Slug (Auto-generated)
+            </label>
+            <input 
+              type="text" 
+              name="job_slug" 
+              id="job_slug" 
+              class="form-control" 
+              placeholder="senior-bridal-makeup-artist" 
+            />
+          </div>
+        </div>
+
+        <!-- Classifications Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Department <span class="text-red-400">*</span>
+            </label>
+            <select name="department" class="form-select" required>
+              <option value="Makeup & Beauty">Makeup & Beauty</option>
+              <option value="Hair Styling">Hair Styling</option>
+              <option value="Skin Care">Skin Care & Aesthetics</option>
+              <option value="Nail Art & Extensions">Nail Art & Extensions</option>
+              <option value="Spa & Massage">Spa & Massage</option>
+              <option value="Management & Operations">Management & Operations</option>
+              <option value="Academy & Training">Academy Trainer</option>
+              <option value="Customer Support & Front Desk">Front Desk / Reception</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Job Type <span class="text-red-400">*</span>
+            </label>
+            <select name="job_type" class="form-select" required>
+              <option value="Full Time">Full Time</option>
+              <option value="Part Time">Part Time</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Experience Level <span class="text-red-400">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="experience" 
+              class="form-control" 
+              placeholder="e.g. 2-4 Years / Fresher" 
+              required 
+            />
+          </div>
+        </div>
+
+        <!-- Location, Salary & Openings -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Location <span class="text-red-400">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="location" 
+              class="form-control" 
+              value="Lucknow" 
+              placeholder="e.g. Gomti Nagar, Lucknow" 
+              required 
+            />
+          </div>
+
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Salary / Compensation
+            </label>
+            <input 
+              type="text" 
+              name="salary" 
+              class="form-control" 
+              placeholder="e.g. ₹25,000 - ₹40,000 / month" 
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Openings
+            </label>
+            <input 
+              type="number" 
+              name="openings" 
+              class="form-control" 
+              value="1" 
+              min="1" 
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Application Deadline
+            </label>
+            <input 
+              type="date" 
+              name="deadline" 
+              class="form-control" 
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Short Excerpt / Summary
+          </label>
+          <textarea 
+            name="short_description" 
+            class="form-control" 
+            rows="2" 
+            placeholder="A 1-2 sentence brief summary displayed on job listing cards..."
+          ></textarea>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Job Description & Responsibilities <span class="text-red-400">*</span>
+          </label>
+          <textarea 
+            name="job_description" 
+            id="editor_desc" 
+            class="form-control min-h-[220px] leading-relaxed" 
+            placeholder="Detailed responsibilities, daily salon duties, customer care..." 
+            required
+          ></textarea>
+        </div>
+
+        <!-- Requirements -->
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Candidate Requirements & Skills
+          </label>
+          <textarea 
+            name="requirements" 
+            id="editor_req" 
+            class="form-control min-h-[160px] leading-relaxed" 
+            placeholder="Certifications, technical skills, precision techniques, soft skills..."
+          ></textarea>
+        </div>
+
+        <!-- Benefits -->
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Perks & Benefits
+          </label>
+          <textarea 
+            name="benefits" 
+            id="editor_ben" 
+            class="form-control min-h-[140px] leading-relaxed" 
+            placeholder="Incentives, gratuity, free training workshops, staff discounts..."
+          ></textarea>
+        </div>
+
+        <!-- SEO & Visibility Settings -->
+        <div class="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-4">
+          <h6 class="text-xs font-bold uppercase tracking-wider text-[#e27429] flex items-center gap-2">
+            <i class="fas fa-globe"></i>
+            <span>SEO & Visibility Settings</span>
+          </h6>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1.5">SEO Meta Title</label>
+              <input type="text" name="meta_title" class="form-control" placeholder="Meta Title for Google search" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Status</label>
+              <select name="status" class="form-select">
+                <option value="active" selected>Active (Visible Live)</option>
+                <option value="inactive">Inactive (Hidden Draft)</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1.5">SEO Meta Description</label>
+              <textarea name="meta_description" class="form-control" rows="2" placeholder="Brief SEO description for search engines"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/[0.08]">
+          <a href="/admin/jobs" class="btn btn-secondary px-5">Cancel</a>
+          <button type="submit" class="btn btn-primary px-6 py-2.5">
+            <i class="fas fa-check-circle me-1"></i>
+            <span>Publish Job</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script is:inline>
+    // Auto slug from job title
+    const titleInput = document.getElementById('job_title');
+    const slugInput = document.getElementById('job_slug');
+
+    function slugify(text) {
+      return text.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
+    }
+
+    titleInput?.addEventListener('input', function() {
+      if (slugInput && !slugInput.dataset.manual) {
+        slugInput.value = slugify(this.value);
+      }
+    });
+
+    slugInput?.addEventListener('input', function() {
+      this.dataset.manual = 'true';
+    });
+  </script>
+</AdminLayout>

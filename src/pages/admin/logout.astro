@@ -1,0 +1,6 @@
+---
+import { clearAdminAuth } from '../../lib/auth';
+
+clearAdminAuth(Astro.cookies);
+return Astro.redirect('/admin');
+---

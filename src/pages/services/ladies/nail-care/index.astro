@@ -1,0 +1,117 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../../components/ServicesSidebar.astro';
+
+const detailed_services = [
+  {
+    "title": "Nail Paint",
+    "items": [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Loreal Express Oil Spa (Wash + Plain Dry)",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa"
+    ],
+    "rating": 5,
+    "reviews": 240,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Nail Art",
+    "items": [
+      "Blow Dry",
+      "Ironing",
+      "Crimping",
+      "Hot Roller Setting",
+      "Up Do`z",
+      "Tong Setting",
+      "Any Puff"
+    ],
+    "rating": 5,
+    "reviews": 98,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Nail Filling",
+    "items": [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa"
+    ],
+    "rating": 5,
+    "reviews": 38,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  }
+];
+---
+
+<Layout slug="nail-care">
+<Breadcrumb
+    title="Nail Care"
+    items={[{ label: 'Nail Care', href: '' }]}
+    backgroundImage="/assets/images/breadcrumbs/ladies-services.jpg"
+  />
+
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/34.jpg" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+
+
+                    <section class="services  xs_mb_70" style="background: url(/assets/images/background_shapes.jpg);">
+    <div class="container">
+
+        <div class="row">
+            {detailed_services.map((service) => (
+                <div class="col-lg-12 wow fadeInUp" style="padding:0px;" data-wow-duration="1s">
+                    <div class="services_item">
+                        <div class="services_text">
+                            {service.title && <h3 class="title">{service.title}</h3>}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                                <ul>
+                                    {service.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="services_btn_area">
+                                <a class="read_btn" href={"/" + service.btn_link}>{service.btn_text}</a>
+                                <p>
+                                    {Array.from({ length: Math.round(service.rating || 5) }).map(() => (
+                                        <i class="fas fa-star" />
+                                    ))}
+                                    <span>{service.reviews}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

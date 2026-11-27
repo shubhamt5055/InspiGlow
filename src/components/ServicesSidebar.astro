@@ -1,0 +1,181 @@
+---
+/** Services sidebar with nested category accordion, hours, quick contact, and appointment modal. */
+import AppointmentModal from './AppointmentModal.astro';
+import { serviceCategories, generateServiceUrl, countServices } from '../data/services';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const catCardCls =
+  'group/cat mb-[9px] last:mb-0 overflow-hidden rounded-xl border border-espresso/[0.08] bg-ivory transition-all duration-200 hover:-translate-y-px hover:border-accent/30 hover:bg-white hover:shadow-[0_4px_16px_rgba(196,93,18,0.08)] [&.is-active]:border-accent [&.is-active]:bg-white [&.is-active]:shadow-[0_4px_18px_rgba(196,93,18,0.12)]';
+const catHeaderCls = 'flex cursor-pointer select-none items-center justify-between gap-2.5 px-3.5 py-3';
+const catTitleCls =
+  'flex flex-1 items-center gap-2 font-sans text-[14.5px] font-semibold text-cocoa no-underline transition-colors hover:text-accent group-[.is-active]/cat:text-accent';
+const catToggleCls =
+  'flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-espresso/[0.05] bg-espresso/[0.03] p-0 text-[11px] text-muted transition-all duration-200 hover:border-accent/20 hover:bg-accent/10 hover:text-accent group-[.expanded]/cat:rotate-180 group-[.expanded]/cat:border-accent group-[.expanded]/cat:bg-accent group-[.expanded]/cat:text-white';
+const directLinkCls =
+  'group/link my-1 flex items-center gap-2 rounded-lg border border-espresso/[0.06] bg-white px-3 py-2.5 text-[13.5px] font-medium text-[#433c36] no-underline transition-all duration-200 hover:border-accent/30 hover:pl-4 hover:text-accent hover:shadow-[0_2px_8px_rgba(196,93,18,0.08)] [&.is-current-page]:border-accent [&.is-current-page]:border-l-[3px] [&.is-current-page]:bg-white [&.is-current-page]:font-bold [&.is-current-page]:text-accent';
+const bulletCls =
+  'h-[5px] w-[5px] shrink-0 rounded-full bg-accent transition-transform duration-200 group-hover/link:scale-[1.4]';
+---
+
+<div class="service_sidebar !max-h-none !overflow-visible [contain:layout_style]" id="sticky_sidebar">
+  <!-- Our Service Category Card -->
+  <div class="mb-7 overflow-hidden rounded-2xl border border-accent/[0.16] bg-white shadow-[0_8px_30px_rgba(17,14,12,0.05)] transition-shadow duration-300 hover:shadow-[0_12px_36px_rgba(196,93,18,0.08)]">
+    <div class="flex items-center gap-3 border-b border-espresso/[0.06] bg-white px-[22px] pb-[18px] pt-5">
+      <span class="h-[22px] w-1 shrink-0 rounded bg-accent"></span>
+      <h3 class="m-0 font-serif text-[23px] font-bold leading-tight tracking-[-0.01em] text-espresso">Our Service Category</h3>
+    </div>
+
+    <ul class="m-0 list-none px-3.5 pb-4 pt-3.5" id="serviceCategories">
+      {Object.entries(serviceCategories).map(([serviceName, serviceData], idx) => {
+        const cardId = `cat-card-${idx + 1}`;
+        const totalCount = countServices(serviceData);
+        const mainUrl = generateServiceUrl(serviceName);
+        const isCurrentCategory = currentPath === mainUrl || (mainUrl !== '/services' && currentPath.startsWith(mainUrl + '/'));
+        const isArray = Array.isArray(serviceData);
+        const isObject = !isArray && typeof serviceData === 'object' && serviceData !== null;
+
+        if (isArray) {
+          return (
+            <li class={`${catCardCls} ${isCurrentCategory ? 'is-active expanded' : ''}`} id={cardId}>
+              <div class={catHeaderCls} onclick={`toggleCatDropdown('${cardId}', event)`}>
+                <a href={mainUrl} class={catTitleCls}><span>{serviceName}</span></a>
+                <div class="flex shrink-0 items-center gap-2">
+                  <span class="rounded-full border border-accent/15 bg-accent/[0.08] px-2 py-0.5 font-sans text-[11.5px] font-bold leading-snug text-accent">{totalCount}</span>
+                  <button type="button" class={catToggleCls} onclick={`toggleCatDropdown('${cardId}', event)`} aria-label={`Toggle ${serviceName} dropdown`}>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="hidden border-t border-espresso/[0.06] bg-[#fbf9f6] px-2.5 pb-3 pt-2 group-[.expanded]/cat:block">
+                {serviceData.map((subService: string) => {
+                  const subUrl = generateServiceUrl(serviceName, subService);
+                  return (
+                    <a href={subUrl} class={`${directLinkCls} ${currentPath === subUrl ? 'is-current-page' : ''}`}>
+                      <span class={bulletCls}></span>
+                      <span>{subService}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </li>
+          );
+        }
+
+        if (isObject) {
+          return (
+            <li class={`${catCardCls} ${isCurrentCategory ? 'is-active expanded' : ''}`} id={cardId}>
+              <div class={catHeaderCls} onclick={`toggleCatDropdown('${cardId}', event)`}>
+                <a href={mainUrl} class={catTitleCls}><span>{serviceName}</span></a>
+                <div class="flex shrink-0 items-center gap-2">
+                  <span class="rounded-full border border-accent/15 bg-accent/[0.08] px-2 py-0.5 font-sans text-[11.5px] font-bold leading-snug text-accent">{totalCount}</span>
+                  <button type="button" class={catToggleCls} onclick={`toggleCatDropdown('${cardId}', event)`} aria-label={`Toggle ${serviceName} dropdown`}>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="hidden border-t border-espresso/[0.06] bg-[#fbf9f6] px-2.5 pb-3 pt-2 group-[.expanded]/cat:block">
+                {Object.entries(serviceData).map(([subServiceName, subServiceData], sIdx) => {
+                  const subCardId = `${cardId}-sub-${sIdx + 1}`;
+                  const subUrl = generateServiceUrl(serviceName, subServiceName);
+                  const isSubHasChildren = Array.isArray(subServiceData);
+                  const isSubActive = currentPath === subUrl || (subUrl !== '/services' && currentPath.startsWith(subUrl + '/'));
+
+                  if (isSubHasChildren) {
+                    return (
+                      <div class={`group/sub mb-1.5 overflow-hidden rounded-lg border border-espresso/[0.07] bg-white transition-all duration-200 hover:border-accent/25 hover:shadow-[0_2px_8px_rgba(0,0,0,0.04)] ${isSubActive ? 'is-active expanded' : ''}`} id={subCardId}>
+                        <div class="flex cursor-pointer items-center justify-between gap-2 px-3 py-[9px]" onclick={`toggleSubDropdown('${subCardId}', event)`}>
+                          <a href={subUrl} class="flex-1 text-[13.5px] font-semibold text-[#2b2520] no-underline transition-colors hover:text-accent group-[.is-active]/sub:text-accent">
+                            <span>{subServiceName}</span>
+                          </a>
+                          <div class="flex shrink-0 items-center gap-2">
+                            <span class="rounded-full bg-[#f4eee7] px-1.5 py-px text-[11px] font-semibold text-[#8c7e75]">{subServiceData.length}</span>
+                            <button type="button" class="flex h-[22px] w-[22px] cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[10px] text-[#8c7e75] transition hover:text-accent group-[.expanded]/sub:rotate-180 group-[.expanded]/sub:text-accent" onclick={`toggleSubDropdown('${subCardId}', event)`} aria-label={`Toggle ${subServiceName} menu`}>
+                              <i class="fas fa-chevron-down"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="hidden border-t border-espresso/[0.05] bg-ivory px-1.5 pb-2 pt-1.5 group-[.expanded]/sub:block">
+                          {subServiceData.map((subSubService: string) => {
+                            const subSubUrl = generateServiceUrl(serviceName, subServiceName, subSubService);
+                            return (
+                              <a
+                                href={subSubUrl}
+                                class={`group/link my-0.5 flex items-center gap-2 rounded-md px-2.5 py-[7px] text-[13px] font-medium text-[#554d45] no-underline transition-all duration-200 hover:bg-white hover:pl-3.5 hover:text-accent hover:shadow-[0_1px_4px_rgba(0,0,0,0.04)] [&.is-current-page]:border-l-[3px] [&.is-current-page]:border-l-accent [&.is-current-page]:bg-white [&.is-current-page]:pl-3 [&.is-current-page]:font-bold [&.is-current-page]:text-accent ${currentPath === subSubUrl ? 'is-current-page' : ''}`}
+                              >
+                                <span class={bulletCls}></span>
+                                <span>{subSubService}</span>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <a href={subUrl} class={`${directLinkCls} ${currentPath === subUrl ? 'is-current-page' : ''}`}>
+                      <span class={bulletCls}></span>
+                      <span>{subServiceName}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </li>
+          );
+        }
+
+        return (
+          <li class={`${catCardCls} ${isCurrentCategory ? 'is-active' : ''}`} id={cardId}>
+            <div class={catHeaderCls} onclick={`window.location.href='${mainUrl}'`}>
+              <a href={mainUrl} class={catTitleCls}><span>{serviceName}</span></a>
+              <div class="flex shrink-0 items-center gap-2">
+                <i class="fas fa-arrow-right text-[11px] text-[#a3978e] transition-transform duration-200"></i>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <script is:inline>
+    function toggleCatDropdown(cardId, event) {
+      if (event && event.target && event.target.closest('a')) return;
+      if (event) event.stopPropagation();
+      const card = document.getElementById(cardId);
+      if (card) card.classList.toggle('expanded');
+    }
+
+    function toggleSubDropdown(subCardId, event) {
+      if (event && event.target && event.target.closest('a')) return;
+      if (event) event.stopPropagation();
+      const subCard = document.getElementById(subCardId);
+      if (subCard) subCard.classList.toggle('expanded');
+    }
+  </script>
+
+  <!-- Our Spa Hours Card -->
+  <div class="sidebar_time sidebar_item mb_25 !max-h-none !overflow-visible">
+    <h3>Our Spa Hours</h3>
+    <p>Satday to Friday :09:00am - 10:00pm</p>
+    <p>Sunday : Off Day</p>
+  </div>
+
+  <!-- Quick Email Card -->
+  <div class="sidebar_mail sidebar_item !max-h-none !overflow-visible">
+    <h3>Quick Email</h3>
+    <div class="img">
+      <img src="/assets/images/sidebar_message.jpg" alt="message" class="img-fluid w-100" />
+    </div>
+    <h5>We are helping you stand out from the crowd </h5>
+    <a class="read_btn" href="/contact-us">Get in Touch</a>
+    <p>
+      <a href="mailto:info@inspiglow.in" class="text-inherit no-underline">
+        info@inspiglow.in
+      </a>
+    </p>
+  </div>
+</div>
+
+<AppointmentModal />

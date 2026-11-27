@@ -1,0 +1,153 @@
+---
+import { checkAdminAuth, setAdminAuth } from '../../lib/auth';
+import { verifyAdminUser } from '../../lib/db';
+
+let errorMessage = '';
+
+if (checkAdminAuth(Astro.cookies)) {
+  return Astro.redirect('/admin/blogs');
+}
+
+if (Astro.request.method === 'POST') {
+  try {
+    const formData = await Astro.request.formData();
+    const username = String(formData.get('username') || '').trim();
+    const password = String(formData.get('password') || '').trim();
+
+    const isValid = await verifyAdminUser(username, password);
+
+    if (isValid) {
+      setAdminAuth(Astro.cookies);
+      return Astro.redirect('/admin/blogs');
+    } else {
+      errorMessage = 'Invalid username or password. Please try again.';
+    }
+  } catch (err: any) {
+    errorMessage = 'An error occurred during sign in: ' + (err?.message || 'Server error');
+  }
+}
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="shortcut icon" href="/assets/img/logo/favicon.png" />
+  <title>Inspiglow - Admin Login</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="/assets/css/glow-home.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="relative flex min-h-screen flex-col items-center justify-center bg-espresso bg-[radial-gradient(circle_at_50%_25%,rgba(196,93,18,0.16)_0%,rgba(226,116,41,0.06)_45%,#110e0c_85%)] p-6 font-sans text-[#f5eee6]">
+  <div class="z-10 w-full max-w-[440px]">
+    <div class="overflow-hidden rounded-3xl border border-accent/25 bg-[#1d1815]/95 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8),0_0_35px_rgba(196,93,18,0.15)] backdrop-blur-xl">
+      <div class="border-b border-accent/15 bg-accent/[0.03] px-8 pb-5 pt-9 text-center">
+        <div class="mx-auto mb-4 flex h-[54px] w-[54px] items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-[#e27429] shadow-[0_8px_24px_rgba(196,93,18,0.35)]">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square">
+            <path d="M12 4L20 8.00004L12 12L4 8.00004L12 4Z"></path>
+            <path d="M20 12L12 16L4 12"></path>
+            <path d="M20 16L12 20L4 16"></path>
+          </svg>
+        </div>
+        <h1 class="mb-1 font-serif text-[2.2rem] font-bold tracking-[-0.01em] text-white">Inspiglow</h1>
+        <div class="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.05em] text-[#e27429]">
+          <i class="fas fa-shield-alt"></i>
+          Admin Access
+        </div>
+      </div>
+
+      <div class="px-8 pb-9 pt-7">
+        {errorMessage && (
+          <div class="mb-5 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/15 px-4 py-3 text-[0.85rem] text-red-300">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>{errorMessage}</span>
+          </div>
+        )}
+
+        <form id="loginForm" method="POST">
+          <div class="mb-[1.35rem]">
+            <label class="mb-2 block text-sm font-medium text-[#c5b8ad]" for="username">Username</label>
+            <input
+              class="w-full rounded-[0.85rem] border border-accent/25 bg-[#15110e] px-[1.15rem] py-[0.85rem] font-sans text-[0.95rem] text-white placeholder:text-[#63574d] outline-none transition focus:border-[#e27429] focus:bg-[#1a1512] focus:shadow-[0_0_0_3px_rgba(196,93,18,0.2)]"
+              type="text"
+              name="username"
+              id="username"
+              placeholder="Enter your username"
+              value="inspiglow123"
+              required
+            />
+          </div>
+
+          <div class="mb-[1.35rem]">
+            <label class="mb-2 block text-sm font-medium text-[#c5b8ad]" for="password">Password</label>
+            <div class="relative">
+              <input
+                class="w-full rounded-[0.85rem] border border-accent/25 bg-[#15110e] px-[1.15rem] py-[0.85rem] font-sans text-[0.95rem] text-white placeholder:text-[#63574d] outline-none transition focus:border-[#e27429] focus:bg-[#1a1512] focus:shadow-[0_0_0_3px_rgba(196,93,18,0.2)]"
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                class="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer border-0 bg-transparent p-1.5 text-[0.95rem] text-[#a1958b] transition-colors hover:text-[#e27429]"
+                id="togglePasswordBtn"
+              >
+                <i class="fas fa-eye" id="toggleIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            name="login"
+            class="mt-7 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[0.85rem] border border-[#e27429]/30 bg-gradient-to-br from-accent to-[#e27429] px-6 py-[0.85rem] font-sans text-base font-semibold text-white shadow-[0_6px_20px_rgba(196,93,18,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(196,93,18,0.5)] active:translate-y-0"
+          >
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="mt-8 text-center text-[0.85rem] font-medium text-[#7a6e64]">
+      <p>
+        Designed & Developed By
+        <a href="https://alightwaysolutions.com/" target="_blank" rel="noopener noreferrer" class="text-[#e27429] no-underline transition-colors hover:text-[#f5cf9e] hover:underline">
+          Alightway Solutions Pvt Ltd.
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <script is:inline>
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    toggleBtn?.addEventListener('click', () => {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
+    });
+  </script>
+</body>
+</html>

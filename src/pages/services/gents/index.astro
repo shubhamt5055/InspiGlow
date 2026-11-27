@@ -1,0 +1,121 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../components/ServicesSidebar.astro';
+
+const services = [
+  {
+    "title": "Hair Cut & Finish",
+    "description": "Our experienced stylists are well-versed in the latest haircutting techniques. Whether you desire a classic style or a contemporary trend, we will work closely with you to create a haircut that suits your face shape, hair texture, and personal style.",
+    "image": "category_icon_1.png",
+    "url": "services/gents/hair-cut-finish"
+  },
+  {
+    "title": "Hair Colour",
+    "description": "Want to add a touch of vibrancy or cover those pesky gray hairs? Our hair colour services are tailored to meet your specific needs. Our colour specialists will help you choose the perfect shade that complements your skin tone and achieves the desired look.",
+    "image": "category_icon_2.png",
+    "url": "services/gents/hair-colour"
+  },
+  {
+    "title": "Shaving",
+    "description": "Experience the art of traditional shaving with our luxurious shaving services. Our barbers utilize traditional techniques, hot towels, and high-quality shaving products to give you a smooth and comfortable shave.",
+    "image": "category_icon_3.png",
+    "url": "services/gents/beard-grooming/beard-shave"
+  },
+  {
+    "title": "Hair Treatments",
+    "description": "At Inspiglow, we believe that healthy, beautiful hair is essential to enhancing your overall look. As a leading hair salon in Lucknow, we offer a variety of advanced hair treatments that nourish, and repair your locks.",
+    "image": "category_icon_4.png",
+    "url": "services/gents/hair-treatments"
+  },
+  {
+    "title": "Skin Care",
+    "description": "We offer premium skincare treatments to refresh and rejuvenate your skin. Whether you need a quick facial or a comprehensive skincare regimen, our experts are here to deliver glowing results that leave your skin feeling healthy, hydrated, and radiant.",
+    "image": "category_icon_5.png",
+    "url": "services/gents/skin-care"
+  },
+  {
+    "title": "Beard Grooming",
+    "description": "Our beard grooming services cater to all beard styles and lengths. Whether you prefer a neat and trim look or a fuller, more sculpted beard, our barbers will skillfully shape and maintain your facial hair. We offer shaping, and detailing to ensure your beard looks perfect.",
+    "image": "category_icon_6.png",
+    "url": "services/gents/beard-grooming"
+  }
+];
+---
+
+<Layout slug="gents">
+<Breadcrumb
+    title="Gents"
+    items={[{ label: 'Gents', href: '#' }]}
+    backgroundImage="/assets/images/breadcrumbs/gents-services.jpg"
+  />
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/18.jpg" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+                    <p>
+                        Welcome to our Inspiglow, where we offer a wide range of exceptional grooming services designed exclusively for gentlemen. We understand that men deserve to look and feel their best, and our dedicated team of professionals is here to provide you with the ultimate grooming experience. From haircuts and beard trims to massages and facials, we have everything you need to enhance your style and confidence.
+                    </p>
+                    <h2>
+                        Welcome To Inspiglow
+                    </h2>
+                    <p>
+                        Welcome to our Inspiglow, where we offer a wide range of exceptional grooming services designed exclusively for gentlemen. We understand that men deserve to look and feel their best, and our dedicated team of professionals is here to provide you with the ultimate grooming experience. From haircuts and beard trims to massages and facials, we have everything you need to enhance your style and confidence.
+                    </p>
+                    <p>
+                        Our highly skilled barbers and stylists are trained in the latest techniques and trends, ensuring that you receive the highest quality service. Whether you're looking for a classic haircut or a modern, edgy style, our experts will work with you to achieve your desired look. We take pride in our attention to detail, ensuring that every cut and shave is executed with precision and finesse.
+                    </p>
+                    <p>
+                        In addition to our exceptional hair services, we offer a range of specialized treatments tailored specifically for men. Our facials are designed to target common skincare concerns such as dryness, acne, and signs of aging. Using top-quality products, our skilled aestheticians will provide a personalized skincare regimen that will leave your skin looking refreshed and revitalized.
+                    </p>
+                    <p>
+                        Indulge in a relaxing massage that will melt away stress and tension, leaving you feeling rejuvenated and energized. Our experienced massage therapists are trained in various techniques, including deep tissue, Swedish, and hot stone massages, allowing you to choose the treatment that suits your needs best.
+                    </p>
+                    <p>
+                        At our salon, we understand that grooming is not just about the services, but also the overall experience. That's why we have created a welcoming and comfortable environment where you can relax and unwind. Sit back in our plush chairs, enjoy a complimentary beverage, and let our team take care of the rest.
+                    </p>
+                    <p>
+                        Whether you're preparing for a special occasion, want to maintain your grooming routine, or simply treat yourself to some self-care, our gentlemen's grooming services are tailored to meet your unique needs. Visit our salon today and experience the epitome of men's grooming excellence. Let us help you look and feel your absolute best.
+                    </p>
+
+                    <h3>
+                        Here are some of the exceptional services we offer
+                    </h3>
+
+                    <div class="categories  xs_mb_70">
+                        <div class="container">
+
+                            <div class="row">
+            {services.map((service) => (
+                <div class="col-xl-6 col-sm-6 col-lg-4 wow fadeInUp" data-wow-duration="1s">
+                    <a href={"/" + service.url} class="text-decoration-none text-dark">
+                        <div class="single_categories">
+                            <span>
+                                <img src={"/assets/images/" + service.image} alt="category" class="img-fluid w-100" />
+                            </span>
+                            <h4>{service.title}</h4>
+                            <p>{service.description}</p>
+                        </div>
+                    </a>
+                </div>
+            ))}
+        </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

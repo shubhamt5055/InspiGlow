@@ -1,0 +1,121 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../components/ServicesSidebar.astro';
+---
+
+<Layout slug="skin-care-services">
+<Breadcrumb
+    title="Skin Care Services"
+    items={[{ label: 'Skin Care Services', href: '' }]}
+    backgroundImage="/assets/images/breadcrumbs/skin-care-services.jpg"
+  />
+
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/777.webp" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+                    <p>
+                        Makeup Studio offers an extensive range of salon services, including facials, cleanup, head massages, haircuts, and more, to give you radiant, flawless, toned, and supple skin and a stunning look.
+                    </p>
+                    <p>
+                        We also offer customized bridal services to ensure you look perfect on your special day.
+                    </p>
+                    <p>
+                        Discover the perfect blend of body care and makeup services in Lucknow with Inspiglow, where beauty meets luxury.
+                    </p>
+                    <h3>
+                        Skin Care Services
+                    </h3>
+                    <h4>
+                        We Offer
+                    </h4>
+                        <section class="gallery_page  xs_mb_45">
+                        <div class="container" style="padding:0px;">
+                            <div class="row">
+
+                                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                                    <div class="gallery_item">
+                                        <a class="venobox" data-gall="gallery01" href="/assets/images/hair-images/cleanup.jpg">
+                                            <img src="/assets/images/hair-images/cleanup.jpg" alt="gallery1" class="img-fluid w-100">
+                                            <div class="gal_img_overlay">
+                                                <h4>Cleanup</h4>
+                                            </div>
+                                            <span><i class="fas fa-eye"></i></span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                                    <div class="gallery_item">
+                                        <a class="venobox" data-gall="gallery01" href="/assets/images/hair-images/waxing.jpg">
+                                            <img src="/assets/images/hair-images/waxing.jpg" alt="gallery1" class="img-fluid w-100">
+                                            <div class="gal_img_overlay">
+                                                <h4>Waxing</h4>
+                                            </div>
+                                            <span><i class="fas fa-eye"></i></span>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                                    <div class="gallery_item">
+                                        <a class="venobox" data-gall="gallery01" href="/assets/images/hair-images/threading.jpg">
+                                            <img src="/assets/images/hair-images/threading.jpg" alt="gallery1" class="img-fluid w-100">
+                                            <div class="gal_img_overlay">
+                                                <h4>Threading</h4>
+                                            </div>
+                                            <span><i class="fas fa-eye"></i></span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                           
+                            </div>
+                        </div>
+                    </section>
+
+<table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Price (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Threading</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td>Waxing</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td>Cleanup</td>
+                                <td>45</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+            
+                
+
+
+
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

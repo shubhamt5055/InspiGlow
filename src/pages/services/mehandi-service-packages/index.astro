@@ -1,0 +1,139 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../components/ServicesSidebar.astro';
+
+const detailed_services = [
+  {
+    "title": "Engagement Mehandi - Without Figure",
+    "items": [
+      "Intricate Designs: Detailed patterns and traditional motifs.",
+      "Perfect for Engagements: Adds a touch of elegance to your celebration."
+    ],
+    "para": "Celebrate your engagement with our intricate and beautiful Mehandi designs that highlight the joy of the occasion. Our \u201cWithout Figure\u201d package focuses on elegant patterns and motifs, creating a sophisticated look for your special day.",
+    "rating": 5,
+    "reviews": 240,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Bridal Mehandi - Portrait",
+    "items": [
+      "Customized Portrait Designs: Tailored to reflect your personal style.",
+      "Bridal Glamour: Enhances your bridal look with exquisite artistry."
+    ],
+    "para": "Our Bridal Mehandi package is designed to make you feel like a queen on your wedding day. This \u201cPortrait\u201d package features elaborate and personalized designs that are perfect for capturing the essence of your bridal beauty.",
+    "rating": 5,
+    "reviews": 120,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Other Mehandi Services",
+    "items": [
+      "Versatile Designs: From simple to elaborate patterns.",
+      "Customizable Options: Tailored to fit any occasion."
+    ],
+    "para": "In addition to our specialized engagement and bridal packages, we offer a range of other Mehandi designs to suit various events and preferences. Whether you\u2019re planning a family function or a festive celebration, our \u201cOther\u201d services include:",
+    "rating": 5,
+    "reviews": 176,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  }
+];
+---
+
+<Layout slug="mehandi-service-packages">
+<Breadcrumb
+    title="Mehandi Service Packages In Lucknow"
+    items={[{ label: 'Mehandi Service Packages', href: '#' }]}
+    backgroundImage="/assets/images/breadcrumbs/mehandi-service-packages.jpg"
+  />
+
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp xs_mb_50" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/555.webp" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+                    <div class="services_content">
+
+
+                        <h2>
+                            Mehandi Service Packages: Elegant Designs for Every Occasion
+                        </h2>
+                        <p>
+                            At Inspiglow, we specialize in creating stunning mehndi designs that enhance your beauty and complement your special occasions. Our Mehandi Service Packages cater to a variety of events and preferences, ensuring you receive the perfect design for your celebration. Whether you’re looking for a traditional touch or modern flair, we’ve got you covered with the <a href="/services/groom-packages"> best mehndi service packages in Lucknow with price </a> transparency and quality artistry.
+                        </p>
+                        <h3>
+                            Our Mehandi Service Packages
+                        </h3>
+
+                        <section class="services  xs_mb_70" style="background: url(/assets/images/background_shapes.jpg);">
+                            <div class="container">
+
+                                <div class="row">
+            {detailed_services.map((service) => (
+                <div class="col-lg-12 wow fadeInUp" style="padding:0px;" data-wow-duration="1s">
+                    <div class="services_item">
+                        <div class="services_text">
+                            {service.title && <h3 class="title">{service.title}</h3>}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                                <ul>
+                                    {service.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="services_btn_area">
+                                <a class="read_btn" href={"/" + service.btn_link}>{service.btn_text}</a>
+                                <p>
+                                    {Array.from({ length: Math.round(service.rating || 5) }).map(() => (
+                                        <i class="fas fa-star" />
+                                    ))}
+                                    <span>{service.reviews}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+                            </div>
+                        </section>
+                        <h3>
+                            Why Choose Our Mehandi Services?
+                        </h3>
+                        <h4>Expert Artistry</h4>
+                        <p>
+                            Our team includes the <a href="/services/groom-packages"> best mehndi artist in Lucknow</a>, renowned for their skill and creativity in crafting beautiful designs.
+                        </p>
+                        <h4>Convenient Services</h4>
+                        <p>
+                            Enjoy our mehndi services at our <a href="/services/groom-packages"> unisex salon in Lucknow</a>, or opt for <a href="/services/groom-packages"> home salon services in Lucknow </a> for added convenience.
+                        </p>
+                        <h4>Personalized Experience</h4>
+                        <p>
+                            We offer <a href="/services/groom-packages"> beauty parlour services at home in Lucknow</a>, ensuring a personalized and comfortable experience that fits your schedule.
+                        </p>
+                        <h3>Book Your Mehandi Service Today!</h3>
+                        <p>Enhance your special occasion with our exquisite Mehandi designs. Contact us to book your preferred package and enjoy a memorable Mehandi experience.</p>
+
+                        <h3>Schedule Your Mehandi Appointment</h3>
+                        <p>For more information or to customize your Mehandi design, please contact us directly.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

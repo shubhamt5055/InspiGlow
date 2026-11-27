@@ -1,0 +1,171 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../components/ServicesSidebar.astro';
+
+const detailed_services = [
+  {
+    "title": "1. Facial",
+    "para": "Revitalize your skin with our expert facials, tailored to your skin type and needs. Enjoy glowing, healthy skin without leaving your home.",
+    "items": [
+      "Customized Treatments: Tailored facials for all skin types.",
+      "Deep Cleansing: Refresh and rejuvenate your complexion."
+    ],
+    "rating": 5,
+    "reviews": 240,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "2. Manicure & Pedicure",
+    "items": [
+      "Luxury Treatments: Includes nail care, exfoliation, and hydration.",
+      "Relaxing Experience: Perfect for a home spa day."
+    ],
+    "para": "Pamper your hands and feet with our professional manicure and pedicure services. Delight in perfectly groomed nails and silky, smooth skin.",
+    "rating": 5,
+    "reviews": 120,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "3. Bleach",
+    "items": [
+      "Safe & Gentle: Professional products for radiant skin.",
+      "Instant Glow: Achieve a brighter complexion effortlessly."
+    ],
+    "para": "Brighten your skin tone with our safe and effective bleach treatments. Perfect for a fresh, glowing appearance.",
+    "rating": 4.8,
+    "reviews": 95,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "4. Hair Services",
+    "items": [
+      "Cut & Style: Precision haircuts and styling.",
+      "Color & Smoothening: Explore our range of color and smoothening services."
+    ],
+    "para": "From haircuts to color treatments, our hair services cater to all your needs. Achieve salon-quality results right in your own home.",
+    "rating": 4.9,
+    "reviews": 130,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "5. Waxing",
+    "items": [
+      "Full Body & Area Waxing: For a smooth, long-lasting result.",
+      "Comfort & Care: Gentle techniques for minimal discomfort."
+    ],
+    "para": "Get silky, hair-free skin with our expert waxing services. Safe, effective, and performed with care.",
+    "rating": 5,
+    "reviews": 110,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "6. Massages",
+    "items": [
+      "Customized Massages: Tailored to your needs and preferences.",
+      "Stress Relief: Enjoy a calming and therapeutic experience."
+    ],
+    "para": "Relax and unwind with our soothing massage treatments. From deep tissue to relaxing massages, we offer a variety of options to relieve stress and rejuvenate.",
+    "rating": 5,
+    "reviews": 150,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  }
+];
+---
+
+<Layout slug="home-services">
+<Breadcrumb
+    title="Home Salon Services"
+    items={[{ label: 'Home Salon Services', href: '#' }]}
+    backgroundImage="/assets/images/breadcrumbs/home-services.jpg"
+  />
+
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp xs_mb_50" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/23.jpg" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+                    <h2>
+                        Home Salon Services: Pamper Yourself in the Comfort of Your Home
+                    </h2>
+                    <h4>
+                        Salon Services At Your Door Step
+
+                    </h4>
+                    <p>
+                        Experience the luxury and convenience of professional beauty services with our comprehensive Home Salon Services in Lucknow. Whether you’re looking to refresh your look or indulge in a relaxing beauty treatment, our trained beauticians bring the best of the salon right to your doorstep.
+                    </p>
+                    <h3>
+                        Our Home Salon Services
+                    </h3>
+
+                    <section class="services  xs_mb_70" style="background: url(/assets/images/background_shapes.jpg);">
+                        <div class="container">
+
+                            <div class="row">
+            {detailed_services.map((service) => (
+                <div class="col-lg-12 wow fadeInUp" style="padding:0px;" data-wow-duration="1s">
+                    <div class="services_item">
+                        <div class="services_text">
+                            {service.title && <h3 class="title">{service.title}</h3>}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                                <ul>
+                                    {service.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="services_btn_area">
+                                <a class="read_btn" href={"/" + service.btn_link}>{service.btn_text}</a>
+                                <p>
+                                    {Array.from({ length: Math.round(service.rating || 5) }).map(() => (
+                                        <i class="fas fa-star" />
+                                    ))}
+                                    <span>{service.reviews}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+                        </div>
+                    </section>
+
+                    <h3>
+                        Why Choose Our Home Salon Services?
+                    </h3>
+                    <ul>
+                        <li><strong>Affordable Rates:</strong> Quality services at competitive prices.</li>
+                        <li><strong>Trained Beauticians:</strong> Professional and experienced staff.</li>
+                        <li><strong>Branded Cosmetics:</strong> We use only high-quality products.</li>
+                        <li><strong>Convenience:</strong> Enjoy salon treatments without leaving home.</li>
+                    </ul>
+                    <h3>
+                        Book Your Home Salon Experience Today!
+                    </h3>
+                    <p>
+                        Treat yourself to the ultimate convenience and luxury with our Home Salon Services in Lucknow.
+                    </p>
+
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

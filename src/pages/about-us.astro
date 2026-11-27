@@ -1,0 +1,600 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import Testimonials from "../components/glow/Testimonials.astro";
+
+const aboutTestimonials = [
+  {
+    name: "Riya M.",
+    role: "Sr. UX/UI Designer",
+    image: "/assets/images/headshot/headshot.webp",
+    quote:
+      "My skin has never felt this alive. InspiGlow is not just a salon—it’s therapy with extra sparkle.",
+  },
+  {
+    name: "Tanvi S.",
+    role: "Software Engineer",
+    image: "/assets/images/headshot/headshot.webp",
+    quote:
+      "They don’t just clean your pores; they cleanse your energy. I come for the facials, stay for vibe.",
+  },
+  {
+    name: "Aisha P.",
+    role: "Content Writer",
+    image: "/assets/images/headshot/headshot.webp",
+    quote:
+      "I brought my mom here on her birthday. She cried happy tears. That’s how deeply they care.",
+  },
+  {
+    name: "Mehak K.",
+    role: "Software Engineer",
+    image: "/assets/images/headshot/headshot.webp",
+    quote:
+      "Spa memberships are so worth it. I get pampered monthly without breaking the bank!",
+  },
+];
+---
+
+<Layout slug="about-us">
+  <Breadcrumb
+    title="About Us"
+    backgroundImage="/assets/images/breadcrumbs/about-us.jpg"
+  />
+
+  <!--=====================================
+        ABOUT US START
+    =====================================-->
+  <section class="about_page">
+    <div class="about_page_welcome mt_120 xs_mt_70">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-6 col-lg-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="about_page_welcome_img">
+              <img
+                src="/assets/images/ceo.webp"
+                alt="welcome"
+                class="img-fluid w-100"
+              />
+              <div class="call_area wow fadeInLeft" data-wow-duration="1s">
+                <h4>
+                  Akash Mehra <span>( CEO Of Inspiglow Salon )</span>
+                </h4>
+                <div class="call d-flex flex-wrap">
+                  <i class="fas fa-phone-alt"></i>
+                  <p>
+                    Call For Booking Appointment Date :{" "}
+                    <span>
+                      {" "}
+                      <a href="tel:+918840457977"> +91 884 045 7977</a>
+                    </span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-6 col-lg-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="about_page_welcome_text items-center">
+              <h2>Welcome to InspiGlow - Your Glow-Getter's Paradise</h2>
+              <p>
+                At InspiGlow, we provide more than just treatments - we create
+                experiences aimed at illuminating your inherent glow. Situated
+                in a tranquil area removed from everyday busyness, our spa salon
+                is your haven for self-love, self-care, and everything radiant.
+              </p>
+
+              <p>
+                Drawing on more than a year of combined experience in holistic
+                beauty and wellness, our skilled therapists merge the knowledge
+                of age-old self-care practices with contemporary skincare
+                science to deliver results that are both felt and visible.
+              </p>
+              <p>
+                Whether you seek a thorough detox, a skin refreshing, or just a
+                calm retreat, we're ready to listen, to indulge, and to provide
+                your natural radiance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about_page_about mt_120 xs_mt_70">
+      <div class="container">
+        <div class="row justify-content-between">
+          <div
+            class="col-xl-5 col-lg-6 col-md-10 wow fadeInUp"
+            data-wow-duration="1s"
+          >
+            <div class="about_page_about_img">
+              <div class="img_1">
+                <img
+                  src="/assets/images/about_page_img_1.jpg"
+                  alt="about"
+                  class="img-fluid w-100"
+                />
+              </div>
+              <div class="img_2">
+                <img
+                  src="/assets/images/about_page_img_2.jpg"
+                  alt="about"
+                  class="img-fluid w-100"
+                />
+              </div>
+              <p>
+                20+
+                <span>Years Of Experience</span>
+              </p>
+            </div>
+          </div>
+          <div class="col-xl-6 col-lg-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="about_page_about_text_area">
+              <div class="section_heading heading_left mb_25">
+                <!-- <h5>About Us</h5> -->
+                <h3>Best Way To Care Your Skin</h3>
+              </div>
+              <div class="about_page_about_text">
+                <p>
+                  Your skin represents more than just skin—it embodies your
+                  radiance, your self-assurance, your narrative. At InspiGlow,
+                  we think that the finest skincare is uncomplicated, calming,
+                  and crafted with purpose. No severe treatments. No false
+                  assurances. Simply love from plants, skilled nurturing, and a
+                  pause to relax.
+                </p>
+                <p>
+                  We’re not only here to “repair” your skin—we’re here to care
+                  for it, honor it, and allow it to flourish.
+                </p>
+
+                <ul>
+                  <li>
+                    <h3>Skincare & Body Treatment</h3>
+                    <p>
+                      Soft on the skin, effective in outcomes. Our therapies aim
+                      to cleanse, nourish, and intensely hydrate, resulting in a
+                      fresh, smooth, and radiant appearance all over. Radiant
+                      skin isn't an effect, it's a way of life. Allow us to
+                      demonstrate.
+                    </p>
+                  </li>
+                  <li>
+                    <h3>Spa Therapeutic Massage</h3>
+                    <p>
+                      Immerse yourself in tranquility with our calming massages
+                      that dissolve stress, alleviate tension, and bring back
+                      harmony. Each movement brings you nearer to your inner
+                      peace.
+                    </p>
+                  </li>
+                </ul>
+
+                <p>
+                  Self-care is not selfish; it is vital. Each trip to InspiGlow
+                  surpasses a mere beauty ritual.
+                </p>
+
+                <p>Remember, you are always worthy of this type of care.</p>
+
+                <!--<a href="#" class="common_btn">read more</a>-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission mt_120 xs_mt_65">
+      <div class="row">
+        <!-- <div class="col-xl-6 col-xxl-5 col-lg-7 col-md-9 m-auto wow fadeInUp" data-wow-duration="1s">
+                    <div class="mission_text">
+                        <h3>Our Mission Promotional Video</h3>
+                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia
+                            consequuntur magni dolores eos qui ratione voluptatem sequi</p>
+                    </div>
+                </div> -->
+        <div class="col-12">
+          <div
+            class="mission_video_area"
+            style="background: url(/assets/images/mission_bg.png);"
+          >
+            <div class="container">
+              <div class="row">
+                <div
+                  class="col-xl-8 m-auto wow fadeInUp"
+                  data-wow-duration="1s"
+                >
+                  <div class="mission_video">
+                    <img
+                      src="/assets/images/mission_video_img.jpg"
+                      alt="mission"
+                      class="img-fluid w-100"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vission mt_120 xs_mt_70">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-6 col-lg-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="section_heading heading_left mb_25">
+              <!-- <h5>Our Vision</h5> -->
+              <h3>Most Popular Spa Lab</h3>
+            </div>
+            <div class="vission_text">
+              <p>
+                Where Authentic Beauty Blends with Comprehensive Wellness. At
+                InspiGlow, our vision is clear and impactful: To transform the
+                concept of beauty with nature-inspired skincare and calming
+                self-care practices.
+              </p>
+              <p>
+                We envision a world where self-care is integral to everyone’s
+                daily life, and where spa days are considered essential rather
+                than indulgent. We’re creating something beyond a salon.
+              </p>
+
+              <ul>
+                <li>
+                  <strong>An Unmatched Spa Journey:</strong> Where relaxation
+                  intertwines with transformation.
+                </li>
+                <li>
+                  <strong>Created by Spa Experts:</strong> Extensive practical
+                  experience and actual outcomes.
+                </li>
+                <li>
+                  <strong>High-Quality, Ethical Options:</strong> Since you
+                  merit kindness in quality.
+                </li>
+                <li>
+                  <strong>Effective Therapies:</strong> Supported by research,
+                  provided with care.
+                </li>
+                <li>
+                  <strong>Drawing from Age-Old Knowledge:</strong> Timeless
+                  truths blend with contemporary practices.
+                </li>
+                <li>
+                  <strong>Created with Herbal Benefits:</strong> Consider
+                  ginseng root, green tea, and aloe vera wonders.
+                </li>
+              </ul>
+
+              <p>
+                We're building a movement of luminous skin, rooted souls, and
+                indulgence without guilt.
+              </p>
+              <p>
+                Anchored in cleanliness. Driven by intention. Created for you.
+              </p>
+            </div>
+          </div>
+          <div class="col-xl-6 col-lg-6">
+            <div class="vission_img">
+              <div class="row">
+                <div class="col-xl-12 wow fadeInUp" data-wow-duration="1s">
+                  <div class="vission_img_large">
+                    <img
+                      src="/assets/images/vision_img_1.jpg"
+                      alt="vision"
+                      class="img-fluis w-100"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="col-xl-4 col-sm-6 col-md-4 wow fadeInUp"
+                  data-wow-duration="1s"
+                >
+                  <div class="vission_img_small">
+                    <img
+                      src="/assets/images/vision_img_2.jpg"
+                      alt="vision"
+                      class="img-fluis w-100"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="col-xl-4 col-sm-6 col-md-4 wow fadeInUp"
+                  data-wow-duration="1s"
+                >
+                  <div class="vission_img_small">
+                    <img
+                      src="/assets/images/vision_img_3.jpg"
+                      alt="vision"
+                      class="img-fluis w-100"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="col-xl-4 col-sm-6 col-md-4 wow fadeInUp"
+                  data-wow-duration="1s"
+                >
+                  <div class="vission_img_small">
+                    <img
+                      src="/assets/images/vision_img_4.jpg"
+                      alt="vision"
+                      class="img-fluis w-100"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="partnership mt_110 xs_mt_65">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 m-auto wow fadeInUp" data-wow-duration="1s">
+                    <div class="section_heading mb_35">
+                        <h5>partner</h5>
+                        <h3>Our Global Partnership</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                    <div class="partner_single">
+                        <img src="/assets/images/partner_img-1.jpg" alt="partner" class="img-fluid w-100">
+                        <div class="partner_overlay">
+                            <h3>German</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                    <div class="partner_single">
+                        <img src="/assets/images/partner_img-2.jpg" alt="partner" class="img-fluid w-100">
+                        <div class="partner_overlay">
+                            <h3>USA</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                    <div class="partner_single">
+                        <img src="/assets/images/partner_img-3.jpg" alt="partner" class="img-fluid w-100">
+                        <div class="partner_overlay">
+                            <h3>canada</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                    <div class="partner_single">
+                        <img src="/assets/images/partner_img-4.jpg" alt="partner" class="img-fluid w-100">
+                        <div class="partner_overlay">
+                            <h3>japan</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                    <div class="partner_single">
+                        <img src="/assets/images/partner_img-5.jpg" alt="partner" class="img-fluid w-100">
+                        <div class="partner_overlay">
+                            <h3>Switzerland</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+                    <div class="partner_single">
+                        <img src="/assets/images/partner_img-6.jpg" alt="partner" class="img-fluid w-100">
+                        <div class="partner_overlay">
+                            <h3>Norway</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="award mt_115 xs_mt_70">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 wow fadeInUp" data-wow-duration="1s">
+            <div class="section_heading mb_60">
+              <!-- <h5>What Sets Us Apart</h5> -->
+              <h3>Awards & Recognitions</h3>
+            </div>
+          </div>
+          <div
+            class="col-xl-6 col-lg-6 col-md-9 wow fadeInUp"
+            data-wow-duration="1s"
+          >
+            <div class="award_img">
+              <img
+                src="/assets/images/award_img_1.jpg"
+                alt="award"
+                class="img-fluid w-100"
+              />
+              <div class="award_small_img">
+                <img
+                  src="/assets/images/award_img_2.jpg"
+                  alt="award"
+                  class="img-fluid w-100"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-6 col-lg-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="award_text [&_ul_li]:mt-5 [&_ul_li]:p-1">
+              <h4>Not a typical salon. Not a typical shine</h4>
+              <p>
+                At InspiGlow, we don’t chase trends - we craft enduring
+                experiences. Each detail is deliberate, every product is
+                authentic, and every client? Pampered like a monarch (along with
+                some honest conversation).
+              </p>
+              <p>Here’s what distinguishes us amid a crowd of uniformity:</p>
+              <ul>
+                <li>
+                  <h3>Tailored Everything</h3>
+                  <p>
+                    No standard facials offered here. Your skin receives what it
+                    requires, not what’s on a list.
+                  </p>
+                </li>
+
+                <li>
+                  <h3>Atmosphere That Soothes</h3>
+                  <p>
+                    Gentle melodies. Soothing fragrances. Heated towels. The
+                    pressure? It verifies at the time you arrive.
+                  </p>
+                </li>
+                <li>
+                  <h3>Customer-Focused Energy</h3>
+                  <p>
+                    We recall your name, your choices, and your narrative. You
+                    mean more to us than just a reservation.
+                  </p>
+                </li>
+                <li>
+                  <h3>Genuine Radiance Objectives</h3>
+                  <p>
+                    We won’t provide you with things you don’t require. Only
+                    clear care and outcomes that resonate more than any filters.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--=====================================
+        COUNTER START
+    =====================================-->
+    <section
+      class="counter_section mt_105 xs_mt_55"
+      style="background: url(assets/images/counter_bg.jpg);"
+    >
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="single_counter">
+              <div class="single_counter_center">
+                <h2>
+                  <span class="counter text-white">378</span>
+                </h2>
+              </div>
+              <p class="text-black">Worldwide Clients</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="single_counter">
+              <div class="single_counter_center">
+                <h2>
+                  <span class="counter text-white">835</span>
+                </h2>
+              </div>
+              <p class="text-black">Wellness & Spa</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="single_counter">
+              <div class="single_counter_center">
+                <h2>
+                  <span class="countert text-white">712</span>
+                </h2>
+              </div>
+              <p class="text-black">Happy Customers</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="single_counter">
+              <div class="single_counter_center">
+                <h2>
+                  <span class="counter text-white">75</span>
+                </h2>
+              </div>
+              <p class="text-black">Awards Winner</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--=====================================
+        COUNTER END
+    =====================================-->
+
+    <div class="team mt_115 xs_mt_65">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 wow fadeInUp" data-wow-duration="1s">
+            <div class="section_heading mb_35">
+              <!-- <h5>Our Team</h5> -->
+              <h3>Our Experience Specialists</h3>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="single_team">
+              <div class="single_team_img">
+                <img
+                  src="/assets/images/headshot/headshot.webp"
+                  alt="team"
+                  class="img-fluid w-100"
+                />
+              </div>
+              <div class="single_team_text">
+                <span class="title">Riya Sharma</span>
+                <p>Hair Stylist</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="single_team">
+              <div class="single_team_img">
+                <img
+                  src="/assets/images/headshot/headshot.webp"
+                  alt="team"
+                  class="img-fluid w-100"
+                />
+              </div>
+              <div class="single_team_text">
+                <span class="title">Shrishti Upadhyay</span>
+                <p>Sr. Hair Stylist</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="single_team">
+              <div class="single_team_img">
+                <img
+                  src="/assets/images/headshot/headshot.webp"
+                  alt="team"
+                  class="img-fluid w-100"
+                />
+              </div>
+              <div class="single_team_text">
+                <span class="title">Nancy </span>
+                <p>Skin Specialist</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Testimonials
+      tag="our testimonial"
+      title="What Our Clients Says"
+      items={aboutTestimonials}
+      start={1}
+      idPrefix="about-tt"
+      class="mt_115 xs_mt_70"
+    />
+  </section>
+  <!--=====================================
+        ABOUT US END
+    =====================================-->
+</Layout>

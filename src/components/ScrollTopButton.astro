@@ -1,0 +1,34 @@
+---
+/** Floating scroll-to-top button used across Layout.astro. */
+import Icon from './glow/ui/Icon.astro';
+---
+
+<button
+  id="scroll-top-btn"
+  type="button"
+  aria-label="Scroll to top"
+  class="fixed bottom-[26px] right-[22px] z-[950] hidden h-11 w-11 cursor-pointer items-center justify-center rounded-full border-0 bg-accent text-white shadow-[0_10px_26px_-6px_rgba(196,93,18,0.6)] transition duration-200 hover:scale-105 hover:bg-accent-dark"
+>
+  <Icon name="chevron-up" size={18} class="[stroke-width:2.4]" />
+</button>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('scroll-top-btn');
+    if (!btn) return;
+    var toggle = function () {
+      var show = window.scrollY > 300;
+      btn.classList.toggle('hidden', !show);
+      btn.classList.toggle('flex', show);
+    };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    btn.addEventListener('click', function () {
+      if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+        window.__lenis.scrollTo(0, { duration: 1.1 });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  })();
+</script>

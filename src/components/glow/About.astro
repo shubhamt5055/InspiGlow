@@ -1,0 +1,136 @@
+---
+import Button from "./ui/Button.astro";
+import Icon from "./ui/Icon.astro";
+import SectionHeading from "./ui/SectionHeading.astro";
+import { about, phone } from "../../data/home";
+---
+
+<section id="about" class="section-y bg-white" aria-labelledby="about-title">
+  <div class="container-x">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <!-- Left column: About copy & CEO booking info -->
+      <div class="text-left">
+        <SectionHeading
+          tag={about.tag}
+          title={about.title}
+          titleId="about-title"
+          align="left"
+        />
+
+        <p class="mt-5 text-[15px] leading-[1.75] text-[#5c534c]">
+          {about.leadBefore}{" "}
+          <a
+            href={about.leadLink.href}
+            class="font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-dark"
+          >
+            {about.leadLink.label}
+          </a>
+          {about.leadAfter}
+        </p>
+
+        <!-- CEO & Booking Phone Row -->
+        <div class="mt-7 flex items-center gap-4">
+          <img
+            src={about.ceo.image}
+            alt={about.ceo.name}
+            class="h-[72px] w-[72px] shrink-0 rounded-full border-2 border-sand bg-sand object-cover"
+            loading="lazy"
+          />
+          <div>
+            <p class="text-sm leading-snug">
+              <span class="font-semibold text-accent">{about.ceo.name}</span>{" "}
+              <span class="text-ink/80">{about.ceo.role}</span>
+            </p>
+            <div class="mt-2 flex items-center gap-3">
+              <span
+                class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-white"
+                aria-hidden="true"
+              >
+                <Icon name="phone" size={18} />
+              </span>
+              <div>
+                <p class="text-xs text-muted">{about.ceo.callText}</p>
+                <a
+                  href={phone.href}
+                  class="text-base font-bold tracking-tight text-ink transition-colors hover:text-accent"
+                >
+                  {phone.display}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          {about.paragraphs.map((p) => (
+            <p class="text-[15px] leading-[1.75] text-[#5c534c]">{p}</p>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-5">
+          <Button
+            label={about.cta.label}
+            variant="dark"
+            href={about.cta.href}
+          />
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-sand bg-ivory px-4 py-2">
+            <span class="font-serif text-xl font-semibold leading-none text-ink">
+              <span data-count={about.stat.value}>0</span>
+              {about.stat.suffix}
+            </span>
+            <span class="text-xs text-muted">{about.stat.label}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: 3-image collage -->
+      <div class="relative mx-auto w-full max-w-[540px]" data-about-media>
+        <div class="relative pb-4 pr-4">
+          <div
+            class="absolute bottom-0 left-[1.1rem] right-0 top-[1.1rem] rounded-xl bg-accent"
+            aria-hidden="true"
+          ></div>
+          <figure
+            class="relative z-10 overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-20px_rgba(31,26,23,0.25)]"
+            data-about-img="1"
+          >
+            <img
+              src={about.images[0].src}
+              alt={about.images[0].alt}
+              class="block aspect-square w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+
+        <div class="relative z-20 -mt-[5.5rem] grid grid-cols-2 gap-5 pl-5 pr-7 sm:-mt-[7.5rem] sm:gap-6 sm:pl-7 sm:pr-9">
+          <figure
+            class="overflow-hidden rounded-xl border-4 border-white bg-white shadow-[0_18px_36px_-14px_rgba(31,26,23,0.28)]"
+            data-about-img="2"
+          >
+            <img
+              src={about.images[1].src}
+              alt={about.images[1].alt}
+              class="block aspect-square w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure
+            class="overflow-hidden rounded-xl border-4 border-white bg-white shadow-[0_18px_36px_-14px_rgba(31,26,23,0.28)]"
+            data-about-img="3"
+          >
+            <img
+              src={about.images[2].src}
+              alt={about.images[2].alt}
+              class="block aspect-square w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

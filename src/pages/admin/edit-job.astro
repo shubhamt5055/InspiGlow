@@ -1,0 +1,307 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { checkAdminAuth } from '../../lib/auth';
+import { getJobById, updateJob } from '../../lib/db';
+
+if (!checkAdminAuth(Astro.cookies)) {
+  return Astro.redirect('/admin');
+}
+
+const id = Astro.url.searchParams.get('id') || '';
+const job = await getJobById(id);
+
+if (!job) {
+  return Astro.redirect('/admin/jobs');
+}
+
+let errorMessage = '';
+
+if (Astro.request.method === 'POST') {
+  try {
+    const formData = await Astro.request.formData();
+    const job_title = String(formData.get('job_title') || '').trim();
+    const job_slug = String(formData.get('job_slug') || '').trim();
+    const department = String(formData.get('department') || '').trim();
+    const job_type = String(formData.get('job_type') || 'Full Time').trim();
+    const experience = String(formData.get('experience') || '').trim();
+    const location = String(formData.get('location') || 'Lucknow').trim();
+    const salary = String(formData.get('salary') || '').trim();
+    const openings = Number(formData.get('openings') || 1);
+    const deadline = String(formData.get('deadline') || '').trim();
+    const short_description = String(formData.get('short_description') || '').trim();
+    const job_description = String(formData.get('job_description') || '').trim();
+    const requirements = String(formData.get('requirements') || '').trim();
+    const benefits = String(formData.get('benefits') || '').trim();
+    const meta_title = String(formData.get('meta_title') || '').trim();
+    const meta_description = String(formData.get('meta_description') || '').trim();
+    const status = String(formData.get('status') || 'active').trim();
+
+    await updateJob(id, {
+      job_title,
+      job_slug,
+      department,
+      job_type,
+      experience,
+      location,
+      salary,
+      openings,
+      deadline,
+      short_description,
+      job_description,
+      requirements,
+      benefits,
+      meta_title,
+      meta_description,
+      status
+    });
+
+    return Astro.redirect('/admin/jobs');
+  } catch (err: any) {
+    errorMessage = 'Failed to update job: ' + (err?.message || 'Server error');
+  }
+}
+---
+
+<AdminLayout title="Inspiglow - Edit Job" activeNav="jobs">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+      <h3 class="text-2xl font-bold text-white tracking-tight mb-1">
+        <strong>Edit Job</strong> Opening
+      </h3>
+      <p class="text-xs sm:text-sm text-zinc-400">
+        Editing role: {job.job_title}
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href={`/job-details/${job.job_slug}`} target="_blank" class="btn btn-outline-secondary btn-sm">
+        <i class="fas fa-external-link-alt"></i>
+        <span>View Live</span>
+      </a>
+      <a href="/admin/jobs" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left"></i>
+        <span>Cancel</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h5 class="text-base font-semibold text-white mb-0">Job Information & Details</h5>
+      <p class="text-xs text-zinc-400 mt-0.5">Update specifications, requirements, and live status.</p>
+    </div>
+
+    <div class="card-body">
+      {errorMessage && (
+        <div class="p-3 mb-4 rounded-xl bg-red-500/15 border border-red-500/30 text-red-200 text-sm">
+          {errorMessage}
+        </div>
+      )}
+
+      <form id="jobForm" method="post" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-8">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Job Title <span class="text-red-400">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="job_title" 
+              id="job_title" 
+              class="form-control" 
+              value={job.job_title || ''} 
+              required 
+            />
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              URL Slug
+            </label>
+            <input 
+              type="text" 
+              name="job_slug" 
+              id="job_slug" 
+              class="form-control" 
+              value={job.job_slug || ''} 
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Department <span class="text-red-400">*</span>
+            </label>
+            <select name="department" class="form-select" required>
+              <option value="Makeup & Beauty" selected={job.department === 'Makeup & Beauty'}>Makeup & Beauty</option>
+              <option value="Hair Styling" selected={job.department === 'Hair Styling'}>Hair Styling</option>
+              <option value="Skin Care" selected={job.department === 'Skin Care' || job.department?.includes('Skin')}>Skin Care & Aesthetics</option>
+              <option value="Nail Art & Extensions" selected={job.department === 'Nail Art & Extensions'}>Nail Art & Extensions</option>
+              <option value="Spa & Massage" selected={job.department === 'Spa & Massage'}>Spa & Massage</option>
+              <option value="Management & Operations" selected={job.department === 'Management & Operations'}>Management & Operations</option>
+              <option value="Academy & Training" selected={job.department === 'Academy & Training'}>Academy Trainer</option>
+              <option value="Customer Support & Front Desk" selected={job.department === 'Customer Support & Front Desk' || job.department?.includes('Front')}>Front Desk / Reception</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Job Type <span class="text-red-400">*</span>
+            </label>
+            <select name="job_type" class="form-select" required>
+              <option value="Full Time" selected={job.job_type === 'Full Time'}>Full Time</option>
+              <option value="Part Time" selected={job.job_type === 'Part Time'}>Part Time</option>
+              <option value="Freelance" selected={job.job_type === 'Freelance'}>Freelance</option>
+              <option value="Contract" selected={job.job_type === 'Contract'}>Contract</option>
+              <option value="Internship" selected={job.job_type === 'Internship'}>Internship</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Experience Level <span class="text-red-400">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="experience" 
+              class="form-control" 
+              value={job.experience || ''} 
+              required 
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Location <span class="text-red-400">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="location" 
+              class="form-control" 
+              value={job.location || 'Lucknow'} 
+              required 
+            />
+          </div>
+
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Salary / Compensation
+            </label>
+            <input 
+              type="text" 
+              name="salary" 
+              class="form-control" 
+              value={job.salary || ''} 
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Openings
+            </label>
+            <input 
+              type="number" 
+              name="openings" 
+              class="form-control" 
+              value={job.openings || 1} 
+              min="1" 
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              Application Deadline
+            </label>
+            <input 
+              type="date" 
+              name="deadline" 
+              class="form-control" 
+              value={job.deadline || ''} 
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Short Excerpt / Summary
+          </label>
+          <textarea 
+            name="short_description" 
+            class="form-control" 
+            rows="2"
+          >{job.short_description || ''}</textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Job Description & Responsibilities <span class="text-red-400">*</span>
+          </label>
+          <textarea 
+            name="job_description" 
+            id="editor_desc" 
+            class="form-control min-h-[220px] leading-relaxed" 
+            required
+          >{job.job_description || ''}</textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Candidate Requirements & Skills
+          </label>
+          <textarea 
+            name="requirements" 
+            id="editor_req" 
+            class="form-control min-h-[160px] leading-relaxed"
+          >{job.requirements || ''}</textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+            Perks & Benefits
+          </label>
+          <textarea 
+            name="benefits" 
+            id="editor_ben" 
+            class="form-control min-h-[140px] leading-relaxed"
+          >{job.benefits || ''}</textarea>
+        </div>
+
+        <div class="p-5 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-4">
+          <h6 class="text-xs font-bold uppercase tracking-wider text-[#e27429] flex items-center gap-2">
+            <i class="fas fa-globe"></i>
+            <span>SEO & Visibility Settings</span>
+          </h6>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1.5">SEO Meta Title</label>
+              <input type="text" name="meta_title" value={job.meta_title || ''} class="form-control" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Status</label>
+              <select name="status" class="form-select">
+                <option value="active" selected={job.status === 'active'}>Active (Visible Live)</option>
+                <option value="inactive" selected={job.status === 'inactive'}>Inactive (Hidden Draft)</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1.5">SEO Meta Description</label>
+              <textarea name="meta_description" class="form-control" rows="2">{job.meta_description || ''}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/[0.08]">
+          <a href="/admin/jobs" class="btn btn-secondary px-5">Cancel</a>
+          <button type="submit" class="btn btn-primary px-6 py-2.5">
+            <i class="fas fa-save me-1"></i>
+            <span>Update Job</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</AdminLayout>

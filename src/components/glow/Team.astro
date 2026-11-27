@@ -1,0 +1,51 @@
+---
+import Icon from './ui/Icon.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+import { team } from '../../data/home';
+---
+
+<section id="team" class="section-y bg-white" aria-labelledby="team-title">
+  <div class="container-x">
+    <SectionHeading tag={team.tag} title={team.title} titleId="team-title" align="center" class="mb-10 capitalize" />
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {team.members.map((m) => (
+        <article class="group overflow-hidden rounded-md bg-ivory shadow-[0_12px_30px_-16px_rgba(31,26,23,0.14)]">
+          <div class="relative h-[390px] overflow-hidden bg-cream lg:h-[420px]">
+            <img
+              src={m.image}
+              alt={m.name}
+              class="block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.08]"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute right-5 top-0 origin-top scale-y-75 bg-accent px-3 pb-[26px] pt-[14px] opacity-0 transition duration-300 [clip-path:polygon(100%_0,100%_84%,50%_100%,50%_100%,0_84%,0_0)] group-focus-within:scale-y-100 group-focus-within:opacity-100 group-hover:scale-y-100 group-hover:opacity-100">
+              <a
+                href={team.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="grid h-[34px] w-[34px] place-items-center rounded-full border border-white bg-accent text-white transition-colors hover:bg-white hover:text-accent"
+                aria-label={`${m.name} Instagram`}
+              >
+                <Icon name="instagram" size={15} />
+              </a>
+            </div>
+          </div>
+
+          <div class="relative bg-[#f4f1f0] px-4 pb-6 pt-5 text-center transition-colors duration-300 group-hover:bg-accent">
+            <h3 class="font-serif text-2xl font-bold capitalize text-ink transition-colors duration-300 group-hover:text-white">
+              {m.name}
+            </h3>
+            <p class="mt-1 text-sm text-[#5c534c] transition-colors duration-300 group-hover:text-white">
+              {m.role}
+            </p>
+            <span
+              class="absolute -bottom-2 left-0 h-[7px] w-full bg-ink opacity-0 transition-all duration-300 group-hover:bottom-0 group-hover:opacity-100"
+              aria-hidden="true"
+            ></span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,166 @@
+---
+/** Appointment & course inquiry Bootstrap modal (#staticBackdrop2). */
+---
+
+<div class="reservation">
+  <div
+    class="modal fade"
+    id="staticBackdrop2"
+    data-bs-backdrop="static"
+    data-bs-keyboard="false"
+    tabindex="-1"
+    aria-labelledby="staticBackdropLabel2"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fs-5" id="staticBackdropLabel2">make an appointment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form class="reservation_form" id="reservationForm">
+            <input class="reservation_input" type="text" name="name" placeholder="Name" required />
+            <input class="reservation_input" type="tel" name="phone" placeholder="Phone" required />
+            <input class="reservation_input" type="email" name="email" placeholder="Email (optional)" />
+            <input class="reservation_input" type="text" name="address" placeholder="Address" />
+            <input class="reservation_input" type="date" name="date" />
+            <select class="reservation_input" name="time" id="select_js3">
+              <option value="">Select Time</option>
+              <option value="08:00 AM - 09:00 AM">08.00 am to 09.00 am</option>
+              <option value="10:00 AM - 11:00 AM">10.00 am to 11.00 am</option>
+              <option value="12:00 PM - 01:00 PM">12.00 pm to 01.00 pm</option>
+              <option value="02:00 PM - 03:00 PM">02.00 pm to 03.00 pm</option>
+              <option value="04:00 PM - 05:00 PM">04.00 pm to 05.00 pm</option>
+              <option value="06:00 PM - 08:00 PM">06.00 pm to 08.00 pm</option>
+            </select>
+            <textarea name="message" rows="4" placeholder="Message / Service or Course Details"></textarea>
+            <div
+              id="reservation-msg"
+              style="display: none;"
+              class="my-2.5 rounded-[10px] px-3.5 py-2.5 text-sm font-medium"
+              role="status"
+            ></div>
+            <button class="common_btn" type="submit" id="reservationSubmitBtn">submit now</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var modal = document.getElementById('staticBackdrop2');
+    var modalTitle = document.getElementById('staticBackdropLabel2');
+    var form = document.getElementById('reservationForm');
+    var msgBox = document.getElementById('reservation-msg');
+    var submitBtn = document.getElementById('reservationSubmitBtn');
+    var triggerLabel = 'Appointment Request';
+
+    document.querySelectorAll('[data-bs-target="#staticBackdrop2"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var txt = (btn.textContent || '').trim();
+        triggerLabel = txt || 'Appointment Request';
+        if (modalTitle) {
+          modalTitle.textContent = /apply/i.test(txt) ? 'Apply Now' : 'Make an Appointment';
+        }
+        if (msgBox) {
+          msgBox.style.display = 'none';
+          msgBox.textContent = '';
+        }
+      });
+    });
+
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var name = String(fd.get('name') || '').trim();
+      var phone = String(fd.get('phone') || '').trim();
+      var email = String(fd.get('email') || '').trim() || 'appointment@inspiglow.com';
+      var address = String(fd.get('address') || '').trim();
+      var date = String(fd.get('date') || '').trim();
+      var time = String(fd.get('time') || '').trim();
+      var notes = String(fd.get('message') || '').trim();
+
+      var showMsg = function (ok, text) {
+        if (!msgBox) return;
+        msgBox.style.display = 'block';
+        msgBox.style.background = ok ? '#ecfdf5' : '#fef2f2';
+        msgBox.style.color = ok ? '#065f46' : '#991b1b';
+        msgBox.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
+        msgBox.textContent = text;
+      };
+
+      if (name.length < 2) {
+        showMsg(false, 'Please enter your full name.');
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 10) {
+        showMsg(false, 'Please enter a valid 10-digit phone number.');
+        return;
+      }
+
+      var h1 = document.querySelector('h1');
+      var pageTitle = h1 && h1.textContent ? h1.textContent.trim() : window.location.pathname;
+      var composed = [
+        'Source: ' + pageTitle + ' (' + triggerLabel + ')',
+        address ? 'Address: ' + address : '',
+        date ? 'Preferred Date: ' + date : '',
+        time ? 'Preferred Time: ' + time : '',
+        notes ? 'Message: ' + notes : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
+
+      if (composed.length < 10) composed = 'Appointment / Course inquiry from ' + window.location.pathname;
+
+      var origText = submitBtn ? submitBtn.textContent : 'submit now';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      fetch('/ajax/process_contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          phone: phone.replace(/\D/g, ''),
+          subject: (/apply/i.test(triggerLabel) ? 'Course Application: ' : 'Appointment: ') + pageTitle.slice(0, 80),
+          message: composed,
+        }),
+      })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (res) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origText;
+          }
+          if (res && res.status === 'success') {
+            showMsg(true, 'Thank you! Your request has been submitted. Our team will contact you shortly.');
+            form.reset();
+            setTimeout(function () {
+              if (modal && window.bootstrap && window.bootstrap.Modal) {
+                var inst = window.bootstrap.Modal.getInstance(modal);
+                if (inst) inst.hide();
+              }
+            }, 1800);
+          } else {
+            showMsg(false, (res && res.message) || 'Could not submit request. Please try again.');
+          }
+        })
+        .catch(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origText;
+          }
+          showMsg(false, 'Network error. Please call us directly on +91 884 045 7977.');
+        });
+    });
+  })();
+</script>

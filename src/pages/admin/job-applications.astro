@@ -1,0 +1,433 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { checkAdminAuth } from '../../lib/auth';
+import { getAllJobApplications, getAllJobsAdmin } from '../../lib/db';
+
+if (!checkAdminAuth(Astro.cookies)) {
+  return Astro.redirect('/admin');
+}
+
+const jobs = await getAllJobsAdmin();
+
+const filterJobId = Astro.url.searchParams.get('job_id') || '';
+const filterStatus = Astro.url.searchParams.get('status') || '';
+
+const applications = await getAllJobApplications(filterJobId, filterStatus);
+
+// Calculate metrics across all applications
+const allApps = await getAllJobApplications();
+const totalReceived = allApps.length;
+const pendingCount = allApps.filter(a => a.status?.toLowerCase() === 'pending').length;
+const shortlistedCount = allApps.filter(a => a.status?.toLowerCase() === 'shortlisted').length;
+const hiredCount = allApps.filter(a => a.status?.toLowerCase() === 'hired').length;
+---
+
+<AdminLayout title="Inspiglow - Job Applications" activeNav="job-applications">
+
+  <!-- Header & Export Action -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div>
+      <h3 class="text-2xl font-bold text-white tracking-tight mb-1">
+        <strong>Job Applicants</strong> & Resumes
+      </h3>
+      <p class="text-xs sm:text-sm text-zinc-400">
+        Track incoming applications, view resumes, update hiring stages, and export data.
+      </p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/admin/ajax/export_applications" class="btn btn-outline-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Export to CSV</span>
+      </a>
+      <a href="/admin/jobs" class="btn btn-outline-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span>Manage Jobs</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+    <div class="card p-4 sm:p-5">
+      <p class="text-zinc-400 text-[11px] font-bold uppercase tracking-wider mb-1">Total Received</p>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{totalReceived}</h3>
+    </div>
+
+    <div class="card p-4 sm:p-5">
+      <p class="text-zinc-400 text-[11px] font-bold uppercase tracking-wider mb-1">Pending Review</p>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-400 tracking-tight">{pendingCount}</h3>
+    </div>
+
+    <div class="card p-4 sm:p-5">
+      <p class="text-zinc-400 text-[11px] font-bold uppercase tracking-wider mb-1">Shortlisted</p>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight">{shortlistedCount}</h3>
+    </div>
+
+    <div class="card p-4 sm:p-5">
+      <p class="text-zinc-400 text-[11px] font-bold uppercase tracking-wider mb-1">Hired</p>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-sky-400 tracking-tight">{hiredCount}</h3>
+    </div>
+  </div>
+
+  <!-- Filter Toolbar -->
+  <div class="card mb-6">
+    <div class="p-3 sm:p-4">
+      <form method="get" class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e27429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filter By:</span>
+        </div>
+
+        <div class="flex-1 sm:max-w-xs">
+          <select name="job_id" class="form-select text-xs py-2" onchange="this.form.submit()">
+            <option value="">-- All Job Openings --</option>
+            {jobs.map(j => (
+              <option value={j.id} selected={String(j.id) === String(filterJobId)}>
+                {j.job_title}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="flex-1 sm:max-w-xs">
+          <select name="status" class="form-select text-xs py-2" onchange="this.form.submit()">
+            <option value="">-- All Statuses --</option>
+            <option value="pending" selected={filterStatus.toLowerCase() === 'pending'}>Pending</option>
+            <option value="reviewed" selected={filterStatus.toLowerCase() === 'reviewed'}>Reviewed</option>
+            <option value="shortlisted" selected={filterStatus.toLowerCase() === 'shortlisted'}>Shortlisted</option>
+            <option value="rejected" selected={filterStatus.toLowerCase() === 'rejected'}>Rejected</option>
+            <option value="hired" selected={filterStatus.toLowerCase() === 'hired'}>Hired</option>
+          </select>
+        </div>
+
+        {(filterJobId || filterStatus) && (
+          <a href="/admin/job-applications" class="btn btn-outline-secondary btn-sm text-xs">
+            <i class="fas fa-times"></i>
+            <span>Clear Filters</span>
+          </a>
+        )}
+      </form>
+    </div>
+  </div>
+
+  <!-- Applications Table -->
+  <div class="card">
+    <div class="card-header flex items-center justify-between">
+      <h5 class="text-base font-semibold text-white mb-0">Candidate Submissions</h5>
+      <span class="badge badge-primary">{applications.length} Filtered Applications</span>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table id="datatables-reponsive" class="custom-table">
+          <thead>
+            <tr>
+              <th style="width: 40px;">#</th>
+              <th>Applicant Name</th>
+              <th>Position Applied</th>
+              <th>Contact Details</th>
+              <th>Experience / Expected</th>
+              <th>Resume</th>
+              <th>Status</th>
+              <th>Applied Date</th>
+              <th style="width: 100px;" class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {applications.map((app, idx) => (
+              <tr id={`app-row-${app.id}`} class="hover:bg-white/[0.02]">
+                <td class="font-mono text-zinc-400 text-xs">{idx + 1}</td>
+                <td>
+                  <strong class="text-white text-sm block">{app.full_name}</strong>
+                </td>
+                <td>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-white/[0.05] border border-white/10 text-zinc-300">
+                    {app.job_title || 'General Application'}
+                  </span>
+                </td>
+                <td class="text-xs">
+                  <div>
+                    <a href={`mailto:${app.email}`} class="text-[#e27429] hover:underline inline-flex items-center gap-1">
+                      <i class="fas fa-envelope text-[10px]"></i>
+                      <span>{app.email}</span>
+                    </a>
+                  </div>
+                  <div class="mt-0.5">
+                    <a href={`tel:${app.phone}`} class="text-zinc-400 hover:text-white inline-flex items-center gap-1 font-mono">
+                      <i class="fas fa-phone-alt text-[10px]"></i>
+                      <span>{app.phone}</span>
+                    </a>
+                  </div>
+                </td>
+                <td class="text-xs">
+                  <div class="font-semibold text-zinc-200">Exp: {app.experience_years || 'Fresher'}</div>
+                  <div class="text-zinc-400 text-[11px]">Exp: {app.expected_salary || '—'}</div>
+                </td>
+                <td>
+                  {app.resume_path ? (
+                    <a 
+                      href={app.resume_path.startsWith('/') || app.resume_path.startsWith('http') ? app.resume_path : `/${app.resume_path}`} 
+                      target="_blank" 
+                      class="btn btn-outline-danger btn-sm text-xs py-1" 
+                      title="View / Download Resume"
+                    >
+                      <i class="fas fa-file-pdf"></i>
+                      <span>Resume</span>
+                    </a>
+                  ) : (
+                    <span class="text-zinc-500 text-xs">—</span>
+                  )}
+                </td>
+                <td>
+                  <select 
+                    class="form-select form-select-sm app-status-select text-xs font-semibold py-1 px-2.5 rounded-lg border-white/15" 
+                    data-id={app.id}
+                  >
+                    <option value="pending" selected={app.status?.toLowerCase() === 'pending'}>Pending</option>
+                    <option value="reviewed" selected={app.status?.toLowerCase() === 'reviewed'}>Reviewed</option>
+                    <option value="shortlisted" selected={app.status?.toLowerCase() === 'shortlisted'}>Shortlisted</option>
+                    <option value="rejected" selected={app.status?.toLowerCase() === 'rejected'}>Rejected</option>
+                    <option value="hired" selected={app.status?.toLowerCase() === 'hired'}>Hired</option>
+                  </select>
+                </td>
+                <td class="text-xs text-zinc-400 font-mono whitespace-nowrap">
+                  {app.applied_at ? app.applied_at.substring(0, 10) : '—'}
+                </td>
+                <td class="text-center whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button 
+                      type="button" 
+                      class="btn btn-outline-secondary btn-sm p-1.5 w-7 h-7 rounded-lg flex items-center justify-center view-details-btn cursor-pointer" 
+                      data-name={app.full_name}
+                      data-job={app.job_title || 'General Application'}
+                      data-email={app.email}
+                      data-phone={app.phone}
+                      data-exp={app.experience_years || 'Fresher'}
+                      data-cursal={app.current_salary || '—'}
+                      data-expsal={app.expected_salary || '—'}
+                      data-cover={app.cover_letter || 'No notes provided.'}
+                      data-resume={app.resume_path || ''}
+                      data-date={app.applied_at || ''}
+                      title="View Details"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn btn-outline-danger btn-sm p-1.5 w-7 h-7 rounded-lg flex items-center justify-center delete-app-btn cursor-pointer" 
+                      data-id={app.id} 
+                      data-name={app.full_name}
+                      title="Delete Application"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {applications.length === 0 && (
+              <tr>
+                <td colspan="9" class="text-center py-12 text-zinc-500">
+                  <i class="fas fa-folder-open text-3xl mb-3 block opacity-40"></i>
+                  No applications found matching your criteria.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Candidate Details Modal -->
+  <div id="detailsModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#131316] border border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <h4 id="modalName" class="text-xl font-bold text-white tracking-tight">Candidate Name</h4>
+        <button id="closeModalBtn" type="button" class="text-zinc-400 hover:text-white p-2">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+
+      <div class="py-4 space-y-3 text-sm">
+        <div class="flex justify-between py-1 border-b border-white/5">
+          <span class="text-zinc-400">Position Applied:</span>
+          <span id="modalJob" class="font-semibold text-white"></span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-white/5">
+          <span class="text-zinc-400">Email:</span>
+          <span id="modalEmail" class="font-mono text-[#e27429]"></span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-white/5">
+          <span class="text-zinc-400">Phone:</span>
+          <span id="modalPhone" class="font-mono text-white"></span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-white/5">
+          <span class="text-zinc-400">Experience:</span>
+          <span id="modalExp" class="text-white"></span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-white/5">
+          <span class="text-zinc-400">Current Salary:</span>
+          <span id="modalCurSal" class="text-white"></span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-white/5">
+          <span class="text-zinc-400">Expected Salary:</span>
+          <span id="modalExpSal" class="text-white"></span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-white/5">
+          <span class="text-zinc-400">Applied Date:</span>
+          <span id="modalDate" class="text-zinc-400 font-mono text-xs"></span>
+        </div>
+        <div class="pt-2">
+          <span class="block text-zinc-400 text-xs font-semibold uppercase tracking-wider mb-1">Cover Letter / Notes:</span>
+          <div id="modalCover" class="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-zinc-300 text-xs leading-relaxed max-h-36 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+        <a id="modalResumeBtn" href="#" target="_blank" class="btn btn-outline-danger btn-sm">
+          <i class="fas fa-file-pdf"></i>
+          <span>Open Resume</span>
+        </a>
+        <button id="modalCloseActionBtn" type="button" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Status change
+      document.querySelectorAll('.app-status-select').forEach(select => {
+        select.addEventListener('change', async function() {
+          const id = this.getAttribute('data-id');
+          const status = this.value;
+
+          try {
+            const res = await fetch('/admin/ajax/update_app_status', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id, status })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+              if (typeof Swal !== 'undefined') {
+                const Toast = Swal.mixin({
+                  toast: true,
+                  position: 'top-end',
+                  showConfirmButton: false,
+                  timer: 1500,
+                  background: '#131316',
+                  color: '#f4f4f5'
+                });
+                Toast.fire({ icon: 'success', title: 'Status updated to ' + status });
+              }
+            } else {
+              alert(data.message || 'Error updating application status');
+            }
+          } catch (e) {
+            alert('Server error updating status');
+          }
+        });
+      });
+
+      // Delete application
+      document.querySelectorAll('.delete-app-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const id = this.getAttribute('data-id');
+          const name = this.getAttribute('data-name');
+
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({
+              title: 'Delete Application?',
+              text: `Delete submission for candidate "${name}"?`,
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#dc2626',
+              cancelButtonColor: '#27272a',
+              confirmButtonText: 'Yes, delete',
+              background: '#131316',
+              color: '#f4f4f5'
+            }).then((res) => {
+              if (res.isConfirmed) deleteApp(id);
+            });
+          } else if (confirm(`Delete submission for "${name}"?`)) {
+            deleteApp(id);
+          }
+        });
+      });
+
+      async function deleteApp(id) {
+        try {
+          const res = await fetch('/admin/ajax/delete_app', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id })
+          });
+          const data = await res.json();
+          if (data.status === 'success') {
+            document.getElementById('app-row-' + id)?.remove();
+            if (typeof Swal !== 'undefined') {
+              Swal.fire({ title: 'Deleted!', icon: 'success', timer: 1500, showConfirmButton: false, background: '#131316', color: '#f4f4f5' });
+            }
+          }
+        } catch (e) {
+          alert('Failed to delete application.');
+        }
+      }
+
+      // Modal view
+      const modal = document.getElementById('detailsModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalCloseActionBtn = document.getElementById('modalCloseActionBtn');
+
+      function hideModal() {
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      }
+
+      closeModalBtn?.addEventListener('click', hideModal);
+      modalCloseActionBtn?.addEventListener('click', hideModal);
+
+      document.querySelectorAll('.view-details-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.getElementById('modalName').textContent = this.getAttribute('data-name');
+          document.getElementById('modalJob').textContent = this.getAttribute('data-job');
+          document.getElementById('modalEmail').textContent = this.getAttribute('data-email');
+          document.getElementById('modalPhone').textContent = this.getAttribute('data-phone');
+          document.getElementById('modalExp').textContent = this.getAttribute('data-exp');
+          document.getElementById('modalCurSal').textContent = this.getAttribute('data-cursal');
+          document.getElementById('modalExpSal').textContent = this.getAttribute('data-expsal');
+          document.getElementById('modalCover').textContent = this.getAttribute('data-cover');
+          document.getElementById('modalDate').textContent = this.getAttribute('data-date');
+          
+          const resumeBtn = document.getElementById('modalResumeBtn');
+          const resume = this.getAttribute('data-resume');
+          if (resume) {
+            resumeBtn.href = resume.startsWith('/') || resume.startsWith('http') ? resume : '/' + resume;
+            resumeBtn.style.display = 'inline-flex';
+          } else {
+            resumeBtn.style.display = 'none';
+          }
+
+          modal?.classList.remove('hidden');
+          modal?.classList.add('flex');
+        });
+      });
+    });
+  </script>
+</AdminLayout>

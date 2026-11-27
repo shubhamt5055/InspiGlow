@@ -1,0 +1,73 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../components/ServicesSidebar.astro';
+---
+
+<Layout slug="body-services">
+<Breadcrumb
+    title="Body Services"
+    items={[{ label: 'Body Services', href: '' }]}
+    backgroundImage="/assets/images/breadcrumbs/body-services.jpg"
+  />
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/hair-images/body-message.webp" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+                    <p>
+                        At Inspiglow, we offer a comprehensive range of body services designed to rejuvenate and pamper you from head to toe. Our skilled professionals are dedicated to providing exceptional care in a serene and welcoming environment, ensuring you leave feeling relaxed and refreshed. Book your appointment today and discover the Inspiglow difference. Experience ultimate relaxation and rejuvenation with Inspiglow's body care salon in Lucknow provides premium body services, tailored to meet your unique needs.
+                    </p>
+                    <p>
+                        At Inspiglow, we offer a comprehensive range of body services designed to rejuvenate and pamper you from head to toe. Our skilled professionals are dedicated to providing exceptional care in a serene and welcoming environment, ensuring you leave feeling relaxed and refreshed. At Inspiglow, your comfort and satisfaction are our top priorities. Our body services are designed to provide you with a holistic wellness experience, leaving you feeling rejuvenated and beautiful. Book your appointment today and discover the Inspiglow difference.
+                    </p>
+
+                    <h2>
+                        Massage Therapy
+                    </h2>
+                    <p>
+                        Experience ultimate relaxation with our customized massage therapies. Whether you need to relieve stress, ease muscle tension, or simply unwind, our therapists tailor each session to meet your specific needs.
+                    </p>
+                    <img src="/assets/images/hair-images/body-Polishing-1.jpg" alt="service" class="img-fluid w-100 mt_20 xs_mt_20">
+
+                    <h3>Body Scrubs</h3>
+                    <p>Revitalize your skin with our luxurious body scrubs. Using high-quality exfoliants, we gently remove dead skin cells, leaving your skin smooth, soft, and glowing. Choose from a variety of scents and ingredients to enhance your experience.</p>
+                    <h3>Body Wraps</h3>
+                    <p>Detoxify and nourish your skin with our indulgent body wraps. These treatments are designed to hydrate, tighten, and rejuvenate your skin, helping you achieve a radiant and youthful appearance.</p>
+
+
+                    <h3>Waxing</h3>
+                    <p>Eliminate unwanted hair with our expert waxing services. We offer a full range of waxing options, including legs, arms, underarms, and more, ensuring smooth and long-lasting results with minimal discomfort.</p>
+                    <img src="/assets/images/hair-images/waxing.jpg" alt="service" class="img-fluid w-100 mt_20 xs_mt_20">
+
+                    <h3>Spray Tanning</h3>
+                    <p>Achieve a sun-kissed glow all year round with our spray tanning services. Our safe and effective tanning solutions provide a natural-looking tan without the harmful effects of UV exposure.</p>
+                    <h3>Cellulite Reduction</h3>
+                    <p>Target stubborn cellulite with our advanced cellulite reduction treatments. Utilizing the latest technology, we smooth and tone your skin, enhancing your body's natural contours.</p>
+
+                    <h3>Hand and Foot Treatments</h3>
+                    <p>Indulge your hands and feet with our specialized treatments. From luxurious manicures and pedicures to soothing paraffin wax treatments, we ensure your hands and feet look and feel their best.</p>
+
+                    <p>
+                        At Inspiglow, we believe that self-care is an essential part of a balanced lifestyle. Our body services are thoughtfully crafted to provide you with a truly indulgent experience that nourishes both your inner and outer self. Step into our world of relaxation and let us pamper you from head to toe. Treat yourself to the extraordinary and emerge feeling renewed, rejuvenated, and ready to embrace your own unique beauty.
+                    </p>
+                    <h4>
+                        Contact us today to book your appointment and embark on a journey of pure bliss.
+                    </h4>
+
+
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

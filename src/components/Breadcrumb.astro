@@ -1,0 +1,35 @@
+---
+/** Reusable inner-page breadcrumb hero band. */
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  items?: BreadcrumbItem[];
+  backgroundImage?: string;
+  capitalizeTitle?: boolean;
+}
+
+const {
+  title,
+  items = [],
+  backgroundImage = "/assets/images/breadcrumb_bg.jpg",
+  capitalizeTitle = false,
+} = Astro.props;
+---
+
+<section class="breadcrumb_area" style={`background: url(${backgroundImage});`}>
+  <div class="breadcrumb_overlay">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="breadcrumb_text">
+            <h1 class={capitalizeTitle ? "capitalize" : undefined}>{title}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

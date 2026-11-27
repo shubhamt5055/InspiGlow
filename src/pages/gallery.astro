@@ -1,0 +1,192 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+
+const gallery_images = [
+  {
+    image: "img.webp",
+    title: "Engagement Look",
+    description: "Soft glam style perfect for engagement ceremonies",
+  },
+  {
+    image: "img2.webp",
+    title: "Reception Glam",
+    description: "Radiant and classy look to shine at your reception",
+  },
+  {
+    image: "img3.webp",
+    title: "Haldi Function Makeup",
+    description: "Fresh and dewy makeup for your pre-wedding rituals",
+  },
+  {
+    image: "img4.webp",
+    title: "Mehendi Night Look",
+    description: "Colorful and joyful look to match festive vibes",
+  },
+  {
+    image: "img5.webp",
+    title: "Airbrush Makeup",
+    description: "Flawless and feather-light finish for long wear",
+  },
+  {
+    image: "img6.webp",
+    title: "HD Makeup",
+    description: "Camera-ready makeup with high definition coverage",
+  },
+  {
+    image: "img7.webp",
+    title: "Party Makeup",
+    description: "Bold and glamorous look for night outs and events",
+  },
+  {
+    image: "img8.webp",
+    title: "Cocktail Party Look",
+    description: "Trendy and sharp makeup for cocktail evenings",
+  },
+  {
+    image: "img9.webp",
+    title: "Minimal Makeup",
+    description: "Subtle and natural tones for a fresh everyday look",
+  },
+  {
+    image: "img10.webp",
+    title: "Smokey Eye Look",
+    description: "Dramatic eyes paired with nude lips for a bold vibe",
+  },
+  {
+    image: "img11.jpg",
+    title: "Glitter Glam",
+    description: "Sparkling makeup for festive and glam occasions",
+  },
+  {
+    image: "img12.webp",
+    title: "Traditional Makeup",
+    description: "Classic Indian bridal look with bold eyes and red lips",
+  },
+  {
+    image: "img13.webp",
+    title: "Editorial Makeup",
+    description: "Creative and bold makeup for fashion shoots",
+  },
+  {
+    image: "img14.webp",
+    title: "Corporate Event Look",
+    description: "Polished and balanced makeup for professional settings",
+  },
+  {
+    image: "img15.webp",
+    title: "Pre-Wedding Shoot Look",
+    description: "Natural yet elegant look for memorable photos",
+  },
+  {
+    image: "img16.webp",
+    title: "Sangeet Makeup",
+    description: "Vibrant and fun makeup to match the dance night energy",
+  },
+  {
+    image: "img17.webp",
+    title: "Mature Skin Makeup",
+    description: "Graceful and age-appropriate application for mature skin",
+  },
+  {
+    image: "img18.webp",
+    title: "Model Makeup",
+    description: "Runway-ready finish with sleek and defined features",
+  },
+  {
+    image: "img19.webp",
+    title: "Influencer Glam",
+    description: "Trendy Insta-worthy makeup with glowing skin and bold lips",
+  },
+];
+
+const images_per_page = 12;
+const pageParam = Astro.url.searchParams.get("page");
+const current_page = pageParam ? Math.max(1, parseInt(pageParam, 10) || 1) : 1;
+const total_images = gallery_images.length;
+const total_pages = Math.ceil(total_images / images_per_page);
+const offset = (current_page - 1) * images_per_page;
+const current_images = gallery_images.slice(offset, offset + images_per_page);
+---
+
+<Layout slug="gallery">
+  <Breadcrumb title="photo gallery" />
+
+  <!--=====================================
+        PHOTO GALLERY START
+    =====================================-->
+  <section class="gallery_page mt_95 xs_mt_45">
+    <div class="container">
+      <div class="row">
+        {current_images.map((image) => (
+          <div class="col-lg-4 col-sm-6 wow fadeInUp" data-wow-duration="1s">
+            <div class="gallery_item">
+              <a
+                class="venobox"
+                data-gall="gallery01"
+                href={`/assets/images/gallery/${image.image}`}
+              >
+                <img
+                  src={`/assets/images/gallery/${image.image}`}
+                  alt={image.title}
+                  class="img-fluid w-100"
+                />
+                <div class="gal_img_overlay">
+                  <h4>{image.title}</h4>
+                  <p>{image.description}</p>
+                </div>
+                <span>
+                  <i class="fas fa-eye"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {total_pages > 1 && (
+        <div class="pagination mt_50">
+          <div class="row">
+            <div class="col-12">
+              <nav aria-label="Gallery Pagination">
+                <ul class="pagination">
+                  {current_page > 1 && (
+                    <li class="page-item">
+                      <a class="page-link" href={`?page=${current_page - 1}`}>
+                        <i class="fas fa-chevron-double-left"></i>
+                      </a>
+                    </li>
+                  )}
+
+                  {Array.from({ length: total_pages }, (_, i) => i + 1).map(
+                    (i) => (
+                      <li
+                        class={`page-item ${i === current_page ? "active" : ""}`}
+                        aria-current={i === current_page ? "page" : undefined}
+                      >
+                        <a class="page-link" href={`?page=${i}`}>
+                          {String(i).padStart(2, "0")}
+                        </a>
+                      </li>
+                    ),
+                  )}
+
+                  {current_page < total_pages && (
+                    <li class="page-item">
+                      <a class="page-link" href={`?page=${current_page + 1}`}>
+                        <i class="fas fa-chevron-double-right"></i>
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+  <!--=====================================
+        PHOTO GALLERY END
+    =====================================-->
+</Layout>

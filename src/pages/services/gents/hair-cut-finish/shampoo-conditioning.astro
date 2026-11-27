@@ -1,0 +1,89 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import Breadcrumb from "../../../../components/Breadcrumb.astro";
+import ServicesSidebar from "../../../../components/ServicesSidebar.astro";
+---
+
+<Layout slug="shampoo-conditioning">
+  <Breadcrumb
+    title="Shampoo and Conditioning In Lucknow"
+    items={[{ label: "Shampoo and Conditioning", href: "" }]}
+    backgroundImage="/assets/images/breadcrumbs/gents-services.jpg"
+  />
+  <section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+          <div class="services_details_text">
+            <div class="services_details_img">
+              <img
+                src="/assets/images/3.jpg"
+                alt="service"
+                class="img-fluid w-100"
+              />
+              <a
+                class="reservation"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#staticBackdrop2"
+              >
+                make an appointment
+              </a>
+            </div>
+            <h2>
+              Revitalize Your Hair with Our Shampoo and Conditioning Services at
+              Inspiglow
+            </h2>
+            <p>
+              Welcome to Inspiglow, the best hair salon in Lucknow, where we
+              offer premium shampoo and conditioning services designed to
+              nourish and rejuvenate your hair. Our expert team is dedicated to
+              providing you with the ultimate hair care experience, ensuring
+              your locks look and feel their best. Treat your hair to the
+              pampering it deserves!
+            </p>
+            <h3>Why Choose Inspiglow for Your Shampoo and Conditioning?</h3>
+            <p>
+              At Inspiglow, we prioritize quality and customer satisfaction.
+              Here’s why we are recognized as the best hair salon and are known
+              for offering the{" "}
+              <strong>
+                {" "}
+                <a href="/services/gents/hair-cut-finish/shampoo-conditioning">
+                  {" "}
+                  best hair shampoo and conditioning services in Lucknow
+                </a>
+              </strong>{" "}
+              with price transparency.
+            </p>
+            <h3>Our Shampoo and Conditioning Services</h3>
+            <p>
+              We provide a range of shampoo and conditioning treatments tailored
+              to meet your specific hair care needs:
+            </p>
+            <h3>Shampoo and Conditioning Prices in Lucknow</h3>
+            <p>
+              At Inspiglow, we believe that everyone should have access to
+              quality hair care. Our competitive pricing for shampoo and
+              conditioning services ensures you can enjoy professional
+              treatments without overspending. For detailed pricing information,
+              visit our Pricing Page or contact us for a personalized quote.
+            </p>
+            <h3>Book Your Appointment Today</h3>
+            <p>
+              Is your hair ready for the care it truly deserves? Visit
+              Inspiglow, the best hair salon in Lucknow, for exceptional shampoo
+              and conditioning services. Whether you prefer to visit us in-salon
+              or enjoy our options, we are here to meet your hair care needs.
+              Schedule your appointment today, and let us guide you toward
+              achieving your hair goals.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <ServicesSidebar />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

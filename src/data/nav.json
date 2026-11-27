@@ -1,0 +1,450 @@
+[
+ {
+  "label": "Home",
+  "href": "/"
+ },
+ {
+  "label": "About",
+  "href": "/about-us"
+ },
+ {
+  "label": "Services",
+  "href": "/services",
+  "children": [
+   {
+    "label": "Gents",
+    "href": "/services/gents",
+    "children": [
+     {
+      "label": "Hair Cut & Finish",
+      "href": "/services/gents/hair-cut-finish",
+      "children": [
+       {
+        "label": "Head Massage",
+        "href": "/services/gents/hair-cut-finish/head-massage"
+       },
+       {
+        "label": "Shampoo & Conditioning",
+        "href": "/services/gents/hair-cut-finish/shampoo-conditioning"
+       },
+       {
+        "label": "Hair/Beard Colouring",
+        "href": "/services/gents/hair-cut-finish/hair-beard-colouring"
+       },
+       {
+        "label": "Cut and Hair Care",
+        "href": "/services/gents/hair-cut-finish/cut-and-hair-care"
+       }
+      ]
+     },
+     {
+      "label": "Hair Colour",
+      "href": "/services/gents/hair-colour"
+     },
+     {
+      "label": "Skin Care",
+      "href": "/services/gents/skin-care",
+      "children": [
+       {
+        "label": "Manicure",
+        "href": "/services/gents/skin-care/manicure"
+       },
+       {
+        "label": "Pedicure",
+        "href": "/services/gents/skin-care/pedicure"
+       }
+      ]
+     },
+     {
+      "label": "Hair Treatments",
+      "href": "/services/gents/hair-treatments",
+      "children": [
+       {
+        "label": "Scalp Treatments",
+        "href": "/services/gents/hair-treatments/scalp-treatments"
+       }
+      ]
+     },
+     {
+      "label": "Hair Texture",
+      "href": "/services/gents/hair-texture",
+      "children": [
+       {
+        "label": "Perming",
+        "href": "/services/gents/hair-texture/perming"
+       },
+       {
+        "label": "Straightening",
+        "href": "/services/gents/hair-texture/straightening"
+       },
+       {
+        "label": "Smoothening",
+        "href": "/services/gents/hair-texture/smoothening"
+       },
+       {
+        "label": "Rebonding",
+        "href": "/services/gents/hair-texture/rebonding"
+       }
+      ]
+     },
+     {
+      "label": "Beard Grooming",
+      "href": "/services/gents/beard-grooming",
+      "children": [
+       {
+        "label": "Beard Trim",
+        "href": "/services/gents/beard-grooming/beard-trim"
+       },
+       {
+        "label": "Beard Styling",
+        "href": "/services/gents/beard-grooming/beard-styling"
+       },
+       {
+        "label": "Beard Shave",
+        "href": "/services/gents/beard-grooming/beard-shave"
+       },
+       {
+        "label": "Luxury Shave & Beard Spa",
+        "href": "/services/gents/beard-grooming/luxury-shave-beard-spa"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Ladies",
+    "href": "/services/ladies",
+    "children": [
+     {
+      "label": "Hair Styling",
+      "href": "/services/ladies/hair-styling",
+      "children": [
+       {
+        "label": "Hair Cut",
+        "href": "/services/ladies/hair-styling/hair-cut"
+       },
+       {
+        "label": "Global Colouring",
+        "href": "/services/ladies/hair-styling/global-colouring"
+       },
+       {
+        "label": "Hair Oiling",
+        "href": "/services/ladies/hair-styling/hair-oiling"
+       },
+       {
+        "label": "Blow Dry",
+        "href": "/services/ladies/hair-styling/blow-dry"
+       },
+       {
+        "label": "Root Touch Up",
+        "href": "/services/ladies/hair-styling/root-touch-up"
+       },
+       {
+        "label": "Head Massage",
+        "href": "/services/ladies/hair-styling/head-massage"
+       },
+       {
+        "label": "Roller Setting",
+        "href": "/services/ladies/hair-styling/roller-setting"
+       }
+      ]
+     },
+     {
+      "label": "Make Up",
+      "href": "/services/ladies/make-up",
+      "children": [
+       {
+        "label": "Base Makeup",
+        "href": "/services/ladies/make-up/base-makeup"
+       },
+       {
+        "label": "Eye Makeup",
+        "href": "/services/ladies/make-up/eye-makeup"
+       },
+       {
+        "label": "Party Make up",
+        "href": "/services/ladies/make-up/party-make-up"
+       },
+       {
+        "label": "Engagement Makeup",
+        "href": "/services/ladies/make-up/engagement-makeup"
+       },
+       {
+        "label": "Bridal & Reception Make up",
+        "href": "/services/ladies/make-up/bridal-reception-make-up"
+       }
+      ]
+     },
+     {
+      "label": "Facials & Rituals",
+      "href": "/services/ladies/facials-rituals",
+      "children": [
+       {
+        "label": "Bleach",
+        "href": "/services/ladies/facials-rituals/bleach"
+       }
+      ]
+     },
+     {
+      "label": "Hair Treatments",
+      "href": "/services/ladies/hair-treatments",
+      "children": [
+       {
+        "label": "Hair Volumizing",
+        "href": "/services/ladies/hair-treatments/hair-volumizing"
+       },
+       {
+        "label": "Scalp Treatment",
+        "href": "/services/ladies/hair-treatments/scalp-treatment"
+       }
+      ]
+     },
+     {
+      "label": "Nail Care",
+      "href": "/services/ladies/nail-care",
+      "children": [
+       {
+        "label": "Nail Filling",
+        "href": "/services/ladies/nail-care/nail-filling"
+       }
+      ]
+     },
+     {
+      "label": "Hand & Feet",
+      "href": "/services/ladies/hand-feet",
+      "children": [
+       {
+        "label": "Spa Manicure",
+        "href": "/services/ladies/hand-feet/spa-manicure"
+       },
+       {
+        "label": "Spa Pedicure",
+        "href": "/services/ladies/hand-feet/spa-pedicure"
+       }
+      ]
+     },
+     {
+      "label": "Hair Texture",
+      "href": "/services/ladies/hair-texture",
+      "children": [
+       {
+        "label": "Rebonding",
+        "href": "/services/ladies/hair-texture/rebonding"
+       },
+       {
+        "label": "Perming",
+        "href": "/services/ladies/hair-texture/perming"
+       },
+       {
+        "label": "Colour Protection",
+        "href": "/services/ladies/hair-texture/colour-protection"
+       },
+       {
+        "label": "Hair Smoothening",
+        "href": "/services/ladies/hair-texture/hair-smoothening"
+       },
+       {
+        "label": "Hair Keratin Treatment",
+        "href": "/services/ladies/hair-texture/hair-keratin-treatment"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Hair Services",
+    "href": "/services/hair-services",
+    "children": [
+     {
+      "label": "Hair Wash",
+      "href": "/services/hair-services/hair-wash"
+     },
+     {
+      "label": "Hair Styling",
+      "href": "/services/hair-services/hair-styling"
+     },
+     {
+      "label": "Hair Spa",
+      "href": "/services/hair-services/hair-spa"
+     },
+     {
+      "label": "Hair Massage",
+      "href": "/services/hair-services/hair-massage"
+     }
+    ]
+   },
+   {
+    "label": "Nail Services",
+    "href": "/services/nail-services",
+    "children": [
+     {
+      "label": "Nail Art",
+      "href": "/services/nail-services/nail-art"
+     },
+     {
+      "label": "Permanent Nail Paint",
+      "href": "/services/nail-services/permanent-nail-paint"
+     },
+     {
+      "label": "Refill",
+      "href": "/services/nail-services/refill"
+     }
+    ]
+   },
+   {
+    "label": "Body Services",
+    "href": "/services/body-services",
+    "children": [
+     {
+      "label": "Face Pack",
+      "href": "/services/body-services/face-pack"
+     },
+     {
+      "label": "D Tan",
+      "href": "/services/body-services/d-tan"
+     },
+     {
+      "label": "Body Massage",
+      "href": "/services/body-services/body-massage"
+     },
+     {
+      "label": "Body Polishing",
+      "href": "/services/body-services/body-polishing"
+     }
+    ]
+   },
+   {
+    "label": "Skin Care Services",
+    "href": "/services/skin-care-services",
+    "children": [
+     {
+      "label": "Threading",
+      "href": "/services/skin-care-services/threading"
+     },
+     {
+      "label": "Cleanup Services",
+      "href": "/services/skin-care-services/cleanup-services"
+     },
+     {
+      "label": "Facial Services",
+      "href": "/services/skin-care-services/facial-services"
+     },
+     {
+      "label": "Massage Services",
+      "href": "/services/skin-care-services/massage-services"
+     },
+     {
+      "label": "Waxing Services",
+      "href": "/services/skin-care-services/waxing-services"
+     },
+     {
+      "label": "Manicure and Pedicure Services",
+      "href": "/services/skin-care-services/manicure-and-pedicure-services"
+     }
+    ]
+   },
+   {
+    "label": "Pre Wedding Shoot",
+    "href": "/services/pre-wedding-shoot"
+   },
+   {
+    "label": "Groom Packages",
+    "href": "/services/groom-packages"
+   },
+   {
+    "label": "Mehandi Service Packages",
+    "href": "/services/mehandi-service-packages"
+   },
+   {
+    "label": "Home Services",
+    "href": "/services/home-services"
+   }
+  ]
+ },
+ {
+  "label": "Packages",
+  "href": "/packages"
+ },
+ {
+  "label": "Academy",
+  "children": [
+   {
+    "label": "One Month Basic to Advance Professional Makeup Course",
+    "href": "/one-month-basic-to-advance-professional-makeup-course"
+   },
+   {
+    "label": "Advanced Skill Upgrade Course for Makeup Artists",
+    "href": "/advanced-skill-upgrade-course-for-makeup-artists"
+   },
+   {
+    "label": "Bridal Makeup Masterclass",
+    "href": "/bridal-makeup-masterclass"
+   },
+   {
+    "label": "Self Makeup Course",
+    "href": "/self-makeup-course"
+   }
+  ]
+ },
+ {
+  "label": "Location",
+  "children": [
+   {
+    "label": "Alambagh",
+    "href": "/location/alambagh"
+   },
+   {
+    "label": "Aliganj",
+    "href": "/location/aliganj"
+   },
+   {
+    "label": "Ashiyana",
+    "href": "/location/ashiyana"
+   },
+   {
+    "label": "Chinhat",
+    "href": "/location/chinhat"
+   },
+   {
+    "label": "Chowk",
+    "href": "/location/chowk"
+   },
+   {
+    "label": "Gomti Nagar",
+    "href": "/location/gomti-nagar"
+   },
+   {
+    "label": "Hazratganj",
+    "href": "/location/hazratganj"
+   },
+   {
+    "label": "Indra Nagar",
+    "href": "/location/indra-nagar"
+   },
+   {
+    "label": "Jankipuram",
+    "href": "/location/jankipuram"
+   },
+   {
+    "label": "Krishna Nagar",
+    "href": "/location/krishna-nagar"
+   },
+   {
+    "label": "Nishatganj",
+    "href": "/location/nishatganj"
+   },
+   {
+    "label": "Telibagh",
+    "href": "/location/telibagh"
+   },
+   {
+    "label": "Vikas Nagar",
+    "href": "/location/vikas-nagar"
+   }
+  ]
+ },
+ {
+  "label": "Contact",
+  "href": "/contact-us"
+ }
+]

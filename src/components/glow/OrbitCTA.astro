@@ -1,0 +1,213 @@
+---
+import SectionTag from './ui/SectionTag.astro';
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+import { booking, phone } from '../../data/home';
+const place = (list: string[], offset = 0) => list.map((src, i) => ({ src, a: `${offset + (360 / list.length) * i}deg` }));
+const inner = place(booking.inner, 20);
+const outer = place(booking.outer);
+---
+<section id="book" class="relative overflow-hidden bg-ivory py-14 sm:py-24 lg:py-32" aria-labelledby="cta-title" data-orbit>
+  <div class="relative left-1/2 grid aspect-square w-[var(--W)] -translate-x-1/2 place-items-center [--W:min(390px,calc(100vw-44px))] sm:[--W:min(650px,calc(100vw-100px))] lg:[--W:1000px]">
+    <div class="absolute inset-0 rounded-full border border-dashed border-[rgb(196_93_18)]" aria-hidden="true"></div>
+    <div class="absolute inset-[16%] rounded-full border border-[rgb(196_93_18)]" aria-hidden="true"></div>
+    <div class="absolute inset-[32%] rounded-full bg-cream/70" aria-hidden="true"></div>
+
+    <div class="orbit-ring absolute inset-0" style="--dur:90s" aria-hidden="true" data-orbit-ring>
+      {outer.map((o) => (
+        <div class="orbit-item" style={`--a:${o.a};--r:calc(var(--W)/2)`}>
+          <div class="orbit-inner">
+            <div class="relative" data-antigravity-float>
+              <img src={o.src} alt="" class="h-10 w-10 sm:h-16 sm:w-16 lg:h-20 lg:w-20 rounded-full border-2 sm:border-4 border-ivory object-cover object-top shadow-card" loading="lazy" decoding="async" data-orbit-item />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="orbit-ring rev absolute inset-[16%]" style="--dur:70s" aria-hidden="true" data-orbit-ring="reverse">
+      {inner.map((o) => (
+        <div class="orbit-item" style={`--a:${o.a};--r:calc(var(--W)*0.34)`}>
+          <div class="orbit-inner">
+            <div data-antigravity-float>
+              <img src={o.src} alt="" class="h-8 w-8 sm:h-12 sm:w-12 lg:h-16 lg:w-16 rounded-full border-2 sm:border-4 border-ivory object-cover object-top shadow-card" loading="lazy" decoding="async" data-orbit-item />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="pointer-events-none absolute left-[8%] top-[14%] hidden select-none items-center gap-2 rounded-full border border-sand/80 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-ink/80 backdrop-blur sm:left-[10%] lg:left-[12%] sm:flex" data-orbit-badge aria-hidden="true">
+      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span><span>{booking.badges[0]}</span>
+    </div>
+    <div class="pointer-events-none absolute bottom-[16%] right-[8%] hidden select-none items-center gap-2 rounded-full border border-sand/80 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-ink/80 backdrop-blur sm:right-[10%] lg:right-[12%] sm:flex" data-orbit-badge aria-hidden="true">
+      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span><span>{booking.badges[1]}</span>
+    </div>
+
+    <div class="relative z-10 origin-center scale-[0.60] sm:scale-[0.68] md:scale-[0.76] lg:scale-100">
+      <div class="max-w-[240px] sm:max-w-sm rounded-[20px] sm:rounded-[28px] border border-sand bg-white/90 px-4 py-5 sm:px-8 sm:py-10 text-center shadow-card backdrop-blur" data-orbit-card>
+        <SectionTag text={booking.tag} />
+        <h2 id="cta-title" class="h-display mt-2.5 sm:mt-5 text-2xl sm:text-4xl lg:text-5xl" data-split>{booking.title}</h2>
+        <p class="mt-2 sm:mt-4"><a href={phone.href} class="inline-flex items-center gap-1.5 sm:gap-2 font-serif text-lg sm:text-2xl text-accent hover:underline"><Icon name="phone" size={16} class="sm:hidden" /><Icon name="phone" size={18} class="hidden sm:inline-block" />{phone.display}</a></p>
+        <div class="mt-4 sm:mt-7"><Button label={booking.primary.label} icon="calendar" href={booking.primary.href} class="!text-[10px] !pl-3.5 !py-1 sm:!pl-5 sm:!py-1.5 sm:!text-[11px]" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initOrbit() {
+    const section = document.querySelector('[data-orbit]');
+    if (!section) return;
+
+    const outerRing = section.querySelector<HTMLElement>('[data-orbit-ring]:not([data-orbit-ring="reverse"])');
+    const innerRing = section.querySelector<HTMLElement>('[data-orbit-ring="reverse"]');
+    const outerPhotos = outerRing ? Array.from(outerRing.querySelectorAll<HTMLElement>('[data-orbit-item]')) : [];
+    const innerPhotos = innerRing ? Array.from(innerRing.querySelectorAll<HTMLElement>('[data-orbit-item]')) : [];
+    const allPhotos = [...outerPhotos, ...innerPhotos];
+    const centerCard = section.querySelector<HTMLElement>('[data-orbit-card]');
+    const badges = Array.from(section.querySelectorAll<HTMLElement>('[data-orbit-badge]'));
+
+    // Independent infinite rotation tweens
+    const tweens: gsap.core.Tween[] = [];
+
+    // 1. Outer circle rotates clockwise, 90s, ease: none, repeat: -1
+    if (outerRing) {
+      tweens.push(
+        gsap.to(outerRing, {
+          rotation: 360,
+          duration: 90,
+          repeat: -1,
+          ease: 'none',
+          transformOrigin: '50% 50%',
+        })
+      );
+    }
+
+    // 2. Photos on outer circle counter-rotate at 90s to stay upright
+    if (outerPhotos.length) {
+      tweens.push(
+        gsap.to(outerPhotos, {
+          rotation: -360,
+          duration: 90,
+          repeat: -1,
+          ease: 'none',
+          transformOrigin: '50% 50%',
+        })
+      );
+    }
+
+    // 3. Inner circle rotates anticlockwise, 70s, ease: none, repeat: -1
+    if (innerRing) {
+      tweens.push(
+        gsap.to(innerRing, {
+          rotation: -360,
+          duration: 70,
+          repeat: -1,
+          ease: 'none',
+          transformOrigin: '50% 50%',
+        })
+      );
+    }
+
+    // 4. Photos on inner circle counter-rotate at 70s to stay upright
+    if (innerPhotos.length) {
+      tweens.push(
+        gsap.to(innerPhotos, {
+          rotation: 360,
+          duration: 70,
+          repeat: -1,
+          ease: 'none',
+          transformOrigin: '50% 50%',
+        })
+      );
+    }
+
+    // 5. Anti-gravity badges
+    badges.forEach((b, i) => {
+      tweens.push(
+        gsap.to(b, {
+          y: i === 0 ? -10 : 8,
+          duration: 4.5 + i,
+          yoyo: true,
+          repeat: -1,
+          ease: 'sine.inOut',
+        })
+      );
+    });
+
+    // 6. Pause on mouse hover over section, resume on leave
+    let isHovered = false;
+    section.addEventListener('mouseenter', () => {
+      isHovered = true;
+      tweens.forEach((t) => t.pause());
+    });
+    section.addEventListener('mouseleave', () => {
+      isHovered = false;
+      tweens.forEach((t) => t.play());
+    });
+
+    // 7. Pause rotation when section is off screen using ScrollTrigger onToggle
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: (self) => {
+        if (self.isActive) {
+          if (!isHovered) tweens.forEach((t) => t.play());
+        } else {
+          tweens.forEach((t) => t.pause());
+        }
+      },
+    });
+
+    // 8. Centre card entrance & photos scale/fade
+    // When the section reaches 70% of the viewport (once), card fades in and moves up from 40px below.
+    // Then photos scale from 0.6 to 1 and fade in with small stagger.
+    if (centerCard && allPhotos.length) {
+      const isMobile = window.innerWidth <= 1024 || 'ontouchstart' in window;
+      if (isMobile) {
+        gsap.set(centerCard, { opacity: 1, y: 0, clearProps: 'all' });
+        gsap.set(allPhotos, { opacity: 1, scale: 1, clearProps: 'all' });
+      } else {
+        gsap.set(centerCard, { opacity: 0, y: 40 });
+        gsap.set(allPhotos, { opacity: 0, scale: 0.6 });
+
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top 70%',
+          once: true,
+          onEnter: () => {
+            const tl = gsap.timeline();
+            tl.to(centerCard, {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'power2.out',
+            });
+            tl.to(allPhotos, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.8,
+              stagger: 0.08,
+              ease: 'back.out(1.4)',
+            }, '-=0.3');
+          },
+        });
+      }
+    }
+
+    ScrollTrigger.refresh();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOrbit);
+  } else {
+    initOrbit();
+  }
+</script>

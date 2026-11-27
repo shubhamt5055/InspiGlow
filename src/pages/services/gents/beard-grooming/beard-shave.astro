@@ -1,0 +1,97 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import Breadcrumb from "../../../../components/Breadcrumb.astro";
+import ServicesSidebar from "../../../../components/ServicesSidebar.astro";
+---
+
+<Layout slug="beard-shave">
+  <Breadcrumb
+    title="Beard Shave In Lucknow"
+    items={[{ label: "Beard Shave", href: "" }]}
+    backgroundImage="/assets/images/breadcrumbs/gents-services.jpg"
+  />
+  <section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+          <div class="services_details_text">
+            <div class="services_details_img">
+              <img
+                src="/assets/images/19.jpg"
+                alt="service"
+                class="img-fluid w-100"
+              />
+              <a
+                class="reservation"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#staticBackdrop2"
+              >
+                make an appointment
+              </a>
+            </div>
+            <h2>Perfect Beard Shave at Inspiglow: The Expert Touch</h2>
+            <p>
+              Looking for a smooth, clean shave? At Inspiglow, we offer
+              top-notch beard shaving services designed to give you that crisp,
+              polished look. Whether you're preparing for a special occasion or
+              simply want to keep things neat, our professional stylists at the
+              best men's parlour in Lucknow are ready to provide a shave that
+              suits your style. If you're on the hunt for the{" "}
+              <a href="/services/gents/beard-grooming/beard-styling">
+                {" "}
+                best beard shaving service in Lucknow
+              </a>
+              , your search ends here.
+            </p>
+
+            <h3>Why Choose Inspiglow for Beard Shaving?</h3>
+            <h4>Enjoy Shaving Services at Home</h4>
+            <p>
+              Can’t make it to our salon? Experience the convenience of our
+              salon at home. With our salon at home services in Lucknow, you can
+              enjoy a professional beard shave without leaving your house. We
+              bring the expertise of Inspiglow directly to you, providing the
+              same high-quality shave in the comfort of your own home.
+            </p>
+            <ul>
+              <li>
+                <strong>Comfort and Convenience:</strong> Enjoy the luxury of a
+                professional shave without the hassle of traveling. With our
+                salon at home services, you get the best grooming experience
+                right at your doorstep.
+              </li>
+              <li>
+                <strong>Expert Grooming at Home:</strong> Our trained
+                professionals ensure that you receive the same top-tier service
+                at home as you would in our salon. We bring everything needed
+                for a perfect shave, from premium tools to the best skincare
+                products.
+              </li>
+              <li>
+                <strong> Tailored Experience:</strong> Whether you like a
+                classic close shave or something trendier, we personalize the
+                experience to your grooming preferences. And yes, we’re fully
+                transparent with our{" "}
+                <a href=""> beard shaving service in Lucknow price</a> - no
+                surprises, just premium care.
+              </li>
+            </ul>
+
+            <h3>Book Your Beard Shave Appointment Today</h3>
+            <p>
+              Whether you visit us at the parlour or opt for our convenient at
+              home services, Inspiglow guarantees a shave that leaves you
+              looking your best. Contact us today to book your appointment and
+              enjoy the ultimate grooming experience at the best parlour in
+              Lucknow.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <ServicesSidebar />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

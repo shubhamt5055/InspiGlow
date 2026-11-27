@@ -1,0 +1,481 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+
+const isProd =
+  Astro.url.hostname === "inspiglow.com" ||
+  Astro.url.hostname === "www.inspiglow.com";
+const defaultSiteKey = isProd
+  ? "6Lc0UjUsAAAAAObL7vU-mbiyJPVPEXEnmD0aRM-R"
+  : "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+
+const cardCls =
+  "group relative flex w-full flex-1 flex-col items-center overflow-hidden rounded-[18px] border border-accent/[0.22] bg-[#1d1815] px-6 py-9 text-center shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition duration-300 hover:-translate-y-1.5 hover:border-[#e27429]/45 hover:bg-[#241e1a] hover:shadow-[0_18px_40px_rgba(0,0,0,0.5),0_0_24px_rgba(196,93,18,0.15)]";
+const cardTopGlow =
+  "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-[#e27429]/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100";
+const iconBoxCls =
+  "mb-5 flex h-[62px] w-[62px] items-center justify-center rounded-2xl border border-accent/35 bg-gradient-to-br from-accent/20 to-[#e27429]/10 text-[1.4rem] text-[#e27429] shadow-[0_4px_16px_rgba(196,93,18,0.15)] transition duration-300 group-hover:scale-[1.06] group-hover:border-[#e27429]/50 group-hover:bg-gradient-to-br group-hover:from-accent group-hover:to-[#e27429] group-hover:text-white group-hover:shadow-[0_8px_24px_rgba(196,93,18,0.45)]";
+const inputCls =
+  "block w-full rounded-xl border border-accent/25 bg-[#15110e] px-[1.15rem] py-[0.85rem] font-sans text-[0.9rem] text-white placeholder:text-[#7a6e64] placeholder:opacity-100 transition focus:border-[#e27429] focus:bg-[#1a1512] focus:text-white focus:outline-none focus:shadow-[0_0_0_3px_rgba(196,93,18,0.25)]";
+---
+
+<Layout slug="contact-us">
+  <script is:inline>
+    function getRecaptchaSiteKey() {
+      var host = window.location.hostname;
+      if (host === "inspiglow.com" || host === "www.inspiglow.com") {
+        return "6Lc0UjUsAAAAAObL7vU-mbiyJPVPEXEnmD0aRM-R";
+      }
+      return "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+    }
+
+    function renderRecaptchaWidget() {
+      var el = document.getElementById("recaptcha-box");
+      if (!el || el.children.length > 0) return;
+      if (typeof grecaptcha !== "undefined" && grecaptcha.render) {
+        try {
+          window.recaptchaWidgetId = grecaptcha.render(el, {
+            sitekey: getRecaptchaSiteKey(),
+            theme: "dark",
+          });
+        } catch (err) {
+          console.warn("reCAPTCHA render notice:", err);
+        }
+      }
+    }
+
+    window.onRecaptchaLoadCallback = function () {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderRecaptchaWidget);
+      } else {
+        renderRecaptchaWidget();
+      }
+    };
+  </script>
+  <script
+    is:inline
+    src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit"
+    async
+    defer
+  ></script>
+
+  <Breadcrumb
+    title="contact us"
+    backgroundImage="/assets/images/breadcrumbs/contact-us.jpg"
+  />
+
+  <section class="relative bg-espresso bg-[radial-gradient(circle_at_12%_15%,rgba(196,93,18,0.08)_0%,transparent_45%),radial-gradient(circle_at_88%_85%,rgba(226,116,41,0.06)_0%,transparent_50%)] pb-16 pt-14 text-[#f5eee6] sm:pb-[110px] sm:pt-[95px]">
+    <div class="container">
+      <!-- 4 Contact Info Cards -->
+      <div class="row g-4 flex flex-wrap">
+        <div
+          class="col-xl-3 col-sm-6 col-lg-3 wow fadeInUp flex"
+          data-wow-duration="1s"
+        >
+          <div class={cardCls}>
+            <div class={cardTopGlow} aria-hidden="true"></div>
+            <div class={iconBoxCls}>
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3 class="mb-2 font-serif text-[1.55rem] font-bold tracking-[-0.01em] text-white">
+              Our Location
+            </h3>
+            <p class="m-0 font-sans text-[0.925rem] leading-relaxed text-[#a1958b]">
+              Lucknow, Uttar Pradesh- 226001
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="col-xl-3 col-sm-6 col-lg-3 wow fadeInUp flex"
+          data-wow-duration="1s"
+        >
+          <div class={cardCls}>
+            <div class={cardTopGlow} aria-hidden="true"></div>
+            <div class={iconBoxCls}>
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h3 class="mb-2 font-serif text-[1.55rem] font-bold tracking-[-0.01em] text-white">
+              Email Us
+            </h3>
+            <div>
+              <p class="m-0 font-sans text-[0.925rem] leading-relaxed text-[#a1958b]">
+                <a
+                  href="mailto:info@inspiglow.in"
+                  class="text-[#a1958b] no-underline transition-colors hover:text-[#e27429] hover:underline"
+                >
+                  info@inspiglow.in
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="col-xl-3 col-sm-6 col-lg-3 wow fadeInUp flex"
+          data-wow-duration="1s"
+        >
+          <div class={cardCls}>
+            <div class={cardTopGlow} aria-hidden="true"></div>
+            <div class={iconBoxCls}>
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <h3 class="mb-2 font-serif text-[1.55rem] font-bold tracking-[-0.01em] text-white">
+              Call Us
+            </h3>
+            <p class="m-0 font-sans text-[0.925rem] leading-relaxed text-[#a1958b]">
+              <a
+                href="tel:+918840457977"
+                class="text-[#a1958b] no-underline transition-colors hover:text-[#e27429] hover:underline"
+              >
+                +91 884 045 7977
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="col-xl-3 col-sm-6 col-lg-3 wow fadeInUp flex"
+          data-wow-duration="1s"
+        >
+          <div class={cardCls}>
+            <div class={cardTopGlow} aria-hidden="true"></div>
+            <div class={iconBoxCls}>
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3 class="mb-2 font-serif text-[1.55rem] font-bold tracking-[-0.01em] text-white">
+              Working Hours
+            </h3>
+            <p class="m-0 font-sans text-[0.925rem] leading-relaxed text-[#a1958b]">
+              Satday to Friday :
+            </p>
+            <p class="m-0 font-sans text-[0.925rem] leading-relaxed text-[#a1958b]">
+              09:00am - 10:00pm
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map & Form Section -->
+      <div class="row g-4 mt_60 xs_mt_40 align-items-stretch">
+        <div class="col-xl-5 col-lg-5 wow fadeInUp" data-wow-duration="1s">
+          <div class="flex h-full min-h-[380px] flex-col gap-3 overflow-hidden rounded-[20px] border border-accent/[0.22] bg-[#1d1815] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.45)] sm:min-h-[520px]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14239.34815780389!2d80.939032!3d26.845135!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfdb7a0432c07%3A0x6d2c8ab733710641!2sCOLOURDUST%20BY%20MADIHA!5e0!3m2!1sen!2sin!4v1751027053197!5m2!1sen!2sin"
+              class="min-h-[250px] w-full flex-1 rounded-xl border-0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113911.20573097582!2d80.94251274999999!3d26.848692!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1755780384570!5m2!1sen!2sin"
+              class="min-h-[250px] w-full flex-1 rounded-xl border-0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="col-xl-7 col-lg-7 wow fadeInUp" data-wow-duration="1s">
+          <div class="relative rounded-[20px] border border-accent/[0.22] bg-[#1d1815] px-5 py-8 shadow-[0_20px_48px_rgba(0,0,0,0.45)] sm:px-10 sm:py-12">
+            <form class="contact_form" id="contactForm">
+              <h2 class="relative mb-8 inline-block font-serif text-2xl font-bold tracking-[-0.01em] text-white after:absolute after:-bottom-2 after:left-0 after:h-[2.5px] after:w-[54px] after:rounded-full after:bg-gradient-to-r after:from-[#e27429] after:to-accent sm:text-[2.35rem]">
+                Do You have Any Questions?
+              </h2>
+              <div class="row g-3">
+                <div class="col-xl-6 col-md-6">
+                  <div class="form-group relative mb-5">
+                    <input
+                      type="text"
+                      name="name"
+                      id="name"
+                      placeholder="Your Name"
+                      required
+                      class={inputCls}
+                    />
+                    <div class="help-block"></div>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                  <div class="form-group relative mb-5">
+                    <input
+                      type="email"
+                      name="email"
+                      id="email"
+                      placeholder="Your Email"
+                      required
+                      class={inputCls}
+                    />
+                    <div class="help-block"></div>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                  <div class="form-group relative mb-5">
+                    <input
+                      type="text"
+                      name="phone"
+                      id="phone_number"
+                      placeholder="Your Phone"
+                      required
+                      class={inputCls}
+                    />
+                    <div class="help-block"></div>
+                  </div>
+                </div>
+                <div class="col-xl-6 col-md-6">
+                  <div class="form-group relative mb-5">
+                    <input
+                      type="text"
+                      name="subject"
+                      id="subject"
+                      placeholder="Subject"
+                      required
+                      class={inputCls}
+                    />
+                    <div class="help-block"></div>
+                  </div>
+                </div>
+                <div class="col-xl-12">
+                  <div class="form-group relative mb-5">
+                    <textarea
+                      name="message"
+                      id="message"
+                      rows="7"
+                      placeholder="Write something Here"
+                      required
+                      class={inputCls}
+                    ></textarea>
+                    <div class="help-block"></div>
+                  </div>
+                  <div
+                    class="g-recaptcha visible mb-5 mt-4 block min-h-[78px] max-w-full overflow-x-auto [&_iframe]:visible"
+                    id="recaptcha-box"
+                    data-sitekey={defaultSiteKey}
+                    data-theme="dark"
+                  ></div>
+                  <button
+                    type="submit"
+                    class="common_btn mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e27429]/30 bg-gradient-to-br from-accent to-[#e27429] px-8 py-[0.95rem] font-sans text-[0.95rem] font-semibold tracking-[0.02em] text-white shadow-[0_6px_20px_rgba(196,93,18,0.35)] transition duration-200 hover:-translate-y-0.5 hover:from-[#d36615] hover:to-[#f0833a] hover:shadow-[0_10px_28px_rgba(196,93,18,0.55)] sm:w-auto sm:px-10"
+                  >
+                    Send Message
+                  </button>
+                  <div id="msgSubmit" class="hidden"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+  ></script>
+
+  <script is:inline>
+    $(document).ready(function () {
+      if (typeof grecaptcha !== "undefined" && grecaptcha.ready) {
+        grecaptcha.ready(renderRecaptchaWidget);
+      } else {
+        renderRecaptchaWidget();
+      }
+
+      const maliciousPattern =
+        /<[^>]+>|(script|onerror|onload|javascript:|data:|alert\(|prompt\(|confirm\(|base64|http:\/\/|https:\/\/|www\.)/gi;
+
+      const ERR_FIELD_CLS = "error-field border-red-500 bg-red-500/10";
+      const SUCCESS_CLS =
+        "success-message mt-4 block rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-3.5 text-center font-sans text-sm font-medium text-emerald-400";
+      const ERROR_CLS =
+        "error-submit mt-4 block rounded-xl border border-red-500/30 bg-red-500/15 px-4 py-3.5 text-center font-sans text-sm font-medium text-red-300";
+
+      $("#contactForm").on("submit", function (e) {
+        e.preventDefault();
+        resetValidationState();
+
+        const formData = {
+          name: $("#name").val().trim(),
+          email: $("#email").val().trim(),
+          phone: $("#phone_number").val().trim(),
+          subject: $("#subject").val().trim(),
+          message: $("#message").val().trim(),
+          recaptcha:
+            typeof grecaptcha !== "undefined" && grecaptcha.getResponse
+              ? grecaptcha.getResponse(
+                  typeof window.recaptchaWidgetId !== "undefined" &&
+                    window.recaptchaWidgetId !== null
+                    ? window.recaptchaWidgetId
+                    : undefined,
+                )
+              : "",
+        };
+
+        if (!validateForm(formData)) {
+          return false;
+        }
+        if (!formData.recaptcha) {
+          showSubmissionMessage(
+            "error",
+            "Please verify that you are not a robot.",
+          );
+          return;
+        }
+
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.html();
+        submitBtn
+          .html(
+            '<span class="mr-2 inline-block h-[18px] w-[18px] animate-spin rounded-full border-2 border-white/30 border-t-white align-middle"></span>Sending...',
+          )
+          .prop("disabled", true);
+
+        $.ajax({
+          url: "/ajax/process_contact",
+          type: "POST",
+          data: formData,
+          dataType: "json",
+          success: function (res) {
+            submitBtn.html(originalText).prop("disabled", false);
+            handleResponse(res);
+          },
+          error: function (xhr, status, error) {
+            console.error("AJAX Error:", status, error);
+            submitBtn.html(originalText).prop("disabled", false);
+            showSubmissionMessage(
+              "error",
+              "Something went wrong. Please try again later.",
+            );
+          },
+        });
+      });
+
+      function resetValidationState() {
+        $(".error-message").remove();
+        $("#contactForm input, #contactForm textarea").removeClass(
+          ERR_FIELD_CLS,
+        );
+        $("#msgSubmit")
+          .removeClass(`${SUCCESS_CLS} ${ERROR_CLS}`)
+          .addClass("hidden")
+          .text("");
+      }
+
+      function validateForm(data) {
+        let valid = true;
+
+        function containsMalicious(input) {
+          const matches = input.match(maliciousPattern);
+          return matches ? matches : false;
+        }
+
+        function validateField(selector, value, fieldName, minLength = 2) {
+          if (!value) {
+            showFieldError(selector, `Please enter your ${fieldName}`);
+            return false;
+          } else if (value.length < minLength) {
+            showFieldError(
+              selector,
+              `${capitalize(fieldName)} must be at least ${minLength} characters`,
+            );
+            return false;
+          } else {
+            const malicious = containsMalicious(value);
+            if (malicious) {
+              showFieldError(selector, "Special characters not allowed");
+              return false;
+            }
+          }
+          return true;
+        }
+
+        if (!validateField("#name", data.name, "name")) valid = false;
+        if (
+          !validateField("#email", data.email, "email") ||
+          !isValidEmail(data.email)
+        ) {
+          showFieldError("#email", "Enter a valid email address");
+          valid = false;
+        }
+        if (
+          !validateField("#phone_number", data.phone, "phone number") ||
+          !isValidPhone(data.phone)
+        ) {
+          showFieldError("#phone_number", "Enter a valid phone number");
+          valid = false;
+        }
+        if (!validateField("#subject", data.subject, "subject", 3))
+          valid = false;
+        if (!validateField("#message", data.message, "message", 10))
+          valid = false;
+
+        return valid;
+      }
+
+      function showFieldError(selector, msg) {
+        const field = $(selector);
+        field.addClass(ERR_FIELD_CLS);
+        const errorSpan = $(
+          '<span class="error-message mt-1.5 block font-sans text-xs text-red-400"></span>',
+        ).text(msg);
+        field
+          .closest(".form-group")
+          .find(".help-block")
+          .empty()
+          .append(errorSpan);
+        if (!$(":focus").is(".error-field")) field.focus();
+      }
+
+      function showSubmissionMessage(type, message) {
+        const msg = $("#msgSubmit");
+        msg.removeClass("hidden");
+        msg.removeClass(type === "success" ? ERROR_CLS : SUCCESS_CLS);
+        msg
+          .addClass(type === "success" ? SUCCESS_CLS : ERROR_CLS)
+          .text(message);
+        setTimeout(() => msg.addClass("hidden"), 5000);
+      }
+
+      function handleResponse(response) {
+        try {
+          const data =
+            typeof response === "object" ? response : JSON.parse(response);
+          if (data.status === "success") {
+            showSubmissionMessage(
+              "success",
+              data.message || "Message sent successfully!",
+            );
+            $("#contactForm")[0].reset();
+            if (typeof grecaptcha !== "undefined" && grecaptcha.reset) {
+              grecaptcha.reset(
+                recaptchaWidgetId !== null ? recaptchaWidgetId : undefined,
+              );
+            }
+          } else {
+            showSubmissionMessage(
+              "error",
+              data.message || "Message failed to send.",
+            );
+          }
+        } catch (e) {
+          console.error("Response Parse Error:", e);
+          showSubmissionMessage("error", "Invalid server response.");
+        }
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function isValidPhone(phone) {
+        return /^\d{10,15}$/.test(phone);
+      }
+
+      function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+    });
+  </script>
+</Layout>

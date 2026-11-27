@@ -1,0 +1,270 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import Breadcrumb from "../../../../components/Breadcrumb.astro";
+import ServicesSidebar from "../../../../components/ServicesSidebar.astro";
+
+const detailed_services = [
+  {
+    title: "Cut and Hair Care",
+    image: "5.jpg",
+    items: [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Loreal Express Oil Spa (Wash + Plain Dry)",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa",
+    ],
+    rating: 5,
+    reviews: 240,
+    btn_text: "Book Now",
+  },
+  {
+    title: "Shampoo & Conditioning",
+    image: "3.jpg",
+    items: [
+      "Blow Dry",
+      "Ironing",
+      "Crimping",
+      "Hot Roller Setting",
+      "Up Do`z",
+      "Tong Setting",
+      "Any Puff",
+    ],
+    rating: 5,
+    reviews: 98,
+    btn_text: "Read More",
+  },
+  {
+    title: "Head Massage",
+    image: "2.jpg",
+    items: [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Loreal Express Oil Spa (Wash + Plain Dry)",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa",
+    ],
+    rating: 5,
+    reviews: 20,
+    btn_text: "Read More",
+  },
+  {
+    title: "Beard Styling",
+    image: "19.jpg",
+    items: [
+      "Blow Dry",
+      "Ironing",
+      "Crimping",
+      "Hot Roller Setting",
+      "Up Do`z",
+      "Tong Setting",
+      "Any Puff",
+    ],
+    rating: 5,
+    reviews: 38,
+    btn_text: "Read More",
+  },
+  {
+    title: "Hair/Beard Colouring",
+    image: "4.jpg",
+    items: [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa",
+    ],
+    rating: 5,
+    reviews: 485,
+    btn_text: "Read More",
+  },
+];
+---
+
+<Layout slug="hair-cut-finish">
+  <Breadcrumb
+    title="Hair Cut & Finish"
+    items={[{ label: "Hair Cut & Finish", href: "" }]}
+    backgroundImage="/assets/images/breadcrumbs/gents-services.jpg"
+  />
+  <section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+          <div class="services_details_text">
+            <div class="services_details_img">
+              <img
+                src="/assets/images/12.jpg"
+                alt="service"
+                class="img-fluid w-100"
+              />
+              <a
+                class="reservation"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#staticBackdrop2"
+              >
+                make an appointment
+              </a>
+            </div>
+
+            <div class="services_content">
+              <h2>
+                Elevate Your Style with Our Gents Haircut and Finish Services at
+                Inspiglow
+              </h2>
+              <p>
+                Welcome to Inspiglow, the best men’s parlour in Lucknow for
+                stylish haircuts and grooming services. Our expert hairstylists
+                are dedicated to providing you with the perfect look that
+                reflects your personality and style. Whether you need a fresh
+                haircut, a relaxing head massage, or professional hair and beard
+                coloring, we’ve got you covered!
+              </p>
+              <h3>Why Choose Inspiglow for Your Gents Haircut?</h3>
+
+              <p>
+                At Inspiglow, we understand that a great haircut can boost your
+                confidence. Here’s why we’re known as the best salon for
+                haircuts in Lucknow and a top choice when you search for a{" "}
+                <a href="/services/gents/hair-cut-finish">
+                  {" "}
+                  haircut service in Lucknow near me
+                </a>
+                :
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Experienced Stylists:</strong> Our skilled
+                  hairstylists have years of experience in men’s grooming. They
+                  stay updated on the latest trends and techniques to deliver
+                  the best haircut in Lucknow tailored to your preferences.
+                </li>
+                <li>
+                  <strong>Personalized Consultation:</strong> We dedicate time
+                  to getting to know your individual style and preferences. Our
+                  stylists offer personalized consultations to help you choose
+                  the haircut that suits your features and lifestyle.
+                </li>
+                <li>
+                  <strong>Quality Products:</strong> We use high-quality
+                  shampoos, conditioners, and styling products that promote
+                  healthy hair and maintain your look. Your hair deserves the
+                  best, and we ensure it receives just that.
+                </li>
+                <li>
+                  <strong>Relaxing Atmosphere:</strong> Our salon provides a
+                  comfortable and welcoming environment, allowing you to relax
+                  while receiving top-notch grooming services.
+                </li>
+              </ul>
+
+              <h3>Our Gents Haircut and Finish Services</h3>
+              <p>
+                <strong>
+                  We offer a range of specialized services designed to enhance
+                  your grooming experience:
+                </strong>
+              </p>
+              <ul>
+                <li>
+                  <strong>Haircut and Hair Care:</strong> Enjoy a precision
+                  haircut that suits your style, followed by tailored hair care
+                  to keep your locks looking sharp and healthy.
+                </li>
+                <li>
+                  <strong>Head Massage:</strong> Indulge in a soothing head
+                  massage that relieves tension and promotes relaxation.
+                </li>
+                <li>
+                  <strong>Shampoo and Conditioning:</strong> Our shampoo and
+                  conditioning services cleanse and nourish your hair, leaving
+                  it soft and manageable. This treatment complements your
+                  haircut perfectly.
+                </li>
+                <li>
+                  <strong>Hair and Beard Coloring:</strong> Whether you want to
+                  cover grays or try a new shade, our professional hair and
+                  beard coloring services provide a fresh look that enhances
+                  your features.
+                </li>
+              </ul>
+
+              <h3>Gents Haircut Prices in Lucknow</h3>
+              <p>
+                At Inspiglow, we offer competitive pricing for our gents'
+                haircut and grooming services. Whether you’re searching for a{" "}
+                <a href="/services/gents/hair-cut-finish">
+                  {" "}
+                  hair cut service in Lucknow price list{" "}
+                </a>{" "}
+                or want a customized package that fits your style and budget,
+                we’ve got something for everyone.
+              </p>
+              <h3>Book Your Appointment Today</h3>
+              <p>
+                Ready to elevate your style? Visit Inspiglow, the top mens
+                parlour in Lucknow, for exceptional haircut and grooming
+                services. Allow our skilled stylists to bring out your best look
+                and boost your confidence. Book your appointment today and
+                experience the best in men’s grooming.
+              </p>
+
+              <section
+                class="services xs_mt_70"
+                style="background: url(/assets/images/background_shapes.jpg);"
+              >
+                <div class="container">
+                  <div class="row">
+                    {detailed_services.map((service) => (
+                      <div
+                        class="col-lg-12 wow fadeInUp"
+                        style="padding:0px;"
+                        data-wow-duration="1s"
+                      >
+                        <div class="services_item">
+                          <div class="services_text">
+                            {service.title && (
+                              <h3 class="title">{service.title}</h3>
+                            )}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                              <ul>
+                                {service.items.map((item) => (
+                                  <li>{item}</li>
+                                ))}
+                              </ul>
+                            )}
+                            <div class="services_btn_area">
+                              <a class="read_btn" href={"/" + service.btn_link}>
+                                {service.btn_text}
+                              </a>
+                              <p>
+                                {Array.from({
+                                  length: Math.round(service.rating || 5),
+                                }).map(() => (
+                                  <i class="fas fa-star" />
+                                ))}
+                                <span>{service.reviews}</span>
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <ServicesSidebar />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

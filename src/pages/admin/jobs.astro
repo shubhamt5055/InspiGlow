@@ -1,0 +1,348 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { checkAdminAuth } from '../../lib/auth';
+import { getAllJobsAdmin, getAllJobApplications } from '../../lib/db';
+
+if (!checkAdminAuth(Astro.cookies)) {
+  return Astro.redirect('/admin');
+}
+
+const jobs = await getAllJobsAdmin();
+const apps = await getAllJobApplications();
+
+const totalJobs = jobs.length;
+const activeJobs = jobs.filter(j => j.status === 'active').length;
+const totalApplicants = apps.length;
+---
+
+<AdminLayout title="Inspiglow - Manage Jobs" activeNav="jobs">
+
+  <!-- Header Row -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div>
+      <h3 class="text-2xl font-bold text-white tracking-tight mb-1">
+        <strong>Manage Career</strong> Openings
+      </h3>
+      <p class="text-xs sm:text-sm text-zinc-400">
+        Create, update, toggle active status, and view candidate applications.
+      </p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/admin/job-applications" class="btn btn-outline-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>View All Applicants ({totalApplicants})</span>
+      </a>
+      <a href="/admin/post-job" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Post New Job</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+    <div class="card p-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-zinc-400 text-xs font-bold uppercase tracking-wider mb-1">Total Posted Jobs</p>
+          <h3 class="text-3xl font-extrabold text-white tracking-tight">{totalJobs}</h3>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-[#c45d12]/10 border border-[#c45d12]/20 text-[#e27429] flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-zinc-400 text-xs font-bold uppercase tracking-wider mb-1">Active Live Jobs</p>
+          <h3 class="text-3xl font-extrabold text-emerald-400 tracking-tight">{activeJobs}</h3>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-zinc-400 text-xs font-bold uppercase tracking-wider mb-1">Total Job Applicants</p>
+          <h3 class="text-3xl font-extrabold text-amber-400 tracking-tight">{totalApplicants}</h3>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jobs Table Card -->
+  <div class="card">
+    <div class="card-header flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <h5 class="text-base font-semibold text-white mb-0">All Job Openings</h5>
+
+      <!-- Quick Search Input -->
+      <div class="relative w-full sm:w-64">
+        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+        <input 
+          type="text" 
+          id="jobSearchInput" 
+          placeholder="Search jobs..." 
+          class="form-control pl-9 text-xs py-2"
+        />
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table id="datatables-reponsive" class="custom-table">
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Job Title</th>
+              <th>Department</th>
+              <th>Type / Location</th>
+              <th>Applicants</th>
+              <th>Status</th>
+              <th>Posted Date</th>
+              <th style="width: 140px;" class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobTableBody">
+            {jobs.map((job, idx) => (
+              <tr id={`job-row-${job.id}`} class="job-row hover:bg-white/[0.02]">
+                <td class="font-mono text-zinc-400 text-xs">{idx + 1}</td>
+                <td>
+                  <div class="font-semibold text-white">
+                    {job.job_title}
+                  </div>
+                  <div class="text-xs text-zinc-400 font-mono mt-0.5">
+                    slug: /{job.job_slug}
+                  </div>
+                </td>
+                <td class="text-sm text-zinc-300">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-white/[0.05] border border-white/10">
+                    {job.department}
+                  </span>
+                </td>
+                <td class="text-xs text-zinc-400">
+                  <div class="font-medium text-zinc-200">{job.job_type}</div>
+                  <div>{job.location}</div>
+                </td>
+                <td>
+                  <a href={`/admin/job-applications?job_id=${job.id}`} class="inline-flex items-center gap-1.5 font-bold text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/20 transition-colors">
+                    <i class="fas fa-users"></i>
+                    <span>{job.applicants_count || 0}</span>
+                  </a>
+                </td>
+                <td>
+                  <div class="flex items-center gap-2">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input 
+                        type="checkbox" 
+                        class="sr-only peer status-toggle" 
+                        data-id={job.id} 
+                        checked={job.status === 'active'}
+                      />
+                      <div class="w-9 h-5 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                    </label>
+                    <span id={`statusLabel${job.id}`} class="text-xs font-semibold">
+                      {job.status === 'active' ? (
+                        <span class="text-emerald-400">Active</span>
+                      ) : (
+                        <span class="text-zinc-500">Inactive</span>
+                      )}
+                    </span>
+                  </div>
+                </td>
+                <td class="text-xs text-zinc-400 font-mono whitespace-nowrap">
+                  {job.created_at ? job.created_at.substring(0, 10) : '—'}
+                </td>
+                <td class="text-center whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a 
+                      href={`/admin/edit-job?id=${job.id}`} 
+                      class="btn btn-outline-primary btn-sm p-2 w-8 h-8 rounded-lg flex items-center justify-center" 
+                      title="Edit Job"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </a>
+                    <a 
+                      href={`/job-details/${job.job_slug}`} 
+                      target="_blank" 
+                      class="btn btn-outline-secondary btn-sm p-2 w-8 h-8 rounded-lg flex items-center justify-center" 
+                      title="View Live Listing"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                      </svg>
+                    </a>
+                    <button 
+                      type="button" 
+                      class="btn btn-outline-danger btn-sm p-2 w-8 h-8 rounded-lg flex items-center justify-center delete-job-btn cursor-pointer" 
+                      data-id={job.id}
+                      data-title={job.job_title}
+                      title="Delete Job"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {jobs.length === 0 && (
+              <tr>
+                <td colspan="8" class="text-center py-12 text-zinc-500">
+                  <i class="fas fa-briefcase text-3xl mb-3 block opacity-40"></i>
+                  No job openings found. Click "Post New Job" to create an opening.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Search, Status Toggle and Delete Scripts -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Search
+      const searchInput = document.getElementById('jobSearchInput');
+      const rows = document.querySelectorAll('.job-row');
+      searchInput?.addEventListener('input', (e) => {
+        const val = e.target.value.toLowerCase().trim();
+        rows.forEach(row => {
+          const text = row.textContent?.toLowerCase() || '';
+          row.style.display = text.includes(val) ? '' : 'none';
+        });
+      });
+
+      // Status toggle
+      document.querySelectorAll('.status-toggle').forEach(toggle => {
+        toggle.addEventListener('change', async function() {
+          const jobId = this.getAttribute('data-id');
+          const isChecked = this.checked;
+          const status = isChecked ? 'active' : 'inactive';
+          const label = document.getElementById('statusLabel' + jobId);
+
+          try {
+            const res = await fetch('/admin/ajax/update_job_status', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: jobId, status })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+              if (label) {
+                label.innerHTML = isChecked ? '<span class="text-emerald-400">Active</span>' : '<span class="text-zinc-500">Inactive</span>';
+              }
+              if (typeof Swal !== 'undefined') {
+                const Toast = Swal.mixin({
+                  toast: true,
+                  position: 'top-end',
+                  showConfirmButton: false,
+                  timer: 2000,
+                  timerProgressBar: true,
+                  background: '#131316',
+                  color: '#f4f4f5'
+                });
+                Toast.fire({ icon: 'success', title: 'Job status set to ' + status });
+              }
+            } else {
+              alert(data.message || 'Error updating status');
+            }
+          } catch (e) {
+            alert('Failed to connect to server');
+          }
+        });
+      });
+
+      // Delete job
+      document.querySelectorAll('.delete-job-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const jobId = this.getAttribute('data-id');
+          const jobTitle = this.getAttribute('data-title');
+
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({
+              title: 'Delete Job Opening?',
+              text: `Are you sure you want to delete "${jobTitle}"? Associated applications will also be removed.`,
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#dc2626',
+              cancelButtonColor: '#27272a',
+              confirmButtonText: 'Yes, delete it!',
+              background: '#131316',
+              color: '#f4f4f5'
+            }).then((result) => {
+              if (result.isConfirmed) {
+                deleteJob(jobId);
+              }
+            });
+          } else if (confirm(`Are you sure you want to delete "${jobTitle}"?`)) {
+            deleteJob(jobId);
+          }
+        });
+      });
+
+      async function deleteJob(id) {
+        try {
+          const res = await fetch('/admin/ajax/delete_job', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id })
+          });
+          const data = await res.json();
+          if (data.status === 'success') {
+            document.getElementById('job-row-' + id)?.remove();
+            if (typeof Swal !== 'undefined') {
+              Swal.fire({
+                title: 'Deleted!',
+                text: 'The job opening has been deleted.',
+                icon: 'success',
+                timer: 1800,
+                showConfirmButton: false,
+                background: '#131316',
+                color: '#f4f4f5'
+              });
+            }
+          } else {
+            alert(data.message || 'Error deleting job.');
+          }
+        } catch (e) {
+          alert('Failed to delete job.');
+        }
+      }
+    });
+  </script>
+</AdminLayout>

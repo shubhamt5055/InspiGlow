@@ -1,0 +1,199 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import ServicesSidebar from '../../../../components/ServicesSidebar.astro';
+
+const detailed_services = [
+  {
+    "title": "Cut and Hair Care",
+    "image": "service_img_1.jpg",
+    "items": [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Loreal Express Oil Spa (Wash + Plain Dry)",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa"
+    ],
+    "rating": 5,
+    "reviews": 240,
+    "btn_text": "Book Now",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Shampoo & Conditioning",
+    "image": "service_img_2.jpg",
+    "items": [
+      "Blow Dry",
+      "Ironing",
+      "Crimping",
+      "Hot Roller Setting",
+      "Up Do`z",
+      "Tong Setting",
+      "Any Puff"
+    ],
+    "rating": 5,
+    "reviews": 98,
+    "btn_text": "Read More",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Head Massage",
+    "image": "service_img_3.jpg",
+    "items": [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Loreal Express Oil Spa (Wash + Plain Dry)",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa"
+    ],
+    "rating": 5,
+    "reviews": 20,
+    "btn_text": "Read More",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Beard Styling",
+    "image": "service_img_4.jpg",
+    "items": [
+      "Blow Dry",
+      "Ironing",
+      "Crimping",
+      "Hot Roller Setting",
+      "Up Do`z",
+      "Tong Setting",
+      "Any Puff"
+    ],
+    "rating": 5,
+    "reviews": 38,
+    "btn_text": "Read More",
+    "btn_link": "contact-us"
+  },
+  {
+    "title": "Hair/Beard Colouring",
+    "image": "service_img_5.jpg",
+    "items": [
+      "Oiling + Steam",
+      "Oiling + Steam + Wash + Plain Dry",
+      "Deep Conditioning",
+      "Mini Spa",
+      "Hair Spa"
+    ],
+    "rating": 5,
+    "reviews": 485,
+    "btn_text": "Read More",
+    "btn_link": "contact-us"
+  }
+];
+---
+
+<Layout slug="skin-care">
+<Breadcrumb
+    title="Skin Care In Lucknow"
+    items={[{ label: 'Skin Care', href: '' }]}
+    backgroundImage="/assets/images/breadcrumbs/gents-services.jpg"
+  />
+<section class="services_details mt_120 xs_mt_70">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 wow fadeInUp" data-wow-duration="1s">
+                <div class="services_details_text">
+                    <div class="services_details_img">
+                        <img src="/assets/images/7.jpg" alt="service" class="img-fluid w-100">
+                        <a class="reservation" href="#" data-bs-toggle="modal"
+                            data-bs-target="#staticBackdrop2">make an appointment</a>
+                    </div>
+
+
+                    <h2>
+                        Rejuvenate Your Skin with Inspiglow's Professional Skincare Services
+                    </h2>
+                    <p>
+                        Welcome to Inspiglow, the best beauty salon in Lucknow, where we offer premium skincare treatments to refresh and rejuvenate your skin. Whether you need a quick facial or a comprehensive skincare regimen, our experts are here to deliver glowing results that leave your skin feeling healthy, hydrated, and radiant.
+                    </p>
+                    <h3>
+                        Why Choose Inspiglow for Skincare?
+                    </h3>
+                    <p>
+                        You know that feeling when your skin’s on point and your confidence skyrockets? Yeah, we specialize in that. At Inspiglow, we blend advanced skincare techniques with premium products to give your skin the TLC it truly deserves.
+                    </p>
+                    <p>
+                        Still searching for a skin doctor near me or comparing the <a href="/services/gents/skin-care"> “Dermatologist near me with fees” </a> tab open on Practo? We’ve got you. While we aren’t dermatologists, many of our clients have switched from their regular skin clinics to our trusted estheticians, because our services work without breaking the bank or burning your skin barrier.
+                    </p>
+
+                    <h3>
+                        Our Skincare Services
+                    </h3>
+                    <p>
+                        Our services go far beyond your average salon facial. Think of us as your go-to skin clinic—but way more relaxing and aesthetically pleasing. Here’s a sneak peek:
+                    </p>
+                    <h3>
+                        Skincare Prices in Lucknow
+                    </h3>
+                    <p>
+                        Wondering about <a href="/services/gents/skin-care"> skincare prices in Lucknow?  </a> At Inspiglow, our skincare treatments are affordable and accessible. To learn more about our pricing, feel free to visit our Pricing Page or contact us directly for a custom consultation.
+                    </p>
+                    <p>
+                        <strong>
+                            Still Googling “Practo Lucknow” or “Best Skin Doctor”?
+                        </strong>
+                    </p>
+                    <p>
+                        Look, we get it—sometimes you need a certified dermatologist near you, especially for serious skin concerns. But for routine maintenance, glow-ups, and non-invasive treatments, Inspiglow is your go-to place. Our happy clients often discover us while scrolling Practo for options and end up sticking with us because results speak louder than reviews.
+                    </p>
+                    <h3>
+                        Book Your Skincare Appointment Today
+                    </h3>
+                    <p>
+                        Ready to achieve flawless, glowing skin? Visit Inspiglow, the best body care salon in Lucknow, for a wide range of professional skincare treatments. Alternatively, take advantage of our home parlor services and enjoy the convenience of skincare treatments in the comfort of your home. Book your appointment today and let us take care of all your skincare needs.
+                    </p>
+
+
+
+
+
+
+                <section class="services  xs_mt_70" style="background: url(/assets/images/background_shapes.jpg);">
+    <div class="container">
+
+        <div class="row">
+            {detailed_services.map((service) => (
+                <div class="col-lg-12 wow fadeInUp" style="padding:0px;" data-wow-duration="1s">
+                    <div class="services_item">
+                        <div class="services_text">
+                            {service.title && <h3 class="title">{service.title}</h3>}
+                            {service.para && <p class="para">{service.para}</p>}
+                            {service.items && (
+                                <ul>
+                                    {service.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            <div class="services_btn_area">
+                                <a class="read_btn" href={"/" + service.btn_link}>{service.btn_text}</a>
+                                <p>
+                                    {Array.from({ length: Math.round(service.rating || 5) }).map(() => (
+                                        <i class="fas fa-star" />
+                                    ))}
+                                    <span>{service.reviews}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <ServicesSidebar />
+            </div>
+        </div>
+    </div>
+</section>
+</Layout>

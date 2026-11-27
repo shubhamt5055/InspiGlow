@@ -1,0 +1,85 @@
+---
+import Icon from './ui/Icon.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+import { whyChoose, ratingCard } from '../../data/home';
+---
+
+<section id="features" class="section-y bg-white" aria-labelledby="features-title">
+  <div class="container-x">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.12fr] lg:gap-14">
+      <!-- Left column: heading, intro, 2x2 checklist & CTA -->
+      <div>
+        <SectionHeading tag={whyChoose.tag} title={whyChoose.title} titleId="features-title" align="left" />
+
+        <p class="mt-4 text-[15px] leading-[1.75] text-[#5c534c]">
+          {whyChoose.ledeBefore}{' '}
+          <a
+            href={whyChoose.ledeLink.href}
+            class="font-semibold text-accent underline decoration-accent/35 underline-offset-4 hover:text-accent-dark"
+          >
+            {whyChoose.ledeLink.label}
+          </a>
+          {whyChoose.ledeAfter}
+        </p>
+
+        <ul class="mt-7 grid grid-cols-1 gap-x-7 gap-y-6 sm:grid-cols-2">
+          {whyChoose.features.map((f) => (
+            <li data-feature>
+              <h3 class="flex items-center gap-2.5 text-[17px] font-bold leading-snug text-ink">
+                <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-white" aria-hidden="true">
+                  <Icon name="check" size={14} class="[stroke-width:3]" />
+                </span>
+                <span>{f.title}</span>
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#5c534c]">{f.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href={whyChoose.cta.href} class="g-cta-btn">
+            <span>{whyChoose.cta.label}</span>
+            <span class="g-cta-icon" aria-hidden="true">
+              <Icon name="arrow-right" size={14} />
+            </span>
+          </a>
+
+          <div class="inline-flex items-center gap-2 rounded-full border border-sand bg-ivory px-4 py-2">
+            <span class="font-serif text-lg font-bold text-ink">{ratingCard.value}</span>
+            <span class="text-xs text-muted">{ratingCard.label}</span>
+            <span class="flex gap-0.5 text-accent" aria-hidden="true">
+              {Array.from({ length: ratingCard.stars }).map(() => <Icon name="star" size={11} />)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: overlapping 2-image collage -->
+      <div class="relative mx-auto w-full max-w-[620px] pb-[4.5rem] sm:pb-20">
+        <div class="ml-auto w-[78%] overflow-hidden rounded-md shadow-[0_20px_44px_-18px_rgba(31,26,23,0.22)]">
+          <img
+            src={whyChoose.images[0].src}
+            alt={whyChoose.images[0].alt}
+            class="block h-[380px] w-full object-cover sm:h-[500px]"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="absolute bottom-0 left-0 z-10 w-[64%] max-w-[390px]">
+          <div
+            class="absolute -right-5 -top-5 bottom-5 left-5 z-0 rounded-md border-[5px] border-accent sm:-right-[42px] sm:-top-[42px] sm:bottom-[42px] sm:left-[42px] sm:border-[6px]"
+            aria-hidden="true"
+          ></div>
+          <img
+            src={whyChoose.images[1].src}
+            alt={whyChoose.images[1].alt}
+            class="relative z-[1] block h-[210px] w-full rounded-md object-cover shadow-[0_18px_36px_-14px_rgba(31,26,23,0.28)] sm:h-[280px]"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

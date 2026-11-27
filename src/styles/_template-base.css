@@ -1,0 +1,9 @@
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; background-color: #110E0C; overflow-x: clip; }
+  body { @apply bg-ivory font-sans text-ink antialiased; text-rendering: optimizeLegibility; margin: 0; overflow-x: clip; }
+  ::selection { @apply bg-accent text-white; }
+  img, video, iframe { max-width: 100%; }
+  img { background: #E9E1D6; }
+  img.img-fallback { color: transparent; background: linear-gradient(135deg, #E9DCCD, #C9A68A); }
+  :focus-visible { outline: 2px solid #C45D12; outline-offset: 3px; }
+}

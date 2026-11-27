@@ -1,0 +1,214 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getBlogBySlug, getBlogs, type BlogItem } from '../../lib/db';
+
+export const prerender = false;
+
+const { category, slug } = Astro.params;
+const allowedCategories = ['uncategorized', 'cosmetics', 'hair', 'makeup', 'massage-services', 'spa'];
+
+const catLower = (category || '').toLowerCase().trim();
+const slugStr = (slug || '').trim();
+
+if (!allowedCategories.includes(catLower) || !slugStr) {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+let blog = await getBlogBySlug(slugStr);
+
+// If not found in this category, check if it belongs to another category
+if (blog && (blog.blogcategory || '').toLowerCase().trim() !== catLower) {
+  const correctCat = (blog.blogcategory || '').toLowerCase().trim() || 'uncategorized';
+  return Astro.redirect(`/${correctCat}/${slugStr}`, 301);
+}
+
+const { blogs: allBlogs } = await getBlogs(null, null, 10, 0);
+const latestBlogs = allBlogs.filter((b) => b.blogurl !== slugStr).slice(0, 3);
+
+// Category counts
+const categoriesMap: Record<string, string> = {
+  "uncategorized": "Uncategorized",
+  "cosmetics": "Cosmetics",
+  "hair": "Hair", 
+  "makeup": "Makeup",
+  "massage-services": "Massage",
+  "spa": "Spa"
+};
+
+const categoryCounts: Record<string, number> = {};
+for (const key of Object.keys(categoriesMap)) {
+  categoryCounts[key] = allBlogs.filter(b => (b.blogcategory || '').toLowerCase().trim() === key).length;
+}
+
+function formatDate(dateStr?: string | null) {
+  if (!dateStr) return 'Recent';
+  try {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+  } catch (e) {
+    return dateStr;
+  }
+}
+
+const pageTitle = blog?.ns_blogmetatitle || blog?.blog_title || 'Blog Details';
+const pageDescription = blog?.ns_blogmetadescription || '';
+const pageKeywords = blog?.tags || '';
+const pageCanonical = `https://inspiglow.com/${catLower}/${slugStr}`;
+const pageImage = blog?.img ? `/blog-images/${blog.img}` : '/assets/images/preview.jpg';
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  canonical={pageCanonical}
+  ogImage={pageImage}
+  ogType="article"
+>
+  <!--=====================================
+          BREADCRUMB START
+      =====================================-->
+  <section class="breadcrumb_area" style="background: url(/assets/images/breadcrumb_bg.jpg);">
+      <div class="breadcrumb_overlay">
+          <div class="container">
+              <div class="row">
+                  <div class="col-12">
+                      <div class="breadcrumb_text">
+                          <h1>{blog ? blog.blog_title : 'Blog Details'}</h1>
+                          <ul>
+                              <li><a href="/"><i class="fas fa-home"></i> home</a></li>
+                              <li><a href="/blog">blog</a></li>
+                              <li><a href={`/${catLower}`} style="text-transform: capitalize;">{categoriesMap[catLower] || catLower}</a></li>
+                              <li><a href="#">{blog ? blog.blog_title : 'Blog Details'}</a></li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+  <!--=====================================
+          BREADCRUMB END
+      =====================================-->
+
+  {!blog && (
+      <section class="blog_details mt_120 xs_mt_70 pb_120">
+          <div class="container">
+              <div class="row">
+                  <div class="col-12 text-center">
+                      <h2>Blog Not Found</h2>
+                      <p>The blog post you're looking for doesn't exist or has been moved.</p>
+                      <div class="mt-4">
+                          <a href="/blog" class="read_btn me-3">All Blogs</a>
+                          <a href={`/${catLower}`} class="read_btn">Back to {categoriesMap[catLower] || catLower}</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+  )}
+
+  {blog && (
+      <section class="blog_details mt_120 xs_mt_70 pb_5">
+          <div class="container">
+              <div class="row">
+                  <div class="col-lg-8">
+                      <div class="blog_details_text">
+                          <div class="blog_details_img h-auto w-full overflow-hidden">
+                              <img src={"/blog-images/" + (blog.img || "featured_blog_img.jpg")}
+                                   alt={blog.blog_title}
+                                   class="img-fluid block h-auto w-full object-contain" />
+                          </div>
+
+                          <ul class="header_info d-flex flex-wrap justify-content-between">
+                              <li><i class="fas fa-user"></i> Admin</li>
+                              <li><i class="far fa-calendar-alt"></i> {formatDate(blog.created_at)}</li>
+                          </ul>
+
+                          {/* Blog Content */}
+                          <div class="blog-content" set:html={blog.blog_content} />
+
+                          {/* Blockquote if exists */}
+                          {blog.blockquote && (
+                              <div class="quot_text">
+                                  <p>{blog.blockquote}</p>
+                                  <h4>Admin</h4>
+                              </div>
+                          )}
+
+                          {/* End content */}
+                          {blog.end_content && (
+                              <div class="end-content" set:html={blog.end_content} />
+                          )}
+                      </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                      <div class="service_sidebar" id="sticky_sidebar">
+                          <div class="sidebar_category sidebar_item mb_25">
+                              <h3>Category</h3>
+                              <ul>
+                                  {Object.entries(categoriesMap).map(([catSlug, name]) => (
+                                      <li>
+                                          <a href={`/${catSlug}`}>
+                                              {name} <span>({categoryCounts[catSlug] || 0})</span>
+                                          </a>
+                                      </li>
+                                  ))}
+                              </ul>
+                          </div>
+
+                          {latestBlogs.length > 0 && (
+                              <div class="sidebar_blog sidebar_item mb_25">
+                                  <h3>Recent Blog Post</h3>
+                                  <ul>
+                                      {latestBlogs.map((latest) => {
+                                          const latestCat = (latest.blogcategory || 'cosmetics').toLowerCase().trim();
+                                          const validLatestCat = allowedCategories.includes(latestCat) ? latestCat : 'cosmetics';
+                                          return (
+                                              <li>
+                                                  <a href={`/${validLatestCat}/${latest.blogurl}`}>
+                                                      <div class="img">
+                                                          <img src={"/blog-images/" + (latest.img || "blog_img_1.jpg")}
+                                                               alt={latest.blog_title}
+                                                               class="img-fluid w-100" />
+                                                      </div>
+                                                      <div class="text">
+                                                          <span><i class="fas fa-calendar-alt"></i> {formatDate(latest.created_at)}</span>
+                                                          <p>{latest.blog_title.length > 60 ? latest.blog_title.slice(0, 60) + '...' : latest.blog_title}</p>
+                                                      </div>
+                                                  </a>
+                                              </li>
+                                          );
+                                      })}
+                                  </ul>
+                              </div>
+                          )}
+
+                          <div class="sidebar_mail sidebar_item mb_25">
+                              <h3>Quick Email</h3>
+                              <div class="img">
+                                  <img src="/assets/images/sidebar_message.jpg" alt="massage" class="img-fluid w-100" />
+                              </div>
+                              <h5>We are helping you stand out from the crowd</h5>
+                              <a class="read_btn" href="/contact-us">Get in touch</a>
+                              <p>info@inspiglow.com</p>
+                          </div>
+
+                          <div class="sidebar_link sidebar_item">
+                              <h3>Social Media</h3>
+                              <ul class="d-flex flex-wrap">
+                                  <li><a href="https://www.facebook.com/sharer/sharer.php?u=https://inspiglow.com/" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                                  <li><a href="https://www.linkedin.com/shareArticle?mini=true&url=https://inspiglow.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                                  <li><a href="https://twitter.com/intent/tweet?url=https://inspiglow.com/&text=Inspiglow" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                  <li><a href="https://pinterest.com/pin/create/button/?url=https://inspiglow.com/" target="_blank"><i class="fab fa-pinterest-p"></i></a></li>
+                                  <li><a href="https://www.behance.net/" target="_blank"><i class="fab fa-behance"></i></a></li>
+                              </ul>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+  )}
+</Layout>

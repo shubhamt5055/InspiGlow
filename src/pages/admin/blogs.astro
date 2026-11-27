@@ -1,0 +1,423 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { checkAdminAuth } from '../../lib/auth';
+import { getAllBlogsAdmin } from '../../lib/db';
+
+if (!checkAdminAuth(Astro.cookies)) {
+  return Astro.redirect('/admin');
+}
+
+const blogs = await getAllBlogsAdmin();
+---
+
+<AdminLayout title="Inspiglow - Blog List" activeNav="blogs">
+
+  <!-- Page Title matching screenshot -->
+  <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-3xl font-bold text-white tracking-tight font-serif-heading mb-1">
+        <strong>Blog</strong> List
+      </h2>
+      <p class="text-xs text-[#a1958b] mb-0">
+        Review and manage published beauty blogs and guides in exact system order.
+      </p>
+    </div>
+
+    <div>
+      <a href="/admin/post-blog" class="btn btn-primary btn-sm">
+        <i class="fas fa-plus"></i>
+        <span>Post New Blog</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- DataTables Luxury Card -->
+  <div class="card bg-[#1d1815] border border-[rgba(196,93,18,0.22)] rounded-2xl overflow-hidden shadow-2xl">
+    
+    <!-- Controls Bar: Show entries & Search -->
+    <div class="p-5 border-b border-[rgba(196,93,18,0.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#191411]">
+      
+      <!-- Show X entries -->
+      <div class="flex items-center gap-2 text-xs text-[#a1958b]">
+        <span>Show</span>
+        <select id="dtPageSize" class="form-select text-xs py-1.5 px-3 w-20 rounded-lg bg-[#15110e] border-[rgba(196,93,18,0.3)] text-white focus:border-[#e27429]">
+          <option value="10" selected>10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <span>entries</span>
+      </div>
+
+      <!-- Search Box -->
+      <div class="flex items-center gap-2 text-xs text-[#a1958b]">
+        <label for="dtSearchInput">Search:</label>
+        <input 
+          type="text" 
+          id="dtSearchInput" 
+          placeholder="" 
+          class="form-control text-xs py-1.5 px-3 w-48 sm:w-60 rounded-lg bg-[#15110e] border-[rgba(196,93,18,0.3)] text-white focus:border-[#e27429]"
+        />
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table id="datatables-reponsive" class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="border-b border-[rgba(196,93,18,0.2)] bg-[#171310] text-[#a1958b]">
+            <th class="py-3 px-4 font-semibold cursor-pointer select-none" style="width: 70px;" onclick="sortTable(0)">
+              <div class="flex items-center gap-1.5">
+                <span>S no.</span>
+                <span style="display: inline-flex; flex-direction: column; font-size: 8px; line-height: 0.8; opacity: 0.4;">
+                  <span>▲</span>
+                  <span>▼</span>
+                </span>
+              </div>
+            </th>
+            <th class="py-3 px-4 font-semibold cursor-pointer select-none" onclick="sortTable(1)">
+              <div class="flex items-center gap-1.5">
+                <span>Title</span>
+                <span style="display: inline-flex; flex-direction: column; font-size: 8px; line-height: 0.8; opacity: 0.4;">
+                  <span>▲</span>
+                  <span>▼</span>
+                </span>
+              </div>
+            </th>
+            <th class="py-3 px-4 font-semibold cursor-pointer select-none" style="width: 80px;" onclick="sortTable(2)">
+              <div class="flex items-center gap-1.5">
+                <span>Views</span>
+                <span style="display: inline-flex; flex-direction: column; font-size: 8px; line-height: 0.8; opacity: 0.4;">
+                  <span>▲</span>
+                  <span>▼</span>
+                </span>
+              </div>
+            </th>
+            <th class="py-3 px-4 font-semibold cursor-pointer select-none" style="width: 80px;" onclick="sortTable(3)">
+              <div class="flex items-center gap-1.5">
+                <span>likes</span>
+                <span style="display: inline-flex; flex-direction: column; font-size: 8px; line-height: 0.8; opacity: 0.4;">
+                  <span>▲</span>
+                  <span>▼</span>
+                </span>
+              </div>
+            </th>
+            <th class="py-3 px-4 font-semibold cursor-pointer select-none" style="width: 170px;" onclick="sortTable(4)">
+              <div class="flex items-center gap-1.5">
+                <span>Created At</span>
+                <span style="display: inline-flex; flex-direction: column; font-size: 8px; line-height: 0.8; opacity: 0.4;">
+                  <span>▲</span>
+                  <span>▼</span>
+                </span>
+              </div>
+            </th>
+            <th class="py-3 px-4 font-semibold text-center select-none" style="width: 100px;">
+              <span>Action</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="blogsTableBody">
+          {blogs.map((blog, idx) => (
+            <tr 
+              id={`blog-row-${blog.blogid}`} 
+              class="blog-table-row border-b border-[rgba(255,255,255,0.03)] hover:bg-[#251e19] transition-colors"
+              data-title={blog.blog_title?.toLowerCase() || ''}
+              data-date={blog.created_at || ''}
+              data-views={blog.views || 0}
+              data-likes={blog.likes || 0}
+            >
+              <td class="py-3 px-4 text-[#a1958b] font-mono">{idx + 1}</td>
+              <td class="py-3 px-4">
+                <div class="font-medium text-white hover:text-[#e27429] transition-colors leading-relaxed">
+                  {blog.blog_title}
+                </div>
+              </td>
+              <td class="py-3 px-4 text-[#a1958b] font-mono">{blog.views || 0}</td>
+              <td class="py-3 px-4 text-[#a1958b] font-mono">{blog.likes || 0}</td>
+              <td class="py-3 px-4 text-[#a1958b] font-mono whitespace-nowrap">{blog.created_at || '—'}</td>
+              <td class="py-3 px-4 text-center whitespace-nowrap">
+                <div class="inline-flex items-center gap-3">
+                  <a 
+                    href={`/admin/edit-blog?id=${blog.blogid}`} 
+                    class="text-[#3b82f6] hover:text-[#e27429] transition-colors p-1" 
+                    title="Edit Blog"
+                    style="color: #3b82f6; display: inline-flex; align-items: center; justify-content: center;"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                  </a>
+                  <a 
+                    href={`/${blog.blogurl}`} 
+                    target="_blank" 
+                    class="text-[#a1958b] hover:text-white transition-colors p-1" 
+                    title="View Published Page"
+                    style="display: inline-flex; align-items: center; justify-content: center;"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </a>
+                  <button 
+                    type="button" 
+                    class="text-red-400 hover:text-red-300 transition-colors p-1 bg-transparent border-0 delete-blog-btn cursor-pointer" 
+                    data-id={blog.blogid}
+                    data-title={blog.blog_title}
+                    title="Delete Blog"
+                    style="display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+          {blogs.length === 0 && (
+            <tr>
+              <td colspan="6" class="text-center py-12 text-[#a1958b]">
+                No blogs found.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Footer matching DataTables in screenshot -->
+    <div class="p-4 border-t border-[rgba(196,93,18,0.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#191411] text-xs text-[#a1958b]">
+      
+      <!-- Showing X to Y of Z entries -->
+      <div id="dtInfoText">
+        Showing 1 to {Math.min(10, blogs.length)} of {blogs.length} entries
+      </div>
+
+      <!-- Pagination Buttons -->
+      <div class="inline-flex items-center gap-1" id="dtPagination">
+        <!-- Dynamically rendered by JS -->
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Interactive DataTables Client-Side Engine -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const allRows = Array.from(document.querySelectorAll('.blog-table-row'));
+      const tbody = document.getElementById('blogsTableBody');
+      const searchInput = document.getElementById('dtSearchInput');
+      const pageSizeSelect = document.getElementById('dtPageSize');
+      const infoText = document.getElementById('dtInfoText');
+      const paginationContainer = document.getElementById('dtPagination');
+
+      let currentPage = 1;
+      let pageSize = parseInt(pageSizeSelect?.value || '10', 10);
+      let filteredRows = [...allRows];
+
+      function renderTable() {
+        const total = filteredRows.length;
+        const totalPages = Math.ceil(total / pageSize) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const endIdx = Math.min(startIdx + pageSize, total);
+
+        // Hide all rows, show only current slice
+        allRows.forEach(row => row.style.display = 'none');
+        filteredRows.slice(startIdx, endIdx).forEach(row => row.style.display = '');
+
+        // Update info text
+        if (infoText) {
+          if (total === 0) {
+            infoText.innerText = 'Showing 0 to 0 of 0 entries';
+          } else {
+            infoText.innerText = `Showing ${startIdx + 1} to ${endIdx} of ${total} entries`;
+          }
+        }
+
+        // Render pagination controls
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        if (!paginationContainer) return;
+        paginationContainer.innerHTML = '';
+
+        // Previous button
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.innerText = 'Previous';
+        prevBtn.className = `px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
+          currentPage === 1 
+            ? 'opacity-40 cursor-not-allowed border-white/10 text-[#7a6e64]' 
+            : 'border-[rgba(196,93,18,0.3)] text-[#f5eee6] hover:bg-[#c45d12]/20 hover:border-[#e27429]'
+        }`;
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.onclick = () => {
+          if (currentPage > 1) {
+            currentPage--;
+            renderTable();
+          }
+        };
+        paginationContainer.appendChild(prevBtn);
+
+        // Page number buttons
+        for (let i = 1; i <= totalPages; i++) {
+          const pageBtn = document.createElement('button');
+          pageBtn.type = 'button';
+          pageBtn.innerText = String(i);
+          const isActive = i === currentPage;
+          pageBtn.className = `w-8 h-8 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
+            isActive
+              ? 'bg-[#c45d12] text-white shadow-md shadow-[#c45d12]/40 border border-[#e27429]'
+              : 'border border-[rgba(196,93,18,0.25)] text-[#a1958b] hover:text-white hover:bg-white/[0.05]'
+          }`;
+          pageBtn.onclick = () => {
+            currentPage = i;
+            renderTable();
+          };
+          paginationContainer.appendChild(pageBtn);
+        }
+
+        // Next button
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.innerText = 'Next';
+        nextBtn.className = `px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
+          currentPage === totalPages 
+            ? 'opacity-40 cursor-not-allowed border-white/10 text-[#7a6e64]' 
+            : 'border-[rgba(196,93,18,0.3)] text-[#f5eee6] hover:bg-[#c45d12]/20 hover:border-[#e27429]'
+        }`;
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.onclick = () => {
+          if (currentPage < totalPages) {
+            currentPage++;
+            renderTable();
+          }
+        };
+        paginationContainer.appendChild(nextBtn);
+      }
+
+      // Search event listener
+      searchInput?.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        filteredRows = allRows.filter(row => {
+          const text = row.innerText.toLowerCase();
+          return text.includes(query);
+        });
+        currentPage = 1;
+        renderTable();
+      });
+
+      // Page size change listener
+      pageSizeSelect?.addEventListener('change', (e) => {
+        pageSize = parseInt(e.target.value, 10);
+        currentPage = 1;
+        renderTable();
+      });
+
+      // Initial table render
+      renderTable();
+
+      // Delete Blog with SweetAlert2
+      document.querySelectorAll('.delete-blog-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const id = this.getAttribute('data-id');
+          const title = this.getAttribute('data-title');
+
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({
+              title: 'Delete Blog Post?',
+              text: `Are you sure you want to delete "${title}"? This cannot be undone.`,
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#dc2626',
+              cancelButtonColor: '#1d1815',
+              confirmButtonText: 'Yes, delete it!',
+              background: '#1d1815',
+              color: '#f5eee6'
+            }).then((result) => {
+              if (result.isConfirmed) {
+                deleteBlog(id);
+              }
+            });
+          } else if (confirm(`Are you sure you want to delete "${title}"?`)) {
+            deleteBlog(id);
+          }
+        });
+      });
+
+      async function deleteBlog(id) {
+        try {
+          const res = await fetch('/admin/ajax/delete_blog', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id })
+          });
+          const data = await res.json();
+          if (data.status === 'success') {
+            const row = document.getElementById('blog-row-' + id);
+            row?.remove();
+            // remove from allRows & filteredRows
+            const idx1 = allRows.indexOf(row);
+            if (idx1 > -1) allRows.splice(idx1, 1);
+            const idx2 = filteredRows.indexOf(row);
+            if (idx2 > -1) filteredRows.splice(idx2, 1);
+            renderTable();
+
+            if (typeof Swal !== 'undefined') {
+              Swal.fire({
+                title: 'Deleted!',
+                text: 'The blog post has been deleted.',
+                icon: 'success',
+                timer: 1800,
+                showConfirmButton: false,
+                background: '#1d1815',
+                color: '#f5eee6'
+              });
+            }
+          } else {
+            alert(data.message || 'Error deleting blog.');
+          }
+        } catch (e) {
+          alert('Network or server error while deleting blog.');
+        }
+      }
+    });
+
+    // Column Sorting
+    let sortDirections = {};
+    function sortTable(colIndex) {
+      const tbody = document.getElementById('blogsTableBody');
+      const rows = Array.from(tbody.querySelectorAll('.blog-table-row'));
+      const dir = sortDirections[colIndex] === 'asc' ? 'desc' : 'asc';
+      sortDirections[colIndex] = dir;
+
+      rows.sort((a, b) => {
+        let valA = a.children[colIndex]?.innerText.trim() || '';
+        let valB = b.children[colIndex]?.innerText.trim() || '';
+
+        const numA = parseFloat(valA);
+        const numB = parseFloat(valB);
+        if (!isNaN(numA) && !isNaN(numB)) {
+          return dir === 'asc' ? numA - numB : numB - numA;
+        }
+
+        return dir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+      });
+
+      rows.forEach(r => tbody.appendChild(r));
+      // Re-trigger table render
+      const searchInput = document.getElementById('dtSearchInput');
+      searchInput?.dispatchEvent(new Event('input'));
+    }
+  </script>
+
+</AdminLayout>

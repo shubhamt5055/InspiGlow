@@ -1,0 +1,742 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { getJobs } from "../lib/db";
+
+export const prerender = false;
+
+const jobs = await getJobs();
+
+const departments: string[] = [];
+const departmentCounts: Record<string, number> = {};
+let totalVacancies = 0;
+
+for (const j of jobs) {
+  totalVacancies += Number(j.openings || 1);
+  if (j.department) {
+    if (!departments.includes(j.department)) {
+      departments.push(j.department);
+    }
+    departmentCounts[j.department] = (departmentCounts[j.department] || 0) + 1;
+  }
+}
+
+function truncate(text?: string | null, len = 160) {
+  const clean = (text || "").replace(/<[^>]+>/g, "").trim();
+  return clean.length > len ? clean.slice(0, len) + "..." : clean;
+}
+
+function formatDeadline(deadline?: string | null): string | null {
+  if (!deadline) return null;
+  const parsed = new Date(deadline);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+const perks = [
+  {
+    icon: "fa-wand-magic-sparkles",
+    title: "Creative Freedom",
+    desc: "Work with premium international cosmetic and hair brands to craft signature makeovers and styles.",
+  },
+  {
+    icon: "fa-graduation-cap",
+    title: "Masterclasses & Growth",
+    desc: "Access exclusive academy training, certifications, and industry masterclasses to upgrade your skillset.",
+  },
+  {
+    icon: "fa-hand-holding-dollar",
+    title: "High Incentive Sharing",
+    desc: "Enjoy competitive base salaries combined with rewarding service commissions and wedding bonuses.",
+  },
+  {
+    icon: "fa-users",
+    title: "Luxury Environment",
+    desc: "A respectful, energetic, and supportive luxury salon atmosphere where every team member is valued.",
+  },
+];
+
+const filterBtnCls =
+  "filter_btn cursor-pointer rounded-full border border-sand bg-ivory px-4 py-2 font-sans text-xs font-semibold !text-ink no-underline transition hover:border-accent hover:bg-accent-soft hover:!text-accent [&.active]:border-accent [&.active]:bg-accent [&.active]:!text-white [&.active]:shadow-[0_6px_16px_-6px_rgba(196,93,18,0.65)]";
+const primaryPillBtnCls =
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-accent px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] !text-white no-underline shadow-glow transition hover:-translate-y-0.5 hover:bg-accent-dark hover:!text-white";
+---
+
+<Layout slug="career">
+  <link
+    href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    rel="stylesheet"
+  />
+
+  <Breadcrumb
+    title="Join Our Inspiglow Team"
+    items={[{ label: "Careers", href: "/career" }]}
+  />
+
+  <!-- Company Culture & Perks -->
+  <section class="bg-ivory pb-10 pt-14 sm:pt-[75px]">
+    <div class="container">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 text-center">
+          <!-- <span class="tag mb-3 inline-flex">
+            <span class="tag-dot"></span>
+            <span class="!text-ink">Why Work With Us</span>
+          </span> -->
+          <h2 class="mt-1 font-serif text-[32px] font-bold leading-tight text-espresso sm:text-[42px]">
+            Build an Inspiring Career in Beauty &amp; Wellness
+          </h2>
+          <p class="mx-auto mt-3 max-w-[62ch] font-sans text-[15px] leading-relaxed !text-muted">
+            At Inspiglow, we celebrate creativity, craftsmanship, and ambition.
+            We provide a thriving platform for salon professionals, artists, and
+            leaders to excel.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        {perks.map((p) => (
+          <div class="col-lg-3 col-md-6">
+            <div class="group relative h-full overflow-hidden rounded-2xl border border-accent/[0.16] bg-white px-6 py-8 text-center shadow-[0_8px_28px_rgba(17,14,12,0.04)] transition duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-[0_18px_38px_rgba(196,93,18,0.12)]">
+              <span
+                class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#d39e82] via-accent to-accent-dark opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              ></span>
+              <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/20 bg-accent-soft text-[24px] text-accent transition duration-300 group-hover:bg-accent group-hover:text-white">
+                <i class={`fas ${p.icon}`}></i>
+              </div>
+              <h5 class="mb-2.5 font-serif text-[22px] font-bold text-espresso">
+                {p.title}
+              </h5>
+              <p class="m-0 font-sans text-sm leading-relaxed !text-muted">
+                {p.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Listings & Open Roles Directory Section -->
+  <section
+    class="border-t border-sand bg-ivory pb-16 pt-12 sm:pb-24 sm:pt-16"
+    id="open-positions"
+  >
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <!-- <span class="tag mb-2.5 inline-flex">
+                <span class="tag-dot"></span>
+                <span class="!text-ink">Current Openings</span>
+              </span> -->
+              <h2 class="m-0 font-serif text-[32px] font-bold leading-tight text-espresso sm:text-[40px]">
+                Explore Open Positions ({jobs.length})
+              </h2>
+              <p class="mb-0 mt-1.5 font-sans text-sm !text-muted">
+                {jobs.length > 0
+                  ? `${totalVacancies} open ${totalVacancies === 1 ? "vacancy" : "vacancies"} across ${departments.length} departments in Lucknow — browse roles below or apply directly.`
+                  : "Browse our studio hiring updates or drop your profile in our talent pool."}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <span
+                id="visibleJobsCount"
+                class="rounded-full border border-sand bg-white px-4 py-2 font-sans text-xs font-semibold !text-muted"
+              >
+                Showing {jobs.length} of {jobs.length} openings
+              </span>
+              <button
+                type="button"
+                class={primaryPillBtnCls}
+                data-apply-job-id=""
+                data-bs-toggle="modal"
+                data-bs-target="#generalApplicationModal"
+              >
+                <!-- <i class="fas fa-paper-plane"></i> -->
+                <span class="!text-white">Apply Online</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter, Search & Quick Open Roles Strip -->
+          <div class="mb-9 rounded-2xl border border-accent/[0.16] bg-white p-5 shadow-[0_8px_30px_rgba(17,14,12,0.05)] sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class={`${filterBtnCls} active`}
+                  data-dept="all"
+                >
+                  All Departments ({jobs.length})
+                </button>
+                {departments.map((dept) => (
+                  <button type="button" class={filterBtnCls} data-dept={dept}>
+                    {dept} ({departmentCounts[dept] || 0})
+                  </button>
+                ))}
+              </div>
+              <div class="relative w-full sm:w-auto sm:min-w-[280px]">
+                <input
+                  type="text"
+                  id="jobSearchInput"
+                  placeholder="Search role, skill, department..."
+                  aria-label="Search open job positions"
+                  class="w-full rounded-full border border-sand bg-ivory/60 py-2.5 pl-4 pr-10 font-sans text-sm text-ink outline-none transition focus:border-accent focus:bg-white"
+                />
+                <i class="fas fa-search pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-muted"></i>
+              </div>
+            </div>
+
+            {jobs.length > 0 && (
+              <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-sand/80 pt-4">
+                <span class="mr-1 font-sans text-[11px] font-bold uppercase tracking-[0.14em] !text-accent">
+                  Open Roles:
+                </span>
+                {jobs.map((j) => (
+                  <a
+                    href={`/job-details/${j.job_slug}`}
+                    class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-ivory px-3 py-1 font-sans text-xs font-medium !text-ink no-underline transition hover:border-accent hover:bg-accent-soft hover:!text-accent"
+                  >
+                    {/* <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> */}
+                    <span class="!text-inherit">{j.job_title}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Cards Grid -->
+      <div class="row g-4" id="jobListContainer">
+        {jobs.length > 0 ? (
+          jobs.map((job) => {
+            const deadlineStr = formatDeadline(job.deadline);
+            return (
+              <div
+                class="col-lg-6 job_item_col"
+                data-dept={job.department}
+                data-title={`${job.job_title} ${job.department} ${job.location} ${job.short_description || ""}`.toLowerCase()}
+              >
+                <div class="job_card group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-accent/[0.16] bg-white shadow-[0_8px_28px_rgba(17,14,12,0.04)] transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_38px_rgba(196,93,18,0.12)]">
+                  <span
+                    class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#d39e82] via-accent to-accent-dark opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden="true"
+                  ></span>
+
+                  <div class="p-6 sm:p-7">
+                    <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft px-3 py-1 font-sans text-xs font-semibold !text-accent">
+                        {/* <i class="fas fa-tag text-[11px]"></i> */}
+                        <span class="!text-inherit">{job.department}</span>
+                      </span>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-sans text-xs font-semibold !text-emerald-700">
+                          {job.job_type}
+                        </span>
+                        {deadlineStr && (
+                          <span class="whitespace-nowrap rounded-full border border-sand bg-cream px-2.5 py-1 font-sans text-[11px] font-semibold !text-ink">
+                            By {deadlineStr}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <h3 class="mb-3 font-serif text-[26px] font-bold leading-snug text-espresso">
+                      <a
+                        href={`/job-details/${job.job_slug}`}
+                        class="!text-espresso no-underline transition-colors hover:!text-accent"
+                      >
+                        {job.job_title}
+                      </a>
+                    </h3>
+
+                    <div class="mb-4 flex flex-wrap gap-x-4 gap-y-2 rounded-xl border border-sand/80 bg-ivory/70 px-3.5 py-2.5 font-sans text-[13px] text-ink">
+                      <div class="flex items-center gap-1.5">
+                        <i class="fas fa-map-marker-alt text-xs text-accent"></i>
+                        <span class="!text-ink">{job.location}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <i class="fas fa-briefcase text-xs text-accent"></i>
+                        <span class="!text-ink">{job.experience}</span>
+                      </div>
+                      {job.salary && (
+                        <div class="flex items-center gap-1.5">
+                          <i class="fas fa-wallet text-xs text-accent"></i>
+                          <span class="font-semibold !text-ink">
+                            {job.salary}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <p class="mb-0 font-sans text-[14.5px] leading-relaxed !text-muted">
+                      {job.short_description ||
+                        truncate(job.job_description, 160)}
+                    </p>
+                  </div>
+
+                  <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-sand bg-ivory/40 px-6 py-4 sm:px-7">
+                    <span class="font-sans text-xs font-medium !text-muted">
+                      Openings:{" "}
+                      <strong class="font-bold !text-espresso">
+                        {job.openings}
+                      </strong>
+                    </span>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`/job-details/${job.job_slug}`}
+                        class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-white px-4 py-2 font-sans text-xs font-semibold !text-ink no-underline transition hover:border-accent hover:bg-accent-soft hover:!text-accent"
+                      >
+                        <span class="!text-inherit">View Details</span>
+                        {/* <i class="fas fa-arrow-right text-[11px]"></i> */}
+                      </a>
+                      <button
+                        type="button"
+                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-accent px-4 py-2 font-sans text-xs font-semibold !text-white shadow-sm transition hover:bg-accent-dark hover:!text-white"
+                        data-apply-job-id={String(job.id ?? 0)}
+                        data-bs-toggle="modal"
+                        data-bs-target="#generalApplicationModal"
+                      >
+                        {/* <i class="fas fa-paper-plane text-[11px]"></i> */}
+                        <span class="!text-white">Apply Now</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        ) : (
+          <div class="col-12" id="noJobsDefault">
+            <div class="rounded-2xl border border-dashed border-accent/30 bg-white px-5 py-14 text-center">
+              <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-soft text-3xl text-accent">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-espresso">
+                No Job Openings Right Now
+              </h4>
+              <p class="mx-auto mb-6 mt-2 max-w-[500px] font-sans text-sm !text-muted">
+                We currently don&apos;t have active listings, but we are always
+                scouting extraordinary beauty talent.
+              </p>
+              <button
+                type="button"
+                class={primaryPillBtnCls}
+                data-apply-job-id="0"
+                data-bs-toggle="modal"
+                data-bs-target="#generalApplicationModal"
+              >
+                <i class="fas fa-paper-plane"></i>
+                <span class="!text-white">Send Spontaneous Application</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- No search matches hidden placeholder -->
+      <div class="row d-none mt-4" id="noSearchResults">
+        <div class="col-12">
+          <div class="rounded-2xl border border-dashed border-accent/30 bg-white px-5 py-12 text-center">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-2xl text-accent">
+              <i class="fas fa-search"></i>
+            </div>
+            <h4 class="font-serif text-2xl font-bold text-espresso">
+              No Matching Positions Found
+            </h4>
+            <p class="mx-auto mb-5 mt-2 max-w-[500px] font-sans text-sm !text-muted">
+              Try adjusting your department filter or searching for another
+              keyword.
+            </p>
+            <button
+              type="button"
+              id="resetJobFiltersBtn"
+              class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] !text-accent transition hover:bg-accent hover:!text-white"
+            >
+              <i class="fas fa-rotate-left"></i>
+              <span class="!text-inherit">Show All Positions</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Application Banner -->
+      <div class="row">
+        <div class="col-12">
+          <div class="mt-12 rounded-2xl border border-accent/25 bg-espresso bg-[radial-gradient(circle_at_12%_20%,rgba(196,93,18,0.22),transparent_55%),radial-gradient(circle_at_90%_85%,rgba(224,138,69,0.14),transparent_50%)] px-6 py-9 text-white shadow-[0_14px_36px_rgba(17,14,12,0.18)] sm:px-10 sm:py-12">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8">
+                <!-- <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] !text-white">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#E08A45]"></span>
+                  <span class="!text-white">Inspiglow Talent Pool</span>
+                </span> -->
+                <h3 class="mb-2.5 font-serif text-[28px] font-bold text-white sm:text-[34px]">
+                  Don&apos;t see the right position for you?
+                </h3>
+                <p class="mb-0 max-w-[660px] font-sans text-[15px] leading-relaxed !text-white/80">
+                  We are constantly expanding our beauty, academy, and
+                  management teams in Lucknow. Send us your resume and tell us
+                  how you can make a difference at Inspiglow!
+                </p>
+              </div>
+              <div class="col-lg-4 text-lg-end">
+                <button
+                  type="button"
+                  class={primaryPillBtnCls}
+                  data-apply-job-id="0"
+                  data-bs-toggle="modal"
+                  data-bs-target="#generalApplicationModal"
+                >
+                  <!-- <i class="fas fa-paper-plane"></i> -->
+                  <span class="!text-white">Submit General Application</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career & General Application Modal -->
+  <div
+    class="modal fade"
+    id="generalApplicationModal"
+    tabindex="-1"
+    aria-labelledby="generalAppModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content overflow-hidden rounded-2xl border border-accent/20 bg-white shadow-[0_24px_60px_rgba(17,14,12,0.3)]">
+        <div class="modal-header border-b border-accent/30 bg-espresso bg-[radial-gradient(circle_at_15%_15%,rgba(196,93,18,0.25),transparent_55%)] px-5 py-4 text-white sm:px-7 sm:py-5">
+          <div>
+            <span class="mb-1 inline-block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] !text-[#E08A45]">
+              Inspiglow Careers
+            </span>
+            <h5
+              class="modal-title m-0 font-serif text-2xl font-bold !text-white"
+              id="generalAppModalLabel"
+            >
+              Job Application Form
+            </h5>
+            <small
+              id="careerModalSubtitle"
+              class="mt-0.5 block font-sans text-xs !text-white/75"
+            >
+              Choose an open role or submit to the Inspiglow Talent Pool
+            </small>
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="modal-body bg-ivory/40 px-5 py-6 sm:px-7 sm:py-7">
+          <form id="generalAppForm" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="job_id" value="0" />
+            <input
+              type="hidden"
+              name="job_title"
+              value="General / Spontaneous Application"
+            />
+
+            <div class="row g-3">
+              <div class="col-12">
+                <label
+                  for="careerJobSelect"
+                  class="form-label font-sans text-sm font-semibold text-ink"
+                >
+                  Select Position / Applying For{" "}
+                  <span class="!text-red-500">*</span>
+                </label>
+                <select
+                  id="careerJobSelect"
+                  name="selected_job"
+                  class="form-select"
+                  required
+                >
+                  <option value="">-- Choose an Open Job Position --</option>
+                  {jobs.map((j) => (
+                    <option
+                      value={String(j.id ?? 0)}
+                      data-job-title={j.job_title}
+                    >
+                      {j.job_title} — {j.department} ({j.location})
+                    </option>
+                  ))}
+                  <option
+                    value="0"
+                    data-job-title="General / Spontaneous Application"
+                  >
+                    General / Spontaneous Application (Other Role)
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-12 d-none" id="preferredRoleWrap">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Preferred Role / Department{" "}
+                  <span class="!text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="preferred_role"
+                  class="form-control"
+                  maxlength="80"
+                  placeholder="e.g. Nail Artist / Salon Manager / Makeup Trainer"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Full Name <span class="!text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="full_name"
+                  class="form-control"
+                  maxlength="80"
+                  placeholder="e.g. Priya Sharma"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Email Address <span class="!text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  maxlength="120"
+                  placeholder="e.g. priya@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Phone Number <span class="!text-red-500">*</span>
+                </label>
+                <input
+                  type="tel"
+                  name="phone"
+                  class="form-control"
+                  maxlength="20"
+                  placeholder="e.g. +91 9876543210"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Total Experience
+                </label>
+                <input
+                  type="text"
+                  name="experience_years"
+                  class="form-control"
+                  maxlength="40"
+                  placeholder="e.g. 3 Years"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Current Monthly Salary (Optional)
+                </label>
+                <input
+                  type="text"
+                  name="current_salary"
+                  class="form-control"
+                  maxlength="50"
+                  placeholder="e.g. ₹22,000 / month"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Expected Monthly Salary (Optional)
+                </label>
+                <input
+                  type="text"
+                  name="expected_salary"
+                  class="form-control"
+                  maxlength="50"
+                  placeholder="e.g. ₹30,000 / month"
+                />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label font-sans text-sm font-semibold text-ink">
+                  Upload Resume / Portfolio (PDF, DOC, DOCX - Max 10MB){" "}
+                  <span class="!text-red-500">*</span>
+                </label>
+                <input
+                  type="file"
+                  name="resume"
+                  class="form-control"
+                  accept=".pdf,.doc,.docx"
+                  required
+                />
+                <div
+                  class="d-none mt-2 inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent-soft px-3 py-1 font-sans text-xs font-semibold !text-accent"
+                  data-file-meta
+                ></div>
+                <small class="mt-1.5 block font-sans text-xs !text-muted">
+                  Supported formats: PDF, DOC, DOCX. Max file size: 10MB.
+                </small>
+              </div>
+
+              <div class="col-12">
+                <div class="mb-1 flex items-center justify-between gap-2">
+                  <label class="form-label m-0 font-sans text-sm font-semibold text-ink">
+                    Cover Note / About Yourself
+                  </label>
+                  <span
+                    class="font-sans text-[11px] !text-muted"
+                    data-char-count
+                  >
+                    0 / 2000
+                  </span>
+                </div>
+                <textarea
+                  name="cover_letter"
+                  class="form-control"
+                  rows="3"
+                  maxlength="2000"
+                  placeholder="Briefly describe your expertise, key skills, and salon experience..."
+                ></textarea>
+              </div>
+
+              <div class="col-12 mt-4 flex flex-wrap justify-end gap-2.5 border-t border-sand pt-4">
+                <button
+                  type="button"
+                  class="btn rounded-full border border-sand bg-white px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] !text-ink transition hover:border-ink"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  id="generalAppSubmitBtn"
+                  class="btn rounded-full border-0 bg-accent px-7 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] !text-white shadow-glow transition hover:bg-accent-dark hover:!text-white"
+                >
+                  Submit Application
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script is:inline src="/assets/js/job-application-form.js"></script>
+
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", function () {
+      var filterButtons = document.querySelectorAll(".filter_btn");
+      var searchInput = document.getElementById("jobSearchInput");
+      var jobCols = document.querySelectorAll(".job_item_col");
+      var noResults = document.getElementById("noSearchResults");
+      var visibleCountEl = document.getElementById("visibleJobsCount");
+      var resetBtn = document.getElementById("resetJobFiltersBtn");
+
+      function filterJobs() {
+        var activeBtn = document.querySelector(".filter_btn.active");
+        var activeDept = activeBtn
+          ? activeBtn.getAttribute("data-dept")
+          : "all";
+        var searchTerm = searchInput
+          ? searchInput.value.toLowerCase().trim()
+          : "";
+        var visibleCount = 0;
+
+        jobCols.forEach(function (col) {
+          var itemDept = col.getAttribute("data-dept") || "";
+          var itemTitle = col.getAttribute("data-title") || "";
+          var matchesDept = activeDept === "all" || itemDept === activeDept;
+          var matchesSearch =
+            searchTerm === "" || itemTitle.indexOf(searchTerm) !== -1;
+
+          if (matchesDept && matchesSearch) {
+            col.style.display = "";
+            visibleCount++;
+          } else {
+            col.style.display = "none";
+          }
+        });
+
+        if (visibleCountEl) {
+          visibleCountEl.textContent =
+            "Showing " + visibleCount + " of " + jobCols.length + " openings";
+        }
+
+        if (noResults) {
+          noResults.classList.toggle(
+            "d-none",
+            !(visibleCount === 0 && jobCols.length > 0),
+          );
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterButtons.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          filterJobs();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", filterJobs);
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          filterButtons.forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-dept") === "all");
+          });
+          if (searchInput) searchInput.value = "";
+          filterJobs();
+        });
+      }
+
+      var formController = window.initJobApplicationForm
+        ? window.initJobApplicationForm({
+            formId: "generalAppForm",
+            submitBtnId: "generalAppSubmitBtn",
+            modalId: "generalApplicationModal",
+            subtitleId: "careerModalSubtitle",
+          })
+        : null;
+
+      document
+        .querySelectorAll("[data-apply-job-id]")
+        .forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            if (!formController) return;
+            var jobId = trigger.getAttribute("data-apply-job-id") || "";
+            formController.selectJob(jobId);
+          });
+        });
+    });
+  </script>
+</Layout>

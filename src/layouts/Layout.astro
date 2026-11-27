@@ -1,0 +1,223 @@
+---
+import metadata from "../data/metadata.json";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import ScrollTopButton from "../components/ScrollTopButton.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  slug?: string;
+}
+
+const {
+  slug = "home",
+  title,
+  description,
+  keywords,
+  canonical,
+  ogImage = "/assets/images/glow/bride-hand-glance.webp",
+  ogType = "website",
+} = Astro.props;
+
+const metaMap = metadata as Record<string, any>;
+const cleanPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+// 1. Path-based exact canonical lookup (matches definitive URL path across all 120 pages)
+let pageMeta: Record<string, any> | undefined;
+for (const val of Object.values(metaMap)) {
+  if (val && typeof val === "object" && val.canonical) {
+    try {
+      const canPath =
+        new URL(val.canonical).pathname.replace(/\/+$/, "") || "/";
+      if (canPath === cleanPath) {
+        pageMeta = val;
+        break;
+      }
+    } catch (e) {}
+  }
+}
+
+// 2. Slug-based lookup fallback
+if (!pageMeta || !pageMeta.title) {
+  pageMeta = metaMap[slug] || {};
+}
+
+const pageTitle =
+  title ||
+  pageMeta?.title ||
+  "Best Beauty Salon Parlour and Makeup Artist in Lucknow | Inspiglow";
+const pageDescription =
+  description ||
+  pageMeta?.description ||
+  "Inspiglow offers you the best beauty salon parlour in Lucknow for ladies with quality services.";
+const pageKeywords = keywords || pageMeta?.focus_keyword || "";
+const cleanPathname = Astro.url.pathname.replace(/\/+$/, "");
+const fallbackCanonical = cleanPathname
+  ? `https://inspiglow.com${cleanPathname}`
+  : "https://inspiglow.com";
+const pageCanonical = canonical || pageMeta?.canonical || fallbackCanonical;
+const ogImageUrl = ogImage.startsWith("http")
+  ? ogImage
+  : `https://inspiglow.com${ogImage.startsWith("/") ? "" : "/"}${ogImage}`;
+
+// Homepage = full Glowence build. Every other page keeps its original Bootstrap markup,
+// re-skinned by glow-inner.css, with the Glowence header + footer on top.
+const isHome = slug === "home" || cleanPath === "/";
+const isContact = slug === "contact-us" || cleanPath === "/contact-us";
+const v = "2026-11-26-1";
+---
+
+<!doctype html>
+<html lang="en" data-page={isHome ? "home" : "inner"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="title" content={pageTitle} />
+    <meta name="description" content={pageDescription} />
+    {pageKeywords && <meta name="keywords" content={pageKeywords} />}
+    <link rel="canonical" href={pageCanonical} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#110E0C" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={pageCanonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-R6W7VN3150"
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-R6W7VN3150");
+    </script>
+
+    <!-- Organization Schema -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "Inspiglow",
+        url: "https://inspiglow.com/",
+        logo: "https://inspiglow.com/assets/images/glow/inspiglow-logo-sm.png",
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+91 884 0457977",
+          contactType: "",
+          areaServed: "IN",
+        },
+        sameAs: [
+          "https://www.instagram.com/inspiglow?utm_source=ig_web_button_share_sheet&igsh=MTV6ZHN1bHFuNWNpaw%3D%3D",
+          "https://inspiglow.com/",
+        ],
+      })}
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/images/glow/inspiglow-logo-sm.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/images/glow/inspiglow-logo-sm.png"
+    />
+
+    <!-- Typography: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="/assets/css/all.min.css" />
+
+    {isHome ? (
+      <link rel="stylesheet" href={`/assets/css/glow-home.css?v=${v}`} />
+    ) : (
+      <>
+        <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="/assets/css/venobox.min.css" />
+        <link rel="stylesheet" href="/assets/css/nice-select.css" />
+        <link rel="stylesheet" href="/assets/css/animate.css" />
+        <link rel="stylesheet" href="/assets/css/spacing.css" />
+        <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/responsive.css" />
+        <link rel="stylesheet" href={`/assets/css/glow-inner.css?v=${v}`} />
+        <link rel="stylesheet" href={`/assets/css/glow-shell.css?v=${v}`} />
+      </>
+    )}
+
+    <!-- Pre-hide animated elements until scroll reveal on desktop; mobile/tablet renders instantly. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (typeof window !== "undefined" && window.innerWidth > 1024) {
+          d.classList.add("js");
+          setTimeout(function () {
+            if (!window.__glowReady) d.classList.add("anim-fallback");
+          }, 4000);
+        } else {
+          d.classList.add("is-mobile");
+        }
+      })();
+    </script>
+  </head>
+  <body class={isContact ? "!bg-espresso" : undefined}>
+    <Navbar />
+
+    {isHome ? (
+      <slot />
+    ) : (
+      <main id="main" class:list={["g-inner", isContact && "!bg-espresso !pb-0"]}>
+        <slot />
+      </main>
+    )}
+
+    <Footer />
+
+    <ScrollTopButton />
+
+    {!isHome && (
+      <>
+        <script is:inline src="/assets/js/jquery-3.6.0.min.js"></script>
+        <script is:inline src="/assets/js/bootstrap.bundle.min.js"></script>
+        <script is:inline src="/assets/js/venobox.min.js"></script>
+        <script is:inline src="/assets/js/jquery.nice-select.min.js"></script>
+        <script is:inline src="/assets/js/jquery.waypoints.min.js"></script>
+        <script is:inline src="/assets/js/jquery.countup.min.js"></script>
+        <script is:inline src="/assets/js/wow.min.js"></script>
+        <script is:inline src="/assets/js/main.js"></script>
+      </>
+    )}
+
+    <script>
+      import { initSite } from "../scripts/glow/site";
+      initSite({ smooth: document.documentElement.dataset.page === "home" });
+    </script>
+  </body>
+</html>

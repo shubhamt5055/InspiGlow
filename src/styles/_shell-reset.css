@@ -1,0 +1,207 @@
+/* Neutralise the legacy theme's element styles inside header/footer (inner pages only).
+   Specificity 0,0,1 so any Tailwind class still wins. */
+:where([data-shell]) p,
+:where([data-shell]) span,
+:where([data-shell]) a,
+:where([data-shell]) ul,
+:where([data-shell]) ol,
+:where([data-shell]) li,
+:where([data-shell]) h1, :where([data-shell]) h2, :where([data-shell]) h3,
+:where([data-shell]) h4, :where([data-shell]) h5, :where([data-shell]) h6 {
+  font-size: inherit; font-weight: inherit; color: inherit; margin: 0; line-height: inherit; font-family: inherit;
+}
+:where([data-shell]) ul,
+:where([data-shell]) ol { list-style: none; padding: 0; }
+:where([data-shell]) a:hover { color: inherit; }
+:where([data-shell]) input { width: auto; border: 0; border-radius: 0; font-weight: 400; padding: .6rem 1rem; }
+:where([data-shell]) button { background: transparent; }
+:where([data-shell]) svg { display: inline-block; }
+[data-shell] *, [data-shell] *::before, [data-shell] *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #EDE7DF; }
+
+/* Keep header & mobile drawer safely stacked */
+.g-nav {
+  z-index: 1000 !important;
+}
+
+#mobile-menu {
+  z-index: 1050 !important;
+}
+
+#mobile-menu[hidden] {
+  display: none !important;
+}
+
+/* Guarantee dropdown and nav flex display against legacy style.css `a { display: inline-block }` */
+[data-shell] .g-nav-link,
+[data-shell] .g-drop-item,
+[data-shell] .g-m-link,
+[data-shell] .g-m-sublink,
+[data-shell] .g-m-sub a,
+[data-shell] .g-m-contact,
+[data-shell] .g-btn {
+  display: flex;
+}
+[data-shell] .g-nav-link,
+[data-shell] .g-btn {
+  display: inline-flex;
+}
+
+/* Ensure button labels inside navbar, mobile menu and footer are always crisp white */
+[data-shell] .g-btn-primary .g-btn-label,
+.g-btn-primary .g-btn-label,
+.g-btn .g-btn-label {
+  color: #ffffff !important;
+}
+
+/* Desktop navbar links & spans — pristine high-contrast visibility */
+[data-shell] .g-nav-link,
+[data-shell] .g-nav-link span,
+.g-nav-link,
+.g-nav-link span {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-shell] .g-nav-link:hover,
+[data-shell] .g-nav-link:hover span,
+[data-shell] .g-nav-link.is-active,
+[data-shell] .g-nav-link.is-active span,
+.g-nav-link:hover,
+.g-nav-link:hover span,
+.g-nav-link.is-active,
+.g-nav-link.is-active span {
+  color: #ffffff !important;
+}
+
+[data-shell] .g-nav-phone,
+[data-shell] .g-nav-phone span,
+[data-shell] .g-nav-phone-text,
+.g-nav-phone,
+.g-nav-phone span,
+.g-nav-phone-text {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Dropdown items */
+[data-shell] .g-drop-item,
+[data-shell] .g-drop-item span,
+[data-shell] .g-drop-list a,
+[data-shell] .g-drop-list a span,
+.g-drop-item,
+.g-drop-item span {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+[data-shell] .g-drop-item:hover,
+[data-shell] .g-drop-item:hover span,
+[data-shell] .g-drop-list a:hover,
+[data-shell] .g-drop-list a:hover span,
+.g-drop-item:hover,
+.g-drop-item:hover span {
+  color: #ffffff !important;
+}
+[data-shell] .g-drop-item.is-current,
+[data-shell] .g-drop-item.is-current span {
+  color: #E08A45 !important;
+}
+
+/* Mobile drawer links & summary spans — crystal clear white */
+[data-shell] .g-m-link,
+[data-shell] .g-m-link span,
+.g-m-link,
+.g-m-link span {
+  color: #ffffff !important;
+}
+[data-shell] .g-m-link.is-active,
+[data-shell] .g-m-link.is-active span,
+[data-shell] .g-m-link:hover,
+[data-shell] .g-m-link:hover span,
+.g-m-link:hover,
+.g-m-link:hover span {
+  color: #E08A45 !important;
+}
+[data-shell] .g-m-sub a,
+[data-shell] .g-m-sub a span,
+[data-shell] .g-m-sublink,
+[data-shell] .g-m-sublink span {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+[data-shell] .g-m-sub a:hover,
+[data-shell] .g-m-sub a:hover span,
+[data-shell] .g-m-sublink:hover,
+[data-shell] .g-m-sublink:hover span {
+  color: #ffffff !important;
+}
+[data-shell] .g-m-subhead,
+[data-shell] .g-m-subhead span,
+[data-shell] .g-m-sublink.is-current,
+[data-shell] .g-m-sublink.is-current span,
+[data-shell] .g-m-sub a.is-current,
+[data-shell] .g-m-sub a.is-current span {
+  color: #E08A45 !important;
+}
+[data-shell] .g-m-sub3 a {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+[data-shell] .g-m-sub3 a:hover {
+  color: #ffffff !important;
+}
+[data-shell] .g-m-contact,
+[data-shell] .g-m-contact span {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Footer elements */
+[data-shell].g-footer {
+  background-color: #110E0C !important;
+  color: #ffffff !important;
+  margin-bottom: 0 !important;
+}
+[data-shell] .tag-dark {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+[data-shell] .tag-dark .tag-text {
+  color: #ffffff !important;
+}
+[data-shell] .g-f-title {
+  color: #ffffff !important;
+}
+[data-shell] .g-f-muted {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+[data-shell] .g-f-head {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-shell] .g-f-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-shell] .g-f-link:hover {
+  color: #E08A45 !important;
+}
+[data-shell] .g-f-contact,
+[data-shell] .g-f-contact span,
+[data-shell] .g-f-contact a {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-shell] .g-f-contact a:hover {
+  color: #ffffff !important;
+}
+[data-shell] .g-f-social {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+[data-shell] .g-f-field input {
+  background: transparent !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+[data-shell] .g-f-field input::placeholder {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+[data-shell] .g-f-bottom,
+[data-shell] .g-f-bottom p,
+[data-shell] .g-f-bottom a {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.g-footer {
+  margin-bottom: 0 !important;
+}

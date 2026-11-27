@@ -1,0 +1,83 @@
+/* ===================== InspiGlow additions (template look) ===================== */
+@layer components {
+  .text-accent-glow { color: #E08A45; font-style: italic; }
+  .g-btn-label { @apply whitespace-nowrap text-white !important; color: #ffffff !important; }
+  .g-btn-ghost { @apply border border-white/20 bg-white/[0.06] text-white backdrop-blur hover:bg-white/[0.12]; }
+  .g-icon-btn { @apply grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:border-white/30 hover:bg-white/10; }
+
+  /* logo — PNG/WebP with transparent background */
+  .g-logo { display: block; height: 38px !important; width: auto !important; object-fit: contain !important; background: transparent !important; }
+  @media (min-width: 640px) {
+    .g-logo { height: 46px !important; }
+  }
+  .g-logo-lg { height: 78px !important; }
+
+  /* nav */
+  .g-nav-link { @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-3 py-2 text-[13px] font-medium whitespace-nowrap text-white/80 transition hover:bg-white/10 hover:text-white xl:px-3.5; }
+  .g-nav-link span { color: inherit; }
+  .g-nav-link.is-active { @apply bg-accent text-white shadow-[0_6px_18px_-6px_rgba(196,93,18,0.85)]; }
+  .g-caret { @apply h-3 w-3 shrink-0 fill-none stroke-current transition-transform duration-300; stroke-width: 2; }
+  .g-nav-item:hover > .g-nav-link .g-caret,
+  .g-nav-item:focus-within > .g-nav-link .g-caret,
+  .g-nav-item.is-open > .g-nav-link .g-caret { transform: rotate(180deg); }
+
+  /* dropdowns (original nested cascading flyout style) */
+  .g-drop { @apply invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-2 pt-2.5 opacity-0 transition-all duration-200 pointer-events-none; }
+  .g-nav-item:hover > .g-drop,
+  .g-nav-item:focus-within > .g-drop,
+  .g-nav-item.is-open > .g-drop { @apply visible translate-y-0 opacity-100 pointer-events-auto; }
+  .g-drop-list { @apply min-w-[265px] rounded-3xl border border-white/10 bg-espresso/95 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,.75)] backdrop-blur-xl; }
+  .g-drop-list::-webkit-scrollbar { width: 4px; }
+  .g-drop-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 9999px; }
+  .g-drop-list a, .g-drop-item { @apply flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-[13px] text-white/75 no-underline transition hover:bg-white/10 hover:text-white; }
+  .g-drop-item.is-current { @apply bg-accent/20 text-[#E08A45] font-semibold; }
+  .group\/sub:hover > .g-drop-item, .group\/sub3:hover > .g-drop-item { @apply bg-white/10 text-white; }
+  .group\/sub:hover > .g-drop-item svg, .group\/sub3:hover > .g-drop-item svg { @apply text-white translate-x-0.5; }
+
+  /* Submenu level 2 flyout */
+  .g-sub-flyout { @apply invisible absolute left-full -top-2 z-[60] -translate-x-2 pl-2 opacity-0 transition-all duration-200 pointer-events-none; }
+  .group\/sub:hover > .g-sub-flyout, .group\/sub:focus-within > .g-sub-flyout { @apply visible translate-x-0 opacity-100 pointer-events-auto; }
+
+  /* Submenu level 3 flyout */
+  .g-sub-flyout-3 { @apply invisible absolute left-full -top-2 z-[70] -translate-x-2 pl-2 opacity-0 transition-all duration-200 pointer-events-none; }
+  .group\/sub3:hover > .g-sub-flyout-3, .group\/sub3:focus-within > .g-sub-flyout-3 { @apply visible translate-x-0 opacity-100 pointer-events-auto; }
+
+  .g-nav-phone { @apply items-center gap-2 text-xs font-semibold tracking-wider whitespace-nowrap text-white/85 no-underline transition hover:text-white; }
+  .g-nav-phone-icon { @apply grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent/25 text-[#E08A45]; }
+  .g-nav-phone-text { @apply text-xs font-semibold text-white/85; }
+
+  /* mobile drawer */
+  #mobile-menu[hidden] { display: none !important; }
+  .g-m-link { @apply flex cursor-pointer list-none items-center justify-between py-3.5 font-serif text-2xl text-white no-underline transition hover:text-[#E08A45] sm:text-[26px]; }
+  .g-m-link.is-active { @apply text-[#E08A45]; }
+  .g-m-link span { color: inherit; }
+  .g-m-details > summary::-webkit-details-marker { display: none; }
+  .g-m-details[open] > summary .g-caret { transform: rotate(180deg); }
+  .g-m-sub { @apply space-y-1 pb-3.5 pl-1; }
+  .g-m-sub a, .g-m-sublink { @apply flex cursor-pointer list-none items-center justify-between py-2 text-[15px] text-white/80 no-underline transition hover:text-white; }
+  .g-m-sub a span, .g-m-sublink span { color: inherit; }
+  .g-m-sublink.is-current, .g-m-sub a.is-current { @apply font-semibold text-[#E08A45]; }
+  .g-m-subhead { @apply font-semibold text-[#E08A45] !important; }
+  .g-m-sub2 { @apply space-y-0.5 border-l border-white/15 pb-2 pl-3.5; }
+  .g-m-sub3 { @apply space-y-0.5 border-l border-white/10 pb-1.5 pl-3.5; }
+  .g-m-sub3 a { @apply py-1.5 text-[13.5px] text-white/65; }
+  .g-m-contact { @apply flex items-center gap-3 py-1 text-sm font-medium text-white/90 no-underline; }
+
+  /* footer */
+  .g-f-title { @apply font-serif text-2xl leading-tight text-white sm:text-3xl; }
+  .g-f-muted { @apply text-sm leading-relaxed text-white/75; }
+  .g-f-head { @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85; }
+  .g-f-link { @apply break-words text-sm text-white/85 transition hover:text-accent; }
+  .g-f-contact { @apply flex items-start gap-2.5 text-sm text-white/85; }
+  .g-f-social { @apply grid h-10 w-10 place-items-center rounded-full border border-white/20 text-sm text-white/85 transition hover:border-accent hover:bg-accent hover:text-white; }
+  .g-f-field { @apply flex flex-col gap-2 rounded-2xl border border-white/20 p-2 focus-within:border-accent sm:flex-row sm:items-center sm:rounded-full sm:p-1; }
+  .g-f-field input { @apply w-full min-w-0 flex-1 border-0 bg-transparent px-4 py-2 text-sm text-white placeholder:text-white/55 focus:outline-none sm:py-0; }
+  .g-f-bottom { @apply flex flex-col gap-3 py-6 text-xs text-white/85 sm:flex-row sm:items-center sm:justify-between; }
+
+  /* Inner service, course & location detail lists */
+  .services_details_text ul { @apply flex-col; }
+  .services_details_text ul li { @apply w-full text-base; }
+  .services_details_text .services_text { @apply w-full; }
+  .services_details_text p a,
+  .services_details_text li a { @apply font-semibold text-[#666a6c]; }
+}
