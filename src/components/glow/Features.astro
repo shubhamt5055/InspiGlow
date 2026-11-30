@@ -4,7 +4,7 @@ import SectionHeading from './ui/SectionHeading.astro';
 import { whyChoose, ratingCard } from '../../data/home';
 ---
 
-<section id="features" class="section-y bg-white" aria-labelledby="features-title">
+<section id="features" class="section-y bg-ivory" aria-labelledby="features-title">
   <div class="container-x">
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.12fr] lg:gap-14">
       <!-- Left column: heading, intro, 2x2 checklist & CTA -->
@@ -27,7 +27,7 @@ import { whyChoose, ratingCard } from '../../data/home';
             <li data-feature>
               <h3 class="flex items-center gap-2.5 text-[17px] font-bold leading-snug text-ink">
                 <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-white" aria-hidden="true">
-                  <Icon name="check" size={14} class="[stroke-width:3]" />
+                  <Icon name={f.icon} size={15} />
                 </span>
                 <span>{f.title}</span>
               </h3>
@@ -44,7 +44,7 @@ import { whyChoose, ratingCard } from '../../data/home';
             </span>
           </a>
 
-          <div class="inline-flex items-center gap-2 rounded-full border border-sand bg-ivory px-4 py-2">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sand bg-white px-4 py-2">
             <span class="font-serif text-lg font-bold text-ink">{ratingCard.value}</span>
             <span class="text-xs text-muted">{ratingCard.label}</span>
             <span class="flex gap-0.5 text-accent" aria-hidden="true">

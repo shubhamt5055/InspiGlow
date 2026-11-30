@@ -4015,9 +4015,6 @@ video {
 .\[stroke-width\:2\.4\] {
   stroke-width: 2.4;
 }
-.\[stroke-width\:3\] {
-  stroke-width: 3;
-}
 .\[transform\:translate\(-50\%\2c -50\%\)_rotate\(var\(--slot-angle\)\)_translateY\(calc\(-1\*var\(--wheel-radius\)\)\)\] {
   transform: translate(-50%,-50%) rotate(var(--slot-angle)) translateY(calc(-1 * var(--wheel-radius)));
 }

@@ -149,7 +149,7 @@ const blogs = await getAllBlogsAdmin();
                     </svg>
                   </a>
                   <a 
-                    href={`/${blog.blogurl}`} 
+                    href={`/${(blog.blogcategory || 'uncategorized').toLowerCase().trim()}/${blog.blogurl}`} 
                     target="_blank" 
                     class="text-[#a1958b] hover:text-white transition-colors p-1" 
                     title="View Published Page"

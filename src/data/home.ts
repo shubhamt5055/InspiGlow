@@ -80,20 +80,20 @@ export const offerings = {
 /* ----------------------------------------------------------------- ABOUT */
 export const about = {
   tag: 'About InspiGlow',
-  title: 'Where Ritual Meets Radiance',
+  title: 'Where Indian Rituals Meet Modern Radiance',
   // Lead statement — rendered large with the scroll word-highlight effect.
-  leadBefore: 'At InspiGlow, we don\'t merely offer beauty we create rituals, we shape self-love, and we revitalize weary skin and weary spirits. As a leading',
+  leadBefore: 'At InspiGlow, we don\'t merely offer beauty—we honour timeless Indian self-care rituals, bridal shringar, and soulful hospitality. As a premier',
   leadLink: { label: 'beauty salon in Lucknow', href: '/' },
-  leadAfter: ', each droplet of oil, every soft touch, every soothing aroma is a subtle message from nature urging you to return to your most luminous self.',
+  leadAfter: ', every drop of herbal oil, soothing champi, and gentle botanical touch invites you back to your most luminous self.',
   paragraphs: [
-    'In this place, time decreases in speed. Tension melts away. And your shine? Oh, it ascends gently, assuredly, like the initial dawn rays on moisture-drenched skin.',
-    'We have faith in the gentle science of plants, the soothing cadence of touch, and the profound happiness of a reflection that ultimately beams at you.',
-    'Thus, shut your eyes. Inhale deeply. You are now in the healing home. You’re within InspiGlow.',
+    'Step into a calm, warm sanctuary in the heart of Lucknow where everyday rush slows down, tension melts away, and your natural glow rises effortlessly.',
+    'From kesar-chandan ubtan facials and Ayurvedic scalp nourishment to flawless bridal makeovers and festive mehndi, we unite traditional Indian ingredients with modern studio precision.',
+    'Close your eyes, breathe in pure rosewater and sandalwood, and experience warm Indian hospitality crafted entirely around you. Welcome home to InspiGlow.',
   ],
   images: [
-    { src: '/assets/images/12.jpg', alt: 'InspiGlow beauty salon interior and studio' },
-    { src: '/assets/images/hair-images/blowdry1.jpg', alt: 'InspiGlow professional blow dry hair styling' },
-    { src: '/assets/images/hair-images/threading.jpg', alt: 'InspiGlow precision eyebrow threading' },
+    { src: '/assets/images/glow/about-indian-studio.webp', alt: 'InspiGlow luxury Indian beauty salon studio with warm arched mirrors' },
+    { src: '/assets/images/glow/about-indian-bridal.webp', alt: 'InspiGlow traditional Indian bridal makeup with maang tikka and kundan jewellery' },
+    { src: '/assets/images/glow/about-indian-mehndi.webp', alt: 'InspiGlow bridal mehndi and golden bangles ritual in warm diya light' },
   ],
   stat: { value: 500, suffix: '+', label: 'Happy Clients' },
   ceo: {
@@ -108,19 +108,19 @@ export const about = {
 /* -------------------------------------------------------------- FEATURES */
 export const whyChoose = {
   tag: 'Why Choose InspiGlow',
-  title: 'Why You Choose Our InspiGlow Salon',
-  ledeBefore: 'Where nature meets nurture, at the',
+  title: 'The Warmth of an Indian Luxury Salon',
+  ledeBefore: 'Where traditional Indian care meets modern studio craft at the',
   ledeLink: { label: 'best beauty salon in Lucknow', href: '/' },
-  ledeAfter: ', and every service whispers: You deserve this.',
+  ledeAfter: ', thoughtfully curated so every guest feels cherished.',
   features: [
-    { icon: 'lotus', title: 'Comfortable Atmosphere', text: 'Sanitary, visually pleasing, and super cozy.' },
-    { icon: 'gem', title: 'Accessible Elegance', text: 'You should shine like a million dollars without actually spending it.' },
-    { icon: 'sparkles', title: 'Customized Indulgence', text: 'From complexion to spirit, each treatment is designed to reflect your individual skin narrative.' },
-    { icon: 'leaf', title: 'Nature-Infused Beauty', text: 'Each treatment is enriched with pure, skin-enhancing ingredients that care for, not aggravate.' },
+    { icon: 'lotus' as const, title: 'Warm Indian Hospitality', text: 'Spotless, soothing suites filled with calm aromas, attentive hosts, and unhurried comfort.' },
+    { icon: 'gem' as const, title: 'Bridal & Festive Craft', text: 'Bespoke HD bridal shringar, party glam, and pre-bridal packages at honest prices.' },
+    { icon: 'sparkles' as const, title: 'Tailored for Indian Skin & Hair', text: 'Treatments and shade matches crafted for Indian skin undertones, hair textures, and weather.' },
+    { icon: 'leaf' as const, title: 'Ayurvedic Botanical Care', text: 'Enriched with saffron, sandalwood, rose, and herbal oils that nourish gently from within.' },
   ],
   images: [
-    { src: '/assets/images/why_choose_img_1.jpg', alt: 'Why choose InspiGlow facial treatment' },
-    { src: '/assets/images/why_choose_img_2.jpg', alt: 'InspiGlow spa relaxation ritual' },
+    { src: '/assets/images/glow/why-indian-bride.webp', alt: 'Indian bridal makeup and emerald kundan styling at InspiGlow Lucknow' },
+    { src: '/assets/images/glow/why-indian-ritual.webp', alt: 'Ayurvedic herbal oils, rose petals, and jade facial ritual at InspiGlow' },
   ],
   cta: { label: 'Read More', href: '/about-us' },
 };

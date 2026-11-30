@@ -6,7 +6,7 @@ export default defineConfig({
   output: 'server',
   adapter: cloudflare(),
   site: 'https://inspiglow.com',
-  trailingSlash: 'never',
+  trailingSlash: 'ignore',
   redirects: {
     '/massage': '/massage-services',
     '/message': '/massage-services',
