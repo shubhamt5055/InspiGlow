@@ -60,6 +60,7 @@ function truncate(text?: string | null, len = 150) {
   <Breadcrumb
     title={validCategory ? validCategory : "Blog"}
     capitalizeTitle={true}
+    backgroundImage="/assets/images/breadcrumbs/blog.jpg"
     items={[
       { label: "blogs", href: "/blog" },
       ...(validCategory ? [{ label: validCategory, href: `/${validCategory}` }] : []),

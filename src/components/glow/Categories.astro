@@ -10,8 +10,8 @@ import { categories } from '../../data/home';
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {categories.items.map((c) => (
         <article class="group rounded-[10px] border border-sand bg-[#faf0e8] p-[1.85rem] transition duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:shadow-[0_18px_36px_-14px_rgba(196,93,18,0.38)]">
-          <span class="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-accent bg-white p-1.5">
-            <img src={c.icon} alt={c.title} class="h-full w-full object-contain" loading="lazy" decoding="async" />
+          <span class="grid h-14 w-14 place-items-center overflow-hidden rounded-full border-2 border-accent bg-white p-0.5 shadow-sm">
+            <img src={c.icon} alt={c.title} class="h-full w-full rounded-full object-cover object-top" loading="lazy" decoding="async" />
           </span>
           <h3 class="mb-2 mt-4 font-serif text-[1.45rem] font-bold capitalize leading-tight text-ink transition-colors duration-300 group-hover:text-white">
             {c.title}

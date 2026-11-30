@@ -29,19 +29,22 @@ import { services } from "../../data/home";
     <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
       {services.items.map((s, i) => (
         <article
-          class="group flex flex-col overflow-hidden rounded-lg border border-sand bg-white shadow-[5px_8px_30px_rgba(31,26,23,0.06)] transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_18px_40px_-14px_rgba(31,26,23,0.14)] sm:min-h-[268px] sm:flex-row"
+          class="group flex flex-col overflow-hidden rounded-xl border border-[#e7dac7] bg-[#fffdf9] shadow-[0_14px_34px_-18px_rgba(31,26,23,0.14)] transition duration-300 hover:-translate-y-1 hover:border-accent/45 hover:shadow-[0_22px_44px_-16px_rgba(196,93,18,0.18)] sm:min-h-[276px] sm:flex-row"
           aria-labelledby={`svc-${i}`}
         >
-          <div class="relative h-[220px] w-full shrink-0 overflow-hidden sm:h-auto sm:w-[34%] sm:min-w-[195px] sm:max-w-[220px]">
-            <img
-              src={s.image}
-              alt={s.title}
-              class="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              loading="lazy"
-              decoding="async"
-            />
+          <div class="relative shrink-0 bg-[#f6efe4] p-3 sm:flex sm:w-[35%] sm:min-w-[200px] sm:max-w-[228px] sm:items-stretch">
+            <div class="relative h-[220px] w-full overflow-hidden rounded-t-[90px] rounded-b-lg ring-1 ring-accent/25 sm:h-auto sm:rounded-t-[84px]">
+              <img
+                src={s.image}
+                alt={s.title}
+                class="block h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" aria-hidden="true" />
+            </div>
             <span
-              class="absolute left-2.5 top-2.5 grid h-[30px] w-[30px] place-items-center rounded-full bg-accent text-white shadow-[0_4px_12px_rgba(0,0,0,0.18)]"
+              class="absolute left-5 top-5 grid h-[30px] w-[30px] place-items-center rounded-full bg-accent text-white shadow-[0_4px_12px_rgba(0,0,0,0.22)] ring-2 ring-[#fffdf9]"
               aria-hidden="true"
             >
               <Icon name="heart-fill" size={14} />
@@ -67,7 +70,7 @@ import { services } from "../../data/home";
             </div>
 
             <div>
-              <ul class="my-4 flex flex-wrap items-center justify-between gap-3 border-y-2 border-[#f1ece4] py-2">
+              <ul class="my-4 flex flex-wrap items-center justify-between gap-3 border-y border-[#efe4d3] py-2">
                 <li class="inline-flex items-center gap-2 text-sm font-medium text-ink">
                   <span
                     class="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-accent text-white"
