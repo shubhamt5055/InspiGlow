@@ -71,13 +71,38 @@
   color: #ffffff !important;
 }
 
-[data-shell] .g-nav-phone,
-[data-shell] .g-nav-phone span,
-[data-shell] .g-nav-phone-text,
-.g-nav-phone,
-.g-nav-phone span,
-.g-nav-phone-text {
-  color: rgba(255, 255, 255, 0.85) !important;
+[data-shell] .g-nav-phone-btn {
+  display: grid !important;
+  color: #E08A45 !important;
+}
+[data-shell] .g-nav-phone-btn:hover {
+  color: #ffffff !important;
+}
+[data-shell] .g-nav-phone-pop {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+[data-shell] .g-nav-phone-wrap:hover > .g-nav-phone-pop,
+[data-shell] .g-nav-phone-wrap:focus-within > .g-nav-phone-pop {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+[data-shell] .g-nav-phone-pill,
+[data-shell] .g-nav-phone-pill-text {
+  color: #ffffff !important;
+}
+[data-shell] .g-nav-phone-pill {
+  display: inline-flex !important;
+}
+[data-shell] .g-nav-phone-pill:hover,
+[data-shell] .g-nav-phone-pill:hover .g-nav-phone-pill-text {
+  color: #E08A45 !important;
+}
+[data-shell] .g-nav-phone-pill-icon {
+  display: grid !important;
+  color: #E08A45 !important;
 }
 
 /* Dropdown items */

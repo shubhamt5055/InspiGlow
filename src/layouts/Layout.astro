@@ -15,7 +15,7 @@ interface Props {
 }
 
 const {
-  slug = "home",
+  slug = "",
   title,
   description,
   keywords,
@@ -27,14 +27,14 @@ const {
 const metaMap = metadata as Record<string, any>;
 const cleanPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
-// 1. Path-based exact canonical lookup (matches definitive URL path across all 120 pages)
+// 1. Path-based exact URL lookup (with canonical fallback) across all pages
 let pageMeta: Record<string, any> | undefined;
 for (const val of Object.values(metaMap)) {
-  if (val && typeof val === "object" && val.canonical) {
+  if (val && typeof val === "object" && (val.url || val.canonical)) {
     try {
-      const canPath =
-        new URL(val.canonical).pathname.replace(/\/+$/, "") || "/";
-      if (canPath === cleanPath) {
+      const targetPath =
+        new URL(val.url || val.canonical).pathname.replace(/\/+$/, "") || "/";
+      if (targetPath === cleanPath) {
         pageMeta = val;
         break;
       }
@@ -67,9 +67,9 @@ const ogImageUrl = ogImage.startsWith("http")
 
 // Homepage = full Glowence build. Every other page keeps its original Bootstrap markup,
 // re-skinned by glow-inner.css, with the Glowence header + footer on top.
-const isHome = slug === "home" || cleanPath === "/";
+const isHome = cleanPath === "/";
 const isContact = slug === "contact-us" || cleanPath === "/contact-us";
-const v = "2026-11-26-1";
+const v = "2026-11-30-1";
 ---
 
 <!doctype html>

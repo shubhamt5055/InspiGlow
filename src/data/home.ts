@@ -30,7 +30,6 @@ export const email = 'info@inspiglow.com';
 
 /* ------------------------------------------------------------------ HERO */
 export const hero = {
-  badge: 'Premium Beauty Experience',
   titleBefore: 'Transform Your',
   titleHighlight: 'Beauty',
   titleAfter: 'Journey',

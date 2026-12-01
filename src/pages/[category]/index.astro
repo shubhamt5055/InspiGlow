@@ -44,7 +44,7 @@ const categoryDisplayNames: Record<string, string> = {
   'spa': 'Spa'
 };
 const displayName = categoryDisplayNames[catLower] || catLower;
-const isKnownCategory = ['cosmetics', 'hair', 'makeup', 'spa'].includes(catLower);
+const isKnownCategory = ['cosmetics', 'hair', 'makeup', 'massage-services', 'spa'].includes(catLower);
 ---
 
 <Layout slug={isKnownCategory ? catLower : 'blog'} title={isKnownCategory ? undefined : `${displayName} Blogs - Inspiglow`}>

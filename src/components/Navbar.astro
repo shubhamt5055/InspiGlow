@@ -4,6 +4,7 @@ import Icon from './glow/ui/Icon.astro';
 import nav from '../data/nav.json';
 import { logo, phone, email } from '../data/home';
 
+const phoneTooltip = '+91 8840457977';
 type Item = { label: string; href?: string; children?: Item[] };
 const items = nav as Item[];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -119,10 +120,30 @@ const isActive = (it: Item): boolean =>
     </ul>
 
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-      <a href={phone.href} class="g-nav-phone hidden xl:inline-flex" aria-label={`Call ${phone.display}`}>
-        <span class="g-nav-phone-icon"><Icon name="phone" size={13} /></span>
-        <span class="g-nav-phone-text">{phone.display}</span>
-      </a>
+      <div class="g-nav-phone-wrap">
+        <a
+          href={phone.href}
+          aria-label={`Call ${phoneTooltip}`}
+          title={phoneTooltip}
+          class="g-nav-phone-btn"
+        >
+          <Icon name="phone" size={15} />
+        </a>
+
+        <div class="g-nav-phone-pop">
+          <a
+            href={phone.href}
+            class="g-nav-phone-pill"
+            aria-label={`Call ${phoneTooltip}`}
+          >
+            <span class="g-nav-phone-pill-icon">
+              <Icon name="phone" size={11} />
+            </span>
+            <span class="g-nav-phone-pill-text">{phoneTooltip}</span>
+          </a>
+        </div>
+      </div>
+
       <a href="/contact-us" class="g-btn g-btn-primary !gap-2 !py-1.5 !pl-3.5 !pr-1.5 sm:!gap-3 sm:!pl-5">
         <span class="g-btn-label !text-[10px] !text-white sm:!text-[11px]">Book Now</span>
         <span class="g-btn-icon !h-7 !w-7 bg-white text-accent sm:!h-8 sm:!w-8"><Icon name="calendar" size={13} /></span>

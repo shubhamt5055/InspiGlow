@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getBlogs, getBlogBySlug, resolveDB } from '../../lib/db';
+import { getBlogs, getBlogBySlug } from '../../lib/db';
 
 export const prerender = false;
 

@@ -109,7 +109,7 @@ a:hover { color: #A8470B; }
 .breadcrumb_text ul li:last-child span { color: #fff; }
 
 /* ------------------------------------------------ Section headings → tag + serif */
-.section_heading h5, .section_heading_2 h5 {
+.section_heading h5 {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--bodyFont);
   font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
@@ -117,11 +117,12 @@ a:hover { color: #A8470B; }
   background: #fff; border: 1px solid var(--g-sand); border-radius: 999px;
   padding: 7px 14px;
 }
-.section_heading h5::before, .section_heading h5::after, .section_heading_2 h5::after { display: none; }
-.section_heading h5::before, .section_heading_2 h5::before {
+.section_heading h5::before,
+.section_heading h5::after { display: none; }
+.section_heading h5::before {
   display: inline-block; content: ""; position: static; width: 6px; height: 6px; border-radius: 50%; background: var(--colorPrimary);
 }
-.section_heading h3, .section_heading_2 h3 {
+.section_heading h3 {
   font-family: var(--bannerFont); font-weight: 500; text-transform: none;
   font-size: clamp(2.2rem, 4.2vw, 3.6rem); line-height: 1.05; margin-top: 10px;
 }
@@ -146,8 +147,14 @@ a:hover { color: #A8470B; }
 .btn-primary:hover { background: #A8470B; border-color: #A8470B; }
 
 /* ------------------------------------------------ Cards & imagery → soft luxury */
-.services_item, .single_blog, .single_team, .single_testimonial, .gallery_item, .single_pricing,
-.single_blog_2, .job_card, .contact_info, .single_categories, .sidebar_item, .award_item {
+.services_item,
+.single_blog,
+.single_team,
+.gallery_item,
+.single_pricing,
+.job_card,
+.single_categories,
+.sidebar_item {
   border-radius: 24px !important;
   border: 1px solid var(--g-sand);
   box-shadow: var(--boxShadow);
@@ -163,8 +170,10 @@ a:hover { color: #A8470B; }
 .single_categories:hover { background: var(--colorPrimary); }
 .sidebar_item { background: #fff; }
 .sidebar_item h3 { font-family: var(--bannerFont); font-weight: 600; }
-.services_details_img, .services_details_img img,
-.about_page_welcome_img img, .services_img img, .blog_det_img img { border-radius: 24px !important; }
+.services_details_img,
+.services_details_img img,
+.about_page_welcome_img img,
+.services_img img { border-radius: 24px !important; }
 .services_details_img a { border-radius: 999px; }
 .services_details_text h1, .services_details_text h2, .services_details_text h3,
 .services_details_text h4, .services_details_text h5, .services_details_text h6 { font-family: var(--bannerFont); font-weight: 600; }
@@ -191,7 +200,6 @@ input.is-invalid:focus, textarea.is-invalid:focus, select.is-invalid:focus, .for
 .page-item.active .page-link, .page-link:hover { background: var(--colorPrimary); border-color: var(--colorPrimary); color: #fff; }
 
 /* Scroll-to-top button */
-.scroll_btn { background: var(--colorPrimary); border-radius: 999px; }
 
 /* Footer sits flush after content */
 main.g-inner { padding-bottom: 110px; }
