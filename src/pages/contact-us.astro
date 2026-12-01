@@ -102,7 +102,7 @@ const inputCls =
               <p class="m-0 font-sans text-[0.925rem] leading-relaxed text-[#a1958b]">
                 <a
                   href="mailto:info@inspiglow.in"
-                  class="text-[#a1958b] no-underline transition-colors hover:text-[#e27429] hover:underline"
+                  class="break-words text-[#a1958b] no-underline transition-colors hover:text-[#e27429] hover:underline"
                 >
                   info@inspiglow.in
                 </a>
@@ -159,17 +159,17 @@ const inputCls =
       <!-- Map & Form Section -->
       <div class="row g-4 mt_60 xs_mt_40 align-items-stretch">
         <div class="col-xl-5 col-lg-5 wow fadeInUp" data-wow-duration="1s">
-          <div class="flex h-full min-h-[380px] flex-col gap-3 overflow-hidden rounded-[20px] border border-accent/[0.22] bg-[#1d1815] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.45)] sm:min-h-[520px]">
+          <div class="flex h-full flex-col gap-3 overflow-hidden rounded-[20px] border border-accent/[0.22] bg-[#1d1815] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.45)] lg:min-h-[520px]">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14239.34815780389!2d80.939032!3d26.845135!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfdb7a0432c07%3A0x6d2c8ab733710641!2sCOLOURDUST%20BY%20MADIHA!5e0!3m2!1sen!2sin!4v1751027053197!5m2!1sen!2sin"
-              class="min-h-[250px] w-full flex-1 rounded-xl border-0"
+              class="min-h-[200px] w-full flex-1 rounded-xl border-0 sm:min-h-[250px]"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113911.20573097582!2d80.94251274999999!3d26.848692!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1755780384570!5m2!1sen!2sin"
-              class="min-h-[250px] w-full flex-1 rounded-xl border-0"
+              class="min-h-[200px] w-full flex-1 rounded-xl border-0 sm:min-h-[250px]"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -249,7 +249,7 @@ const inputCls =
                     <div class="help-block"></div>
                   </div>
                   <div
-                    class="g-recaptcha visible mb-5 mt-4 block min-h-[78px] max-w-full overflow-x-auto [&_iframe]:visible"
+                    class="g-recaptcha visible mb-5 mt-4 block min-h-[78px] max-w-full overflow-hidden max-[380px]:origin-left max-[380px]:scale-[0.86] [&_iframe]:visible"
                     id="recaptcha-box"
                     data-sitekey={defaultSiteKey}
                     data-theme="dark"

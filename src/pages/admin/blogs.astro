@@ -50,13 +50,13 @@ const blogs = await getAllBlogsAdmin();
       </div>
 
       <!-- Search Box -->
-      <div class="flex items-center gap-2 text-xs text-[#a1958b]">
-        <label for="dtSearchInput">Search:</label>
+      <div class="flex w-full items-center gap-2 text-xs text-[#a1958b] sm:w-auto">
+        <label for="dtSearchInput" class="shrink-0">Search:</label>
         <input 
           type="text" 
           id="dtSearchInput" 
           placeholder="" 
-          class="form-control text-xs py-1.5 px-3 w-48 sm:w-60 rounded-lg bg-[#15110e] border-[rgba(196,93,18,0.3)] text-white focus:border-[#e27429]"
+          class="form-control min-w-0 flex-1 rounded-lg border-[rgba(196,93,18,0.3)] bg-[#15110e] px-3 py-1.5 text-xs text-white focus:border-[#e27429] sm:w-60 sm:flex-none"
         />
       </div>
     </div>

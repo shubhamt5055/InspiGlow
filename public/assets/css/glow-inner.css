@@ -196,6 +196,12 @@ input.is-invalid:focus, textarea.is-invalid:focus, select.is-invalid:focus, .for
 }
 
 /* Pagination */
+.pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 2px;
+}
 .page-link { border-radius: 999px !important; margin: 0 3px; color: var(--colorBlack); border-color: var(--g-sand); }
 .page-item.active .page-link, .page-link:hover { background: var(--colorPrimary); border-color: var(--colorPrimary); color: #fff; }
 
@@ -304,7 +310,7 @@ main.g-inner { padding-bottom: 110px; }
 
 @media (max-width: 991px) {
   .breadcrumb_overlay {
-    padding: 145px 0 80px 0;
+    padding: 136px 0 72px 0;
   }
   main.g-inner {
     padding-bottom: 80px;
@@ -313,23 +319,74 @@ main.g-inner { padding-bottom: 110px; }
   .blog_details .col-lg-4 {
     margin-top: 40px;
   }
+  .about_page_welcome_img {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .about_page_about_img .img_1 {
+    width: 100%;
+  }
 }
 
 @media (max-width: 767px) {
   .breadcrumb_overlay {
-    padding: 124px 0 64px 0;
+    padding: 118px 0 60px 0;
   }
   main.g-inner {
     padding-bottom: 64px;
   }
+  .sidebar_blog ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sidebar_blog ul li a .img {
+    flex-shrink: 0;
+  }
+  .sidebar_blog ul li a .text {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 575px) {
+  .breadcrumb_overlay {
+    padding: 108px 0 50px 0;
+  }
+  .breadcrumb_text h1 {
+    font-size: clamp(1.65rem, 6.5vw, 2.35rem);
+    margin-bottom: 14px;
+  }
+  .services_details_img {
+    height: 230px;
+    margin-bottom: 24px;
+  }
   .services_details_img .reservation {
     padding: 8px 16px;
     font-size: 12px;
     bottom: 12px;
     right: 12px;
+  }
+  .services_details_text h1 {
+    font-size: 28px;
+  }
+  .services_details_text h2 {
+    font-size: 24px;
+  }
+  .services_details_text h3 {
+    font-size: 21px;
+  }
+  .services_details_text h4 {
+    font-size: 18px;
+  }
+  .services_details_text p,
+  .services_details_text li {
+    font-size: 15px;
+    line-height: 1.75;
   }
   .services_details_text .services_item {
     flex-direction: column;
@@ -337,5 +394,36 @@ main.g-inner { padding-bottom: 110px; }
   .services_details_text .services_item .services_img {
     width: 100%;
     height: auto;
+  }
+  .about_page_welcome_img {
+    width: 100%;
+    max-width: 360px;
+    height: 360px;
+  }
+  .about_page_welcome_img .call_area {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 14px;
+  }
+  .about_page_about_img .img_2 {
+    width: 165px;
+    height: 125px;
+  }
+  .mission_video_area {
+    margin-bottom: 85px;
+  }
+  .mission_video {
+    bottom: -65px;
+  }
+  .single_pricing_header .text {
+    margin: 0 16px -80px;
+    padding: 72px 16px 44px;
+  }
+  .pricing_list {
+    padding: 112px 18px 24px;
+  }
+  .modal-body {
+    padding: 1rem;
   }
 }

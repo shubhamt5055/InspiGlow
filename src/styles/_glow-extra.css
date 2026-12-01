@@ -6,11 +6,12 @@
   .g-icon-btn { @apply grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:border-white/30 hover:bg-white/10; }
 
   /* logo — PNG/WebP with transparent background */
-  .g-logo { display: block; height: 38px !important; width: auto !important; object-fit: contain !important; background: transparent !important; }
+  .g-logo { display: block; height: 34px !important; width: auto !important; object-fit: contain !important; background: transparent !important; }
+  .g-logo-lg { height: 54px !important; }
   @media (min-width: 640px) {
     .g-logo { height: 46px !important; }
+    .g-logo-lg { height: 78px !important; }
   }
-  .g-logo-lg { height: 78px !important; }
 
   /* nav */
   .g-nav-link { @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-3 py-2 text-[13px] font-medium whitespace-nowrap text-white/80 transition hover:bg-white/10 hover:text-white xl:px-3.5; }
@@ -44,7 +45,7 @@
 
   .g-nav-phone-wrap { @apply relative inline-flex shrink-0 items-center; }
   .g-nav-phone-btn { @apply grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-accent/25 text-[#E08A45] transition duration-200 hover:border-accent hover:bg-accent hover:text-white sm:h-10 sm:w-10; }
-  .g-nav-phone-pop { @apply pointer-events-none invisible absolute left-1/2 top-full z-[60] -translate-x-1/2 translate-y-1.5 pt-2 opacity-0 transition-all duration-200; }
+  .g-nav-phone-pop { @apply pointer-events-none invisible absolute right-0 top-full z-[60] translate-y-1.5 pt-2 opacity-0 transition-all duration-200 sm:left-1/2 sm:right-auto sm:-translate-x-1/2; }
   .g-nav-phone-wrap:hover > .g-nav-phone-pop,
   .g-nav-phone-wrap:focus-within > .g-nav-phone-pop { @apply pointer-events-auto visible translate-y-0 opacity-100; }
   .g-nav-phone-pill { @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-espresso/95 px-3.5 py-2 text-xs font-semibold tracking-wider text-white no-underline shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] backdrop-blur-xl transition hover:border-accent/60 hover:text-[#E08A45]; }
@@ -74,10 +75,19 @@
   .g-f-head { @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85; }
   .g-f-link { @apply break-words text-sm text-white/85 transition hover:text-accent; }
   .g-f-contact { @apply flex items-start gap-2.5 text-sm text-white/85; }
-  .g-f-social { @apply grid h-10 w-10 place-items-center rounded-full border border-white/20 text-sm text-white/85 transition hover:border-accent hover:bg-accent hover:text-white; }
+  .g-f-social { @apply grid h-11 w-11 place-items-center rounded-full border border-white/20 text-sm text-white/85 transition hover:border-accent hover:bg-accent hover:text-white sm:h-10 sm:w-10; }
   .g-f-field { @apply flex flex-col gap-2 rounded-2xl border border-white/20 p-2 focus-within:border-accent sm:flex-row sm:items-center sm:rounded-full sm:p-1; }
-  .g-f-field input { @apply w-full min-w-0 flex-1 border-0 bg-transparent px-4 py-2 text-sm text-white placeholder:text-white/55 focus:outline-none sm:py-0; }
-  .g-f-bottom { @apply flex flex-col gap-3 py-6 text-xs text-white/85 sm:flex-row sm:items-center sm:justify-between; }
+  .g-f-field input { @apply w-full min-w-0 flex-1 border-0 bg-transparent px-4 py-2.5 text-base text-white placeholder:text-white/55 focus:outline-none sm:py-0 sm:text-sm; }
+  .g-f-bottom { @apply flex flex-col gap-3 pb-20 pt-5 text-center text-xs leading-relaxed text-white/85 sm:flex-row sm:items-center sm:justify-between sm:py-6 sm:text-left; }
+  @media (max-width: 639px) {
+    .g-f-acc-col[data-acc-ready]:not(.is-open) .g-f-acc-list {
+      display: none !important;
+    }
+    .g-f-acc-col.is-open .g-f-acc-caret {
+      transform: rotate(180deg);
+      color: #E08A45;
+    }
+  }
 
   /* Inner service, course & location detail lists */
   .services_details_text ul { @apply flex-col; }

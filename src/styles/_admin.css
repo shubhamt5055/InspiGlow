@@ -66,4 +66,25 @@
   .admin-shell .badge-warning {
     @apply border border-amber-500/30 bg-amber-500/15 text-amber-400;
   }
+
+  .admin-shell .table-responsive {
+    @apply w-full overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-shell .custom-table {
+    @apply w-full min-w-[680px] border-collapse text-left text-xs;
+  }
+  .admin-shell .custom-table thead tr {
+    @apply border-b border-accent/20 bg-[#171310] text-[#a1958b];
+  }
+  .admin-shell .custom-table th {
+    @apply whitespace-nowrap px-4 py-3 font-semibold uppercase tracking-wider text-[11px];
+  }
+  .admin-shell .custom-table tbody tr {
+    @apply border-b border-white/[0.04] transition-colors;
+  }
+  .admin-shell .custom-table td {
+    @apply px-4 py-3 align-middle text-[#e7ddd3];
+  }
 }

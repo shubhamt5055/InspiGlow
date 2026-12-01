@@ -17,16 +17,16 @@ import {
 >
   <h2 id="footer-title" class="sr-only">Inspiglow</h2>
 
-  <div class="container-x pt-14 sm:pt-20">
+  <div class="container-x pt-12 sm:pt-20">
     <!-- Newsletter -->
-    <div class="mb-12 flex flex-col gap-5 rounded-[24px] border border-white/10 bg-white/[0.04] p-5 sm:mb-14 sm:gap-6 sm:rounded-[28px] sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+    <div class="mb-10 flex flex-col gap-5 rounded-[22px] border border-white/10 bg-white/[0.04] p-4 sm:mb-14 sm:gap-6 sm:rounded-[28px] sm:p-8 lg:flex-row lg:items-center lg:justify-between">
       <div>
         <p class="g-f-title mt-1 sm:mt-4">Subscribe For Our Newsletter</p>
         <p class="g-f-muted mt-1">Stay updated with our latest news and offers.</p>
       </div>
       <form
         id="footer-newsletter-form"
-        class="w-full max-w-md"
+        class="w-full lg:max-w-md"
         onsubmit="event.preventDefault(); var msg = document.getElementById('footer-newsletter-msg'); if (msg) { msg.textContent = 'Thank you for subscribing! Stay tuned for our latest offers.'; msg.classList.remove('hidden'); } this.reset();"
       >
         <div class="g-f-field rounded-2xl border-white/10 bg-white/[0.04] p-2 sm:rounded-full sm:px-4 sm:py-2">
@@ -37,7 +37,7 @@ import {
             autocomplete="email"
             aria-label="Enter your email"
           />
-          <button type="submit" class="g-btn g-btn-primary w-full justify-center sm:w-auto">
+          <button type="submit" class="g-btn g-btn-primary w-full justify-between sm:w-auto sm:justify-start">
             <span class="g-btn-label !text-white">Subscribe</span>
             <span class="g-btn-icon bg-white text-accent">
               <Icon name="arrow-right" size={14} />
@@ -49,16 +49,16 @@ import {
     </div>
 
     <!-- Main Footer Grid (Row 1) -->
-    <div class="grid grid-cols-2 gap-8 border-b border-white/10 pb-14 sm:gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.25fr]">
-      <div class="col-span-2 sm:col-span-1">
+    <div class="grid grid-cols-1 gap-x-5 gap-y-8 border-b border-white/10 pb-10 min-[360px]:grid-cols-2 sm:gap-10 sm:pb-14 lg:grid-cols-[1.5fr_1fr_1fr_1.25fr] lg:gap-12">
+      <div class="min-[360px]:col-span-2 sm:col-span-1">
         <a href="/" aria-label="Inspiglow home" class="inline-block">
           <picture>
             <source srcset={logo.src} type="image/webp" />
             <img src={logo.fallback} alt={logo.alt} class="g-logo g-logo-lg" width="220" height="106" loading="lazy" />
           </picture>
         </a>
-        <p class="g-f-muted mt-5 max-w-sm">{footerAbout}</p>
-        <ul class="mt-6 flex flex-wrap gap-2">
+        <p class="g-f-muted mt-4 max-w-sm sm:mt-5">{footerAbout}</p>
+        <ul class="mt-5 flex flex-wrap gap-2.5 sm:mt-6 sm:gap-2">
           {footerSocials.map((s) => (
             <li>
               <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} class="g-f-social">
@@ -70,34 +70,34 @@ import {
       </div>
 
       {footerPrimaryCols.map((col) => (
-        <nav aria-label={col.title} class="col-span-1">
+        <nav aria-label={col.title} class="col-span-1 min-w-0">
           <p class="g-f-head">{col.title}</p>
-          <ul class="mt-5 space-y-3">
+          <ul class="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
             {col.links.map(([label, href]) => (
-              <li><a href={href} class="g-f-link">{label}</a></li>
+              <li><a href={href} class="g-f-link inline-block py-0.5 leading-snug sm:py-0">{label}</a></li>
             ))}
           </ul>
         </nav>
       ))}
 
-      <div class="col-span-2 sm:col-span-1">
+      <div class="min-w-0 min-[360px]:col-span-2 sm:col-span-1">
         <p class="g-f-head">Contact Us</p>
-        <ul class="mt-5 space-y-3.5">
+        <ul class="mt-4 space-y-3 sm:mt-5 sm:space-y-3.5">
           <li class="g-f-contact">
-            <Icon name="phone" size={15} class="text-accent" />
-            <a href={phone.href} class="g-f-link">{phone.display}</a>
+            <Icon name="phone" size={15} class="mt-0.5 shrink-0 text-accent" />
+            <a href={phone.href} class="g-f-link min-w-0 py-0.5 sm:py-0">{phone.display}</a>
           </li>
           <li class="g-f-contact">
-            <Icon name="mail" size={15} class="text-accent" />
-            <a href={`mailto:${email}`} class="g-f-link">{email}</a>
+            <Icon name="mail" size={15} class="mt-0.5 shrink-0 text-accent" />
+            <a href={`mailto:${email}`} class="g-f-link min-w-0 break-all py-0.5 sm:break-words sm:py-0">{email}</a>
           </li>
           <li class="g-f-contact">
-            <Icon name="clock" size={15} class="text-accent" />
-            <span>Mon - Sun: 10:00 AM - 09:00 PM</span>
+            <Icon name="clock" size={15} class="mt-0.5 shrink-0 text-accent" />
+            <span class="min-w-0">Mon - Sun: 10:00 AM - 09:00 PM</span>
           </li>
           <li class="g-f-contact">
-            <Icon name="map-pin" size={15} class="text-accent" />
-            <span>Lucknow, Uttar Pradesh- 226001</span>
+            <Icon name="map-pin" size={15} class="mt-0.5 shrink-0 text-accent" />
+            <span class="min-w-0">Lucknow, Uttar Pradesh- 226001</span>
           </li>
         </ul>
 
@@ -106,26 +106,58 @@ import {
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113911.20573097582!2d80.94251274999999!3d26.848692!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1755780384570!5m2!1sen!2sin"
             width="100%"
-            height="180"
             style="border:0;"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             title="Inspiglow Location Map"
-            class="block w-full opacity-90 filter contrast-[1.05] transition-opacity hover:opacity-100"
+            class="block h-[160px] w-full opacity-90 filter contrast-[1.05] transition-opacity hover:opacity-100 sm:h-[180px]"
           ></iframe>
         </div>
       </div>
     </div>
 
     <!-- Detailed Services Directory Grid (Row 2) -->
-    <div class="grid grid-cols-1 gap-8 border-b border-white/10 py-10 sm:grid-cols-2 sm:gap-10 sm:py-14 lg:grid-cols-4">
-      {footerDetailedCols.map((col) => (
-        <nav aria-label={col.title}>
-          <p class="g-f-head">{col.title}</p>
-          <ul class="mt-5 space-y-2.5">
+    <div class="grid grid-cols-1 gap-3 border-b border-white/10 py-8 sm:grid-cols-2 sm:gap-10 sm:py-14 lg:grid-cols-4">
+      {footerDetailedCols.map((col, idx) => (
+        <nav
+          aria-label={col.title}
+          data-footer-acc-col
+          class="g-f-acc-col rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+        >
+          <button
+            type="button"
+            class="g-f-acc-btn flex w-full cursor-pointer items-center justify-between gap-3 py-1 text-left sm:hidden"
+            aria-expanded="false"
+            aria-controls={`footer-dir-${idx}`}
+            data-footer-acc-btn
+          >
+            <span class="g-f-head flex items-center gap-2">
+              <span>{col.title}</span>
+              <span class="g-f-acc-count rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium tracking-normal text-white/75">
+                {col.links.length}
+              </span>
+            </span>
+            <svg
+              class="g-f-acc-caret h-4 w-4 shrink-0 text-white/70 transition-transform duration-200"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <p class="g-f-head hidden sm:block">{col.title}</p>
+          <ul
+            id={`footer-dir-${idx}`}
+            class="g-f-acc-list mt-3 grid grid-cols-1 gap-x-4 gap-y-2 border-t border-white/10 pt-3 min-[420px]:grid-cols-2 sm:mt-5 sm:block sm:space-y-2.5 sm:border-t-0 sm:pt-0"
+          >
             {col.links.map(([label, href]) => (
-              <li><a href={href} class="g-f-link text-[13px]">{label}</a></li>
+              <li class="min-w-0">
+                <a href={href} class="g-f-link inline-block py-0.5 text-[13px] leading-snug sm:py-0">{label}</a>
+              </li>
             ))}
           </ul>
         </nav>
@@ -149,3 +181,18 @@ import {
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  (function () {
+    var cols = document.querySelectorAll('[data-footer-acc-col]');
+    cols.forEach(function (col) {
+      col.setAttribute('data-acc-ready', '');
+      var btn = col.querySelector('[data-footer-acc-btn]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var open = col.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  })();
+</script>

@@ -227,6 +227,13 @@
 [data-shell] .g-f-bottom a {
   color: rgba(255, 255, 255, 0.85) !important;
 }
+[data-shell] .g-f-acc-btn,
+[data-shell] .g-f-acc-btn span {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+[data-shell] .g-f-acc-count {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
 .g-footer {
   margin-bottom: 0 !important;
 }

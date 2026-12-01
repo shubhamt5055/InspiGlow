@@ -8,19 +8,19 @@
   "kv_namespaces": [
     {
       "binding": "SESSION",
-      "id": "3ffb596b0d4945e18c1ae9f1480eaa3d"
+      "id": "4036b9c8948f4f2bb7a776be8e1a639e"
     }
   ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "inspiglow-db",
-      "database_id": "5df663a2-092b-488d-8148-1b3802c24c49"
+      "database_id": "11eb65bf-5edc-4fad-914f-5e14deebe9a9"
     },
     {
       "binding": "inspiglow_db",
       "database_name": "inspiglow-db",
-      "database_id": "5df663a2-092b-488d-8148-1b3802c24c49"
+      "database_id": "11eb65bf-5edc-4fad-914f-5e14deebe9a9"
     }
   ]
 }
