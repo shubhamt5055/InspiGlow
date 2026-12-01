@@ -2,8 +2,8 @@
 
 Production website migrated from legacy PHP/MySQL to **Astro 5**, **Cloudflare Workers**, and **Cloudflare D1 Database**.
 
-- **Live Worker URL**: [https://inspiglow.alightway001.workers.dev](https://inspiglow.alightway001.workers.dev)
-- **Production Domain**: [https://inspiglow.com](https://inspiglow.com)
+- **Live Worker URL**: [https://inspiglow.alightway001.workers.dev](https://inspiglow.shubhamt5055.workers.dev)
+
 
 ---
 
